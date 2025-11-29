@@ -7,6 +7,8 @@ export const API_ENDPOINTS = {
     BASE: `${API_BASE_URL}/mail`,
     UPLOAD: `${API_BASE_URL}/mail/upload`,
     GET_BY_ID: (id: string) => `${API_BASE_URL}/mail/${id}`,
+    GET_BY_THREAD_ID: (threadId: string) => `${API_BASE_URL}/mail/thread/${threadId}`,
+    GET_ALL: `${API_BASE_URL}/mail`,
   },
 
   CHAT: {
