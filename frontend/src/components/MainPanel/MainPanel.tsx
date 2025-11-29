@@ -12,7 +12,7 @@ const MainPanel = () => {
       <Box className="main-panel-header">
         <Box className="main-panel-header-left">
           <Typography variant="h6" className="main-panel-title">
-            Untitled notebook
+            Mail2Knowledge
           </Typography>
         </Box>
         
