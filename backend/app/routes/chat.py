@@ -1,0 +1,136 @@
+"""Chat API endpoints - połączenie z frontendem"""
+from fastapi import APIRouter, HTTPException, Depends
+from typing import Union
+
+from ..schemas.chat import ChatRequest, ChatResponse, ChatErrorResponse, ThreadResponse
+from ..services.rag_service import RAGService
+
+router = APIRouter(prefix="/chat", tags=["chat"])
+
+
+def get_rag_service() -> RAGService:
+    """Dependency injection dla RAGService"""
+    return RAGService()
+
+
+@router.post(
+    "/ask",
+    response_model=Union[ChatResponse, ChatErrorResponse],
+    summary="Zadaj pytanie systemowi RAG",
+    description="Endpoint przyjmuje pytanie użytkownika i zwraca odpowiedź wygenerowaną przez Bielika wraz z cytatami ze źródeł."
+)
+async def ask_question(
+    request: ChatRequest,
+    rag_service: RAGService = Depends(get_rag_service)
+):
+    """
+    Główny endpoint dla chatu.
+    
+    **Flow:**
+    1. Frontend wysyła pytanie użytkownika
+    2. Backend wyszukuje podobne emaile w Pinecone
+    3. Bielik generuje odpowiedź na podstawie kontekstu
+    4. Odpowiedź z cytatami wraca do frontendu
+    """
+    try:
+        # Wywołaj RAG
+        result = await rag_service.ask(request.question)
+        
+        if result is None:
+            return ChatErrorResponse(
+                success=False,
+                error="Nie znaleziono odpowiedzi. Spróbuj przeformułować pytanie."
+            )
+        
+        # Przekształć RAGResponse na ChatResponse
+        return ChatResponse(
+            answer=result.answer_text,
+            citations=[
+                {
+                    "source_file": c.source_file,
+                    "thread_id": c.thread_id,
+                    "exact_quote": c.exact_quote,
+                    "explanation": c.explanation
+                }
+                for c in result.citations
+            ],
+            thread_ids=result.thread_ids,  # Lista unikalnych thread_ids z kontekstu
+            success=True
+        )
+        
+    except Exception as e:
+        print(f"Błąd w /chat/ask: {e}")
+        
+        return ChatErrorResponse(
+            success=False,
+            error=f"Wystąpił błąd serwera: {str(e)}"
+        )
+
+
+@router.get(
+    "/health",
+    summary="Sprawdź czy serwis RAG działa"
+)
+async def health_check(rag_service: RAGService = Depends(get_rag_service)):
+    """Sprawdza czy serwis RAG jest gotowy do pracy"""
+    try:
+        _ = rag_service.index.describe_index_stats()
+        
+        return {
+            "status": "ok",
+            "pinecone": "connected",
+            "openai": "available",
+            "cyfronet": "available"
+        }
+    except Exception as e:
+        raise HTTPException(status_code=503, detail=f"Serwis niedostępny: {str(e)}")
+
+
+@router.get(
+    "/threads/{thread_id}",
+    response_model=ThreadResponse,
+    summary="Pobierz pełny wątek emailowy",
+    description="Zwraca pełne dane wątku emailowego (metadata + treść) po thread_id"
+)
+async def get_thread(
+    thread_id: str,
+    rag_service: RAGService = Depends(get_rag_service)
+):
+    """
+    Pobiera szczegóły wątku emailowego.
+    
+    **Użycie:**
+    - Frontend otrzymuje `thread_ids` w odpowiedzi z `/chat/ask`
+    - Klikając na cytat, może pobrać pełny wątek tym endpointem
+    - Wyświetla pełną konwersację emailową użytkownikowi
+    
+    Args:
+        thread_id: ID wątku (nazwa pliku bez .json, np. "ATS-HRCLOUD-MVP-001")
+    
+    Returns:
+        ThreadResponse z metadanymi i treścią wątku
+    """
+    try:
+        thread_data = rag_service.get_thread(thread_id)
+        
+        if thread_data is None:
+            raise HTTPException(
+                status_code=404,
+                detail=f"Wątek '{thread_id}' nie został znaleziony"
+            )
+        
+        return ThreadResponse(
+            thread_id=thread_data.get('thread_id', thread_id),
+            source_file=thread_data.get('source_file', f"{thread_id}.json"),
+            metadata=thread_data.get('metadata', {}),
+            original_data=thread_data.get('original_data', {}),
+            success=True
+        )
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Błąd pobierania wątku: {str(e)}"
+        )

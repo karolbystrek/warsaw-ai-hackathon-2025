@@ -63,6 +63,13 @@ services:
       - POSTGRES_HOSTNAME=postgres_m2k
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - PINECONE_API_KEY=${PINECONE_API_KEY}
+      - CYFRONET_API_KEY=${CYFRONET_API_KEY}
+      - PINECONE_INDEX_NAME=${PINECONE_INDEX_NAME:-hackaton-rag}
+      - PROCESSED_METADATA_FOLDER=/code/processed_metadata
+    volumes:
+      - ./processed_metadata:/code/processed_metadata:ro
     depends_on:
       db:
         condition: service_healthy
