@@ -3,7 +3,7 @@ from sqlalchemy.exc import IntegrityError
 import redis
 from fastapi import APIRouter, Depends, Query, File, UploadFile, HTTPException
 from rq import Queue
-from sqlalchemy import select
+from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 from starlette import status
 from redis import Redis
@@ -29,7 +29,7 @@ queue = Queue("emails", connection=redis_conn)
 
 
 @router.get(
-    "/mails/{email_id}",
+    "/{email_id}",
     tags=[],
     response_model=EmailMessageSchema,
     summary="Get email by ID",
@@ -38,37 +38,61 @@ async def get_email(
         email_id: int,
         db: AsyncSession = Depends(get_db)
 ):
-    email = await db.get(EmailMessage, email_id)
-    if not email:
+    email = await db.scalar(
+        select(EmailMessage).where(EmailMessage.id == email_id & EmailMessage.processed)
+    )
+    if email is None:
         raise HTTPException(status_code=404, detail="Email not found")
     return email
 
 
 @router.get(
-    "/mails/thread/{thread_id}",
+    "/thread/{thread_id}",
     tags=[],
     response_model=LimitedResponse[EmailMessageSchema],
     summary="Get emails by thread ID",
 )
-async def get_emails_by_thread(thread_id: int, db: AsyncSession = Depends(get_db)):
-    result = await db.execute(
-        "SELECT * FROM email_message WHERE thread_id = :thread_id",
-        {"thread_id": thread_id},
-    )
+async def get_emails_by_thread(
+        thread_id: int,
+        offset: int = Query(default=0, ge=0),
+        limit: int = Query(default=1000, ge=0),
+        db: AsyncSession = Depends(get_db)
+):
+    count_query = select(func.count()).select_from(EmailMessage).where(EmailMessage.thread_id == thread_id)
+    query = select(EmailMessage).where(EmailMessage.thread_id == thread_id & EmailMessage.processed).offset(offset).limit(limit)
+    count = await db.scalar(count_query)
+    result = await db.execute(query)
     emails = result.scalars().all()
-    return emails
+    return LimitedResponse(
+        offset=offset,
+        limit=limit,
+        total_count=count,
+        content=[*emails]
+    )
 
 
 @router.get(
-    "/mails",
-    tags=["Emails"],
+    "",
+    tags=[],
     response_model=LimitedResponse[EmailMessageSchema],
     summary="Get all emails",
 )
-async def get_all_emails(db: AsyncSession = Depends(get_db)):
-    result = await db.execute("SELECT * FROM email_message")
+async def get_all_emails(
+        offset: int = Query(default=0, ge=0),
+        limit: int = Query(default=1000, ge=0),
+        db: AsyncSession = Depends(get_db)
+):
+    count_query = select(func.count()).select_from(EmailMessage).where(EmailMessage.processed)
+    query = select(EmailMessage).where(EmailMessage.processed).offset(offset).limit(limit)
+    count = await db.scalar(count_query)
+    result = await db.execute(query)
     emails = result.scalars().all()
-    return emails
+    return LimitedResponse(
+        offset=offset,
+        limit=limit,
+        total_count=count,
+        content=[*emails]
+    )
 
 
 @router.post(
@@ -132,4 +156,3 @@ async def upload_emails(
     except IntegrityError as e:
         await db.rollback()
         raise ValueError(f"Database error: {str(e)}")
-

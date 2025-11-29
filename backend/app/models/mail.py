@@ -41,3 +41,6 @@ class EmailMessage(Base):
     content: Mapped[Optional[str]] = mapped_column(Text)
 
     processed: Mapped[bool] = mapped_column(default=False)
+
+    class Config:
+        from_attributes = True
