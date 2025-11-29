@@ -45,8 +45,10 @@ services:
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
       - REDIS_URL=redis://redis:6379
-      # Anonymization service - not implemented yet
-      # - ANONYMIZATION_SERVICE_URL=${ANONYMIZATION_SERVICE_URL:-http://anonymization:8001}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - PINECONE_API_KEY=${PINECONE_API_KEY}
+      - CYFRONET_API_KEY=${CYFRONET_API_KEY}
+      - PINECONE_INDEX_NAME=${PINECONE_INDEX_NAME:-hackaton-rag}
     depends_on:
       redis:
         condition: service_healthy
