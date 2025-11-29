@@ -15,7 +15,7 @@ class EmailMessageSchema(BaseModel):
     processed: bool = Field(False, example=False)
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 
 

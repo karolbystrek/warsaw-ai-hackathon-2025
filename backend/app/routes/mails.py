@@ -1,7 +1,7 @@
 from sqlalchemy.exc import IntegrityError
 
 import redis
-from fastapi import APIRouter, Depends, Query, File, UploadFile
+from fastapi import APIRouter, Depends, Query, File, UploadFile, HTTPException
 from rq import Queue
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -12,14 +12,14 @@ from rq import Queue
 from ..config import settings
 from ..database import get_db
 from ..models import EmailMessage, EmailThread
-from ..schemas.default import Post
+from ..schemas.default import Post, LimitedResponse
 from ..schemas.email import Email, EmailMessageSchema
 from ..utils.data_parser import parse_email_text
 from ..utils.task import process_emails
 
 router = APIRouter(
     prefix="/mails",
-    tags=[],
+    tags=["E-mails"],
     responses={},
 )
 
@@ -30,7 +30,7 @@ queue = Queue("emails", connection=redis_conn)
 
 @router.get(
     "/mails/{email_id}",
-    tags=["Emails"],
+    tags=[],
     response_model=EmailMessageSchema,
     summary="Get email by ID",
 )
@@ -43,8 +43,8 @@ async def get_email(email_id: int, db: AsyncSession = Depends(get_db)):
 
 @router.get(
     "/mails/thread/{thread_id}",
-    tags=["Emails"],
-    response_model=List[EmailSchema],
+    tags=[],
+    response_model=LimitedResponse[EmailMessageSchema],
     summary="Get emails by thread ID",
 )
 async def get_emails_by_thread(thread_id: int, db: AsyncSession = Depends(get_db)):
@@ -59,7 +59,7 @@ async def get_emails_by_thread(thread_id: int, db: AsyncSession = Depends(get_db
 @router.get(
     "/mails",
     tags=["Emails"],
-    response_model=List[EmailSchema],
+    response_model=LimitedResponse[EmailMessageSchema],
     summary="Get all emails",
 )
 async def get_all_emails(db: AsyncSession = Depends(get_db)):
