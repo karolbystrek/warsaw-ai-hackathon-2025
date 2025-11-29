@@ -10,11 +10,8 @@ from openai import OpenAI
 from pinecone import Pinecone
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..config import settings
-from ..models import EmailThread, EmailMessage
 from ..models import EmailThread, EmailMessage
 
 
@@ -33,7 +30,6 @@ class RAGResponse(BaseModel):
 
 class RAGService:
     def __init__(self, db_session: Optional[AsyncSession] = None):
-    def __init__(self, db_session: Optional[AsyncSession] = None):
         # Klient do embeddings (OpenAI)
         self.client_embeddings = OpenAI(api_key=settings.openai_api_key)
         
@@ -48,7 +44,6 @@ class RAGService:
         self.index = pc.Index(settings.pinecone_index_name)
         
         self.namespace = "emails"
-        self.db_session = db_session  # Database session dla dostępu do wątków
         self.db_session = db_session  # Database session dla dostępu do wątków
 
     def get_embedding(self, text: str) -> List[float]:
@@ -83,9 +78,6 @@ class RAGService:
         Returns:
             tuple: (context_text, file_contents_map, thread_ids)
         """
-        if not self.db_session:
-            raise ValueError("Database session not provided to RAGService")
-        
         if not self.db_session:
             raise ValueError("Database session not provided to RAGService")
         
@@ -245,7 +237,6 @@ TREŚĆ:
         
         # B. Hydrate
         context_text, file_contents_map, thread_ids = await self.fetch_full_content(matches)
-        context_text, file_contents_map, thread_ids = await self.fetch_full_content(matches)
         
         # C. Generate
         system_prompt = """
@@ -338,11 +329,8 @@ ZASADY GENEROWANIA ODPOWIEDZI:
 
     async def get_thread(self, thread_id: str) -> Optional[Dict]:
         """Pobiera pełne dane wątku emailowego z bazy danych
-    async def get_thread(self, thread_id: str) -> Optional[Dict]:
-        """Pobiera pełne dane wątku emailowego z bazy danych
         
         Args:
-            thread_id: ID wątku (integer lub string)
             thread_id: ID wątku (integer lub string)
             
         Returns:
@@ -425,84 +413,6 @@ ZASADY GENEROWANIA ODPOWIEDZI:
                 }
             }
             
-        if not self.db_session:
-            raise ValueError("Database session not provided to RAGService")
-        
-        try:
-            # Konwertuj thread_id na int jeśli to możliwe
-            thread_id_int = int(thread_id) if thread_id.isdigit() else None
-            
-            if thread_id_int:
-                # Pobierz thread po ID
-                thread = await self.db_session.get(EmailThread, thread_id_int)
-            else:
-                # Szukaj w metadata_ (jeśli to placeholder jak <thread_001>)
-                stmt = select(EmailThread).where(
-                    EmailThread.metadata_.isnot(None)
-                )
-                result = await self.db_session.execute(stmt)
-                threads = result.scalars().all()
-                
-                # Znajdź thread który ma ten identyfikator
-                thread = None
-                for t in threads:
-                    if t.metadata_ and thread_id in t.metadata_:
-                        thread = t
-                        break
-            
-            if not thread:
-                return None
-            
-            # Pobierz wszystkie emaile z wątku
-            stmt_emails = select(EmailMessage).where(
-                EmailMessage.thread_id == thread.id
-            ).order_by(EmailMessage.date)
-            
-            result_emails = await self.db_session.execute(stmt_emails)
-            emails = result_emails.scalars().all()
-            
-            # Zbuduj strukturę odpowiedzi
-            metadata = {
-                "thread_id": thread.id,
-                "started_at": str(thread.started_at) if thread.started_at else None,
-                "last_message_at": str(thread.last_message_at) if thread.last_message_at else None,
-            }
-            
-            # Dodaj identifiers jeśli są
-            if thread.metadata_:
-                metadata.update(thread.metadata_)
-            
-            # Pierwsza wiadomość jako podstawowe info
-            if emails:
-                first_email = emails[0]
-                metadata["subject"] = first_email.topic
-                metadata["from"] = first_email.from_address
-                metadata["to"] = first_email.to_address
-            
-            # Zbuduj pełny context
-            messages = []
-            for email in emails:
-                messages.append({
-                    "id": email.id,
-                    "from": email.from_address,
-                    "to": email.to_address,
-                    "cc": email.cc_addresses,
-                    "date": str(email.date) if email.date else None,
-                    "subject": email.topic,
-                    "content": email.content
-                })
-            
-            return {
-                "thread_id": str(thread.id),
-                "source_file": f"thread_{thread.id}.txt",
-                "metadata": metadata,
-                "original_data": {
-                    "messages": messages,
-                    "total_messages": len(messages)
-                }
-            }
-            
         except Exception as e:
-            print(f"Błąd pobierania wątku {thread_id}: {e}")
             print(f"Błąd pobierania wątku {thread_id}: {e}")
             return None
