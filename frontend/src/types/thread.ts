@@ -24,3 +24,5 @@ export type LimitedResponse<T> = {
   total_count: number;
   content: T[];
 };
+
+export type GroupedThreadResponse = Record<string, Thread[]>;
