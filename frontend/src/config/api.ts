@@ -4,7 +4,7 @@ export const API_ENDPOINTS = {
   HEALTH_CHECK: `${API_BASE_URL}/health`,
   
   MAIL: {
-    UPLOAD: `${API_BASE_URL}/mails/upload`,
+    UPLOAD: `${API_BASE_URL}/mails`,
     GET_BY_ID: (id: string) => `${API_BASE_URL}/mails/${id}`,
     GET_BY_THREAD_ID: (threadId: string) => `${API_BASE_URL}/mails/thread/${threadId}`,
     GET_ALL: `${API_BASE_URL}/mails`,

@@ -3,7 +3,10 @@ from fastapi import APIRouter, Depends, Query, File, UploadFile
 from rq import Queue
 from sqlalchemy.ext.asyncio import AsyncSession
 from starlette import status
+from redis import Redis
+from rq import Queue
 
+from ..config import settings
 from ..database import get_db
 from ..models import EmailMessage
 from ..schemas.default import Post
@@ -17,7 +20,8 @@ router = APIRouter(
     responses={},
 )
 
-redis_conn = redis.from_url("redis://127.0.0.1:6379")
+redis_conn = Redis.from_url(settings.redis_url)
+
 queue = Queue("emails", connection=redis_conn)
 
 @router.post(

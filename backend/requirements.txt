@@ -1,7 +1,5 @@
-iohappyeyeballs==2.6.1
 aiohttp==3.11.12
 aiosignal==1.4.0
-aiosqlite==0.21.0
 alembic==1.16.5
 annotated-types==0.7.0
 anyio==4.8.0
@@ -37,13 +35,9 @@ psycopg==3.2.5
 pydantic==2.10.6
 pydantic-extra-types==2.10.3
 pydantic_core==2.27.2
-PyJWT==2.10.1
-pytest==8.3.4
-pytest-asyncio==0.25.3
 python-dateutil==2.9.0.post0
 python-dotenv==1.0.1
 python-multipart==0.0.20
-python3-saml==1.16.0
 pytz==2025.2
 PyYAML==6.0.2
 redis==7.1.0

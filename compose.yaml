@@ -20,6 +20,13 @@ services:
       interval: 5s
       timeout: 10s
       retries: 15
+  redis:
+    image: redis:7-alpine
+    container_name: redis_m2k
+    hostname: redis
+    restart: unless-stopped
+    ports:
+      - 6379:6379
   backend_api:
     container_name: backend_api
     hostname: backend_api

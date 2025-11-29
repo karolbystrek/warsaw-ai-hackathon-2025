@@ -9,9 +9,10 @@ class Settings(BaseSettings):
     debug: bool = False
 
     database_url: str = 'postgresql+psycopg://admin:admin@postgres_m2k:5432/m2k'
-    redis_url: str = "redis://127.0.0.1:6379"
+    redis_url: str = "redis://redis:6379"
+
     allowed_origins: list[str] = [
-        "http://localhost:5137",  # frontend
+        "http://localhost:5173",  # frontend
     ]
 
     class Config:
