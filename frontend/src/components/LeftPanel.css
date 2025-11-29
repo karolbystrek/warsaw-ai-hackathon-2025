@@ -1,0 +1,20 @@
+.left-panel-container {
+  height: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.left-panel-header {
+  padding: 16px;
+}
+
+.left-panel-title {
+  font-weight: 500;
+}
+
+.left-panel-content {
+  flex: 1;
+  padding: 16px;
+}
