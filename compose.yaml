@@ -1,0 +1,52 @@
+name: m2k
+
+services:
+  db:
+    container_name: postgres_m2k
+    hostname: postgres_m2k
+    image: postgres
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=m2k
+      - PGDATA=/data/postgres
+    volumes:
+      - ./docker_data/db:/data/postgres
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d m2k -U ${POSTGRES_USER}"]
+      interval: 5s
+      timeout: 10s
+      retries: 15
+  backend_api:
+    container_name: backend_api
+    hostname: backend_api
+    build:
+      context: .
+      dockerfile: ./backend/Dockerfile
+    image: m2k/backend_api
+    environment:
+      - POSTGRES_HOSTNAME=postgres
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    links:
+      - db
+    ports:
+      - 4000:80
+  frontend_api:
+    container_name: frontend_api
+    hostname: frontend_api
+    build:
+      context: .
+      dockerfile: ./frontend/Dockerfile
+    image: m2k/frontend_api
+    depends_on:
+      db:
+        condition: service_healthy
+    links:
+      - db
+    ports:
+      - 5173:5173
