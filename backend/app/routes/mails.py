@@ -14,6 +14,7 @@ from ..database import get_db
 from ..models import EmailMessage, EmailThread
 from ..schemas.default import Post, LimitedResponse
 from ..schemas.email import Email, EmailMessageSchema
+from ..schemas.status import StatusSchema
 from ..utils.data_parser import parse_email_text
 from ..utils.task import process_emails
 
@@ -166,3 +167,22 @@ async def upload_emails(
         logger.error(f"Database integrity error during email upload: {str(e)}")
         await db.rollback()
         raise ValueError(f"Database error: {str(e)}")
+
+
+@router.get(
+    "",
+    tags=[],
+    response_model=StatusSchema,
+    summary="Get status",
+)
+async def get_status(
+        db: AsyncSession = Depends(get_db)
+):
+    count_query = select(func.count()).select_from(EmailMessage)
+    query = select(func.count()).select_from(EmailMessage).where(EmailMessage.processed)
+    count = await db.scalar(count_query)
+    processed = await db.scalar(query)
+    return StatusSchema(
+        processed=processed,
+        total_count=count
+    )
