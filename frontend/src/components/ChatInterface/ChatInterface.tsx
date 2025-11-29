@@ -1,15 +1,13 @@
 import { useState } from 'react';
-import { Box, TextField, IconButton, Paper, Typography, Icon } from '@mui/material';
+import { Box, TextField, IconButton, Paper, Typography } from '@mui/material';
 import SendIcon from '@mui/icons-material/Send';
-import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import CloudUploadIcon from '@mui/icons-material/CloudUpload';
+import AddSourcesModal from '../AddSourcesModal/AddSourcesModal';
 import './ChatInterface.css';
 
-type Props = {
-  onToggle: () => void;
-};
-
-const ChatInterface = ({ onToggle }: Props) => {
+const ChatInterface = () => {
   const [message, setMessage] = useState('');
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleSend = () => {
     if (message.trim()) {
@@ -20,24 +18,13 @@ const ChatInterface = ({ onToggle }: Props) => {
 
   return (
     <Box className="chat-interface-container">
-      {/* Chat Header */}
-      <Box className="chat-header">
-        <Box className="chat-header-content">
-          <AutoAwesomeIcon color="primary" />
-          <Typography variant="subtitle1" fontWeight={500}>
-            Chat
-          </Typography>
-        </Box>
-        <IconButton onClick={onToggle} color="inherit">
-          <Icon baseClassName="material-symbols-outlined">dock_to_right</Icon>
-        </IconButton>
-      </Box>
-
       {/* Messages Area */}
       <Box className="chat-messages-area">
         <Box className="chat-placeholder">
-          <AutoAwesomeIcon className="chat-placeholder-icon" />
-          <Typography variant="body1">
+          <Box className="chat-placeholder-icon-container" onClick={() => setIsModalOpen(true)}>
+            <CloudUploadIcon className="chat-placeholder-icon" />
+          </Box>
+          <Typography variant="h4" sx={{ fontWeight: 400, color: '#E3E3E3' }}>
             Add a source to get started
           </Typography>
         </Box>
@@ -64,6 +51,8 @@ const ChatInterface = ({ onToggle }: Props) => {
           </IconButton>
         </Paper>
       </Box>
+      
+      <AddSourcesModal open={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </Box>
   );
 };

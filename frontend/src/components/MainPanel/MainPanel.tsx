@@ -1,4 +1,5 @@
 import { Box, Typography, Paper } from '@mui/material';
+import ChatInterface from '../ChatInterface/ChatInterface';
 import './MainPanel.css';
 
 const MainPanel = () => {
@@ -21,10 +22,8 @@ const MainPanel = () => {
       </Box>
 
       {/* Content Area */}
-      <Box className="main-panel-content">
-        <Typography variant="body1" color="text.secondary">
-          Select a source to view content
-        </Typography>
+      <Box className="main-panel-content" sx={{ p: 0, overflow: 'hidden' }}>
+        <ChatInterface />
       </Box>
     </Paper>
   );

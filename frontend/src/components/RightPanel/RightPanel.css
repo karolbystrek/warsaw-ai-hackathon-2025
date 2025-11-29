@@ -1,7 +1,36 @@
 .right-panel-container {
   height: 100%;
-  flex-shrink: 0;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  background-color: #f0f4f9; /* Light gray background like NotebookLM */
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.right-panel-container.collapsed {
+  align-items: center;
+}
+
+.right-panel-header {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.resizer-handle-left {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 10;
+  transition: background-color 0.2s;
+}
+
+.resizer-handle-left:hover {
+  background-color: rgba(0, 0, 0, 0.1);
 }
