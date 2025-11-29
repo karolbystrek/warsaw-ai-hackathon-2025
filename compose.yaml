@@ -4,7 +4,7 @@ services:
   db:
     container_name: postgres_m2k
     hostname: postgres_m2k
-    image: postgres
+    image: postgres:17-alpine
     environment:
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
@@ -36,13 +36,13 @@ services:
       - db
     ports:
       - 4000:80
-  frontend_api:
-    container_name: frontend_api
-    hostname: frontend_api
+  frontend:
+    container_name: frontend
+    hostname: frontend
     build:
       context: .
       dockerfile: ./frontend/Dockerfile
-    image: m2k/frontend_api
+    image: m2k/frontend
     depends_on:
       db:
         condition: service_healthy
