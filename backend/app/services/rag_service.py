@@ -72,6 +72,9 @@ class RAGService:
     async def fetch_full_content(self, matches: List[Dict]) -> tuple[str, Dict[str, str], List[str]]:
         """Pobiera pełną treść dokumentów z bazy danych PostgreSQL
         
+        Args:
+            matches: Lista wyników z Pinecone z metadanymi (zawiera thread_id jako ID)
+        
         Returns:
             tuple: (context_text, file_contents_map, thread_ids)
         """
@@ -83,22 +86,20 @@ class RAGService:
         thread_ids = []
         
         for match in matches:
-            # Pinecone metadata zawiera 's3_ref_id' - to odpowiednik thread_id
-            thread_identifier = match['metadata'].get('s3_ref_id', '')
-            
-            # Usuń .json jeśli jest
-            thread_id_clean = thread_identifier.replace('.json', '')
-            
             try:
-                # Pobierz thread z bazy danych po ID lub metadata_
-                stmt = select(EmailThread).where(
-                    (EmailThread.id == int(thread_id_clean)) if thread_id_clean.isdigit()
-                    else (EmailThread.metadata_.isnot(None))
-                )
-                result = await self.db_session.execute(stmt)
-                thread = result.scalar_one_or_none()
+                # Używamy thread_id z metadanych Pinecone (np. "32")
+                thread_id_str = match['metadata'].get('thread_id')
+                if not thread_id_str:
+                    print(f"Match {match['id']} nie ma thread_id w metadanych")
+                    continue
+                
+                thread_id = int(thread_id_str)
+                
+                # Pobierz thread z bazy danych po ID
+                thread = await self.db_session.get(EmailThread, thread_id)
                 
                 if not thread:
+                    print(f"Thread {thread_id} not found in database")
                     continue
                 
                 # Pobierz wszystkie emaile z tego wątku
@@ -112,46 +113,47 @@ class RAGService:
                 if not emails:
                     continue
                 
-                thread_ids.append(str(thread.id))
+                # Używamy samego numeru (bez prefiksu "thread_") jako thread_id
+                thread_ids.append(thread_id_str)
                 
-                # Zbuduj context z emaili
+                # Zbuduj context z emaili (zanonimizowany)
                 full_context = ""
                 for email in emails:
                     email_context = f"""
-                    Od: {email.from_address}
-                    Do: {email.to_address}
-                    Data: {email.date}
-                    Temat: {email.topic}
-                    
-                    {email.content}
-                    
-                    ---
-                    """
+Od: {email.from_address}
+Do: {email.to_address}
+Data: {email.date}
+Temat: {email.topic}
+
+{email.content}
+
+---
+"""
                     full_context += email_context
                 
-                file_contents_map[thread_identifier] = full_context
+                # Zapisz dla późniejszego matchowania cytatów
+                file_contents_map[str(thread.id)] = full_context
                 
-                # Metadata z identifiers jeśli są dostępne
-                project_name = ""
+                # Pobierz metadane (project, client, summary)
+                project_name = thread.project_name or "Nieznany"
+                client_name = thread.client_name or "Nieznany"
                 subject = emails[0].topic if emails else ""
-                
-                if thread.metadata_:
-                    # Jeśli metadata_ zawiera prawdziwe dane
-                    project_name = thread.metadata_.get('project_name', '')
-                    subject = thread.metadata_.get('subject', subject)
+                summary = thread.summary or ""
                 
                 doc_context = f"""
-                --- DOKUMENT ID: {thread_identifier} (Thread #{thread.id}) ---
-                PROJEKT: {project_name}
-                TEMAT: {subject}
-                TREŚĆ:
-                {full_context}
-                -------------------------------
-                """
+--- DOKUMENT ID: Thread #{thread.id} ---
+PROJEKT: {project_name}
+KLIENT: {client_name}
+STRESZCZENIE: {summary}
+TEMAT: {subject}
+TREŚĆ:
+{full_context}
+-------------------------------
+"""
                 documents_str.append(doc_context)
                 
             except Exception as e:
-                print(f"Błąd pobierania wątku {thread_identifier}: {e}")
+                print(f"Błąd pobierania wątku {vector_id}: {e}")
                 continue
         
         return "\n".join(documents_str), file_contents_map, thread_ids
@@ -228,31 +230,33 @@ class RAGService:
         
         # C. Generate
         system_prompt = """
-        Jesteś konkretnym asystentem biznesowym. Odpowiadasz na pytania na podstawie podanego KONTEKSTU.
-        
-        ZASADY GENEROWANIA ODPOWIEDZI:
-        1. Odpowiedz WYŁĄCZNIE poprawnym kodem JSON. Bez Markdowna (```json), bez wstępu.
-        2. W polu 'answer_text' podaj TYLKO merytoryczną odpowiedź ("samo mięso").
-           - ZABRONIONE jest używanie zwrotów typu: "Na podstawie dostarczonych dokumentów...", "Zgodnie z plikiem...", "W tekście wspomniano...".
-           - Odpowiadaj bezpośrednio na pytanie, krótko i rzeczowo.
-           - Nie wymieniaj nazw plików w treści odpowiedzi.
-        
-        3. Struktura JSON:
-        {
-          "answer_text": "Konkretna treść odpowiedzi...",
-          "citations": [
-             {
-               "source_file": "nazwa_pliku_z_kontekstu",
-               "thread_id": "nazwa_pliku_bez_json",
-               "exact_quote": "dosłowny cytat z treści",
-               "explanation": "krótkie wyjaśnienie"
-             }
-          ]
-        }
-        4. Każde twierdzenie poprzyj cytatem w liście 'citations'.
-        5. Cytat w 'exact_quote' musi być DOSŁOWNYM fragmentem tekstu (kopiuj-wklej) z sekcji TREŚĆ.
-        6. W 'thread_id' podaj nazwę pliku bez rozszerzenia .json
-        """
+Jesteś konkretnym asystentem biznesowym. Odpowiadasz na pytania na podstawie podanego KONTEKSTU.
+
+ZASADY GENEROWANIA ODPOWIEDZI:
+1. Odpowiedz WYŁĄCZNIE poprawnym kodem JSON. Bez Markdowna (```json), bez wstępu.
+2. W polu 'answer_text' podaj TYLKO merytoryczną odpowiedź PO POLSKU ("samo mięso").
+   - ZABRONIONE jest używanie zwrotów typu: "Na podstawie dostarczonych dokumentów...", "Zgodnie z plikiem...", "W tekście wspomniano...".
+   - Odpowiadaj bezpośrednio na pytanie, krótko i rzeczowo PO POLSKU.
+   - Nie wymieniaj nazw plików ani ID wątków w treści odpowiedzi.
+
+3. Struktura JSON:
+{
+  "answer_text": "Konkretna treść odpowiedzi PO POLSKU...",
+  "citations": [
+     {
+       "source_file": "Thread #ID",
+       "thread_id": "ID",
+       "exact_quote": "dosłowny cytat z treści",
+       "explanation": "krótkie wyjaśnienie PO POLSKU"
+     }
+  ]
+}
+4. Każde twierdzenie poprzyj cytatem w liście 'citations'.
+5. Cytat w 'exact_quote' musi być DOSŁOWNYM fragmentem tekstu (kopiuj-wklej) z sekcji TREŚĆ.
+6. W 'thread_id' podaj tylko numer ID wątku (np. "25", "26")
+7. W 'source_file' użyj formatu "Thread #25" gdzie 25 to ID wątku
+8. WSZYSTKIE teksty (answer_text, explanation) muszą być PO POLSKU!
+"""
         
         try:
             response = self.client_llm.chat.completions.create(
@@ -283,19 +287,16 @@ class RAGService:
                 print(f"Błąd walidacji: {e}")
                 return None
             
-            # Naprawa cytatów i thread_ids
+            # Naprawa cytatów - używamy thread_id aby znaleźć właściwy tekst
             for citation in result.citations:
-                original_source = file_contents_map.get(citation.source_file)
+                # thread_id to klucz w file_contents_map (np. "25", "26")
+                original_source = file_contents_map.get(citation.thread_id)
                 if original_source:
                     real_quote = self.find_best_quote_match(
                         original_source, 
                         citation.exact_quote
                     )
                     citation.exact_quote = real_quote
-                
-                # Upewnij się że thread_id jest bez .json
-                if not hasattr(citation, 'thread_id') or not citation.thread_id:
-                    citation.thread_id = citation.source_file.replace('.json', '')
             
             return result
 
