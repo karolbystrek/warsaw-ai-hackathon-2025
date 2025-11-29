@@ -56,7 +56,6 @@ services:
         condition: service_healthy
     command: [ "python", "backend/app/worker.py" ]
     restart: unless-stopped
-    restart: unless-stopped
 
   backend_api:
     container_name: backend_api
@@ -82,13 +81,6 @@ services:
       - db
     ports:
       - 4000:80
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:80/healthcheck"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 30s
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:80/healthcheck"]
