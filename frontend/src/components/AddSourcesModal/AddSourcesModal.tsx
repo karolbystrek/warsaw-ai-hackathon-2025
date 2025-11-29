@@ -1,14 +1,18 @@
+import { useRef } from 'react';
 import { 
   Dialog, 
   DialogContent, 
   IconButton, 
   Typography, 
   Box, 
-  Paper,
-  Stack
+  Alert,
+  Collapse
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
-import CloudUploadIcon from '@mui/icons-material/CloudUpload';
+import { useFileUpload } from '../../hooks/useFileUpload';
+import FileUploadArea from './FileUploadArea';
+
+const allowedExtensions = ['.txt'];
 
 type AddSourcesModalProps = {
   open: boolean;
@@ -16,6 +20,29 @@ type AddSourcesModalProps = {
 }
 
 const AddSourcesModal = ({ open, onClose }: AddSourcesModalProps) => {
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleUpload = (files: File[]) => {
+    console.log('Uploading files:', files.map(f => f.name));
+  };
+
+  const {
+    isDragging,
+    error,
+    handleDragOver,
+    handleDragLeave,
+    handleDrop,
+    handleFileSelect,
+    resetError
+  } = useFileUpload({
+    allowedExtensions,
+    onUpload: handleUpload
+  });
+
+  const onBrowseClick = () => {
+    fileInputRef.current?.click();
+  };
+
   return (
     <Dialog 
       open={open} 
@@ -47,54 +74,36 @@ const AddSourcesModal = ({ open, onClose }: AddSourcesModalProps) => {
       </Box>
 
       <DialogContent sx={{ p: 4 }}>
-        <Paper
-          variant="outlined"
-          sx={{
-            border: '1px dashed #5F6368',
-            borderRadius: 2,
-            bgcolor: 'transparent',
-            p: 6,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            cursor: 'pointer',
-            '&:hover': {
-              borderColor: '#8AB4F8',
-              bgcolor: 'rgba(138, 180, 248, 0.04)'
-            }
-          }}
-        >
-          <Box 
-            sx={{ 
-              width: 48, 
-              height: 48, 
-              borderRadius: '50%', 
-              bgcolor: 'rgba(138, 180, 248, 0.1)', 
-              display: 'flex', 
-              alignItems: 'center', 
-              justifyContent: 'center',
-              mb: 2
-            }}
+        <Collapse in={!!error}>
+          <Alert 
+            severity="error" 
+            onClose={resetError}
+            sx={{ mb: 2, bgcolor: 'rgba(211, 47, 47, 0.1)', color: '#ffcdd2', '& .MuiAlert-icon': { color: '#ef5350' } }}
           >
-            <CloudUploadIcon sx={{ color: '#8AB4F8', fontSize: 28 }} />
-          </Box>
-          <Typography variant="h6" sx={{ color: 'white', mb: 1 }}>
-            Upload sources
-          </Typography>
-          <Typography variant="body2" sx={{ color: '#9AA0A6' }}>
-            Drag & drop or <Box component="span" sx={{ color: '#8AB4F8' }}>choose file</Box> to upload
-          </Typography>
-        </Paper>
+            {error}
+          </Alert>
+        </Collapse>
+
+        <input
+          type="file"
+          ref={fileInputRef}
+          onChange={handleFileSelect}
+          style={{ display: 'none' }}
+          accept=".txt"
+          multiple
+        />
+
+        <FileUploadArea
+          isDragging={isDragging}
+          handleDragOver={handleDragOver}
+          handleDragLeave={handleDragLeave}
+          handleDrop={handleDrop}
+          onBrowseClick={onBrowseClick}
+        />
 
         <Typography variant="caption" display="block" sx={{ mt: 2, color: '#9AA0A6', textAlign: 'center' }}>
-          Supported file types: <Box component="span" sx={{ color: '#8AB4F8' }}>.txt</Box>
+          Supported file types: <Box component="span" sx={{ color: '#8AB4F8' }}>{allowedExtensions.join(', ')}</Box>
         </Typography>
-
-        {/* Bottom cards area - Visual only as per screenshot */}
-        <Stack direction="row" spacing={2} sx={{ mt: 4 }}>
-            {/* We can add the bottom cards later if needed, user focused on upload area */}
-        </Stack>
       </DialogContent>
     </Dialog>
   );

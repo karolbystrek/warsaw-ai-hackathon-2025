@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Box, Paper, Typography, IconButton, Icon } from '@mui/material';
+import { Box, Paper, IconButton, Icon, Button } from '@mui/material';
 import AddSourcesModal from '../AddSourcesModal/AddSourcesModal';
+import LeftPanelHeader from './LeftPanelHeader';
 import './LeftPanel.css';
 
 type LeftPanelProps = {
@@ -41,29 +42,43 @@ const LeftPanel = ({ isOpen, width, onToggle, onResize }: LeftPanelProps) => {
           position: 'relative',
         }}
       >
-        <Box className="left-panel-header" sx={{ justifyContent: isOpen ? 'space-between' : 'center', display: 'flex', alignItems: 'center' }}>
-          {isOpen && (
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <Typography variant="h6" className="left-panel-title">
-                Sources
-              </Typography>
-              <IconButton size="small" onClick={() => setIsModalOpen(true)} sx={{ color: 'inherit' }}>
-                <Icon baseClassName="material-symbols-outlined">add_circle</Icon>
-              </IconButton>
-            </Box>
-          )}
-          <IconButton onClick={onToggle} color="inherit">
-            <Icon baseClassName="material-symbols-outlined">dock_to_left</Icon>
-          </IconButton>
-        </Box>
+        <LeftPanelHeader isOpen={isOpen} onToggle={onToggle} />
         
-        {isOpen && (
+        {isOpen ? (
           <>
+            <Box sx={{ p: 2 }}>
+              <Button
+                fullWidth
+                variant="outlined"
+                startIcon={<Icon baseClassName="material-symbols-outlined">add</Icon>}
+                onClick={() => setIsModalOpen(true)}
+                sx={{
+                  borderRadius: 28,
+                  textTransform: 'none',
+                  color: 'inherit',
+                  borderColor: 'rgba(255, 255, 255, 0.12)',
+                  justifyContent: 'center',
+                  py: 1,
+                  '&:hover': {
+                    borderColor: 'rgba(255, 255, 255, 0.3)',
+                    backgroundColor: 'rgba(255, 255, 255, 0.04)'
+                  }
+                }}
+              >
+                Add sources
+              </Button>
+            </Box>
             <Box className="left-panel-content">
               {/* Content will go here */}
             </Box>
             <div className="resizer-handle-right" onMouseDown={handleMouseDown} />
           </>
+        ) : (
+          <Box sx={{ mt: 1, display: 'flex', justifyContent: 'center' }}>
+            <IconButton size="small" onClick={() => setIsModalOpen(true)} sx={{ color: 'inherit' }}>
+              <Icon baseClassName="material-symbols-outlined">add_circle</Icon>
+            </IconButton>
+          </Box>
         )}
       </Paper>
       <AddSourcesModal open={isModalOpen} onClose={() => setIsModalOpen(false)} />
