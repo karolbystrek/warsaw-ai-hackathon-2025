@@ -1,0 +1,16 @@
+[
+  {
+    "from": "Katarzyna Pawlak <katarzyna.pawlak@szpilex.ai>",
+    "to": [
+      "Tomasz Urban <tomasz.urban@alphacloud.com>"
+    ],
+    "date": "2025-04-03T11:02:00",
+    "CC": [
+      "Marek Jaworski <marek.jaworski@alphacloud.com>",
+      "support-leads@alphacloud.com",
+      "data-team@szpilex.ai"
+    ],
+    "topic": "[Eskalacja] RAG Docs – błędne odpowiedzi i stara dokumentacja",
+    "content": "Cześć Tomku,\n\nprzejechaliśmy logi rag_query_log po Twoich przykładach i mamy pierwsze wnioski:\n\n- w obu case’ach RAG korzystał z dokumentów zaimportowanych PRZED wprowadzeniem pola valid_from/valid_to,\n- część starych plików billingowych ma version=NULL,\n  - przez to filtr “bierz tylko v3” w praktyce nie wykluczał ich z wyników.\n\nPlan po naszej stronie:\n\n1) Hotfix (dzisiaj):\n   - wykluczamy z indeksu dokumenty, gdzie:\n     - version IS NULL OR valid_to < now(),\n   - zawężamy RAG-a w panelu supportowym:\n     - domyślnie wyłączamy sekcję BILLING (trzeba ją kliknięciem “rozwinąć”).\n\n2) Reindeksacja BILLING:\n   - pełny reimport plików billingowych tylko dla v3,\n   - wymuszenie ustawienia valid_from/valid_to na podstawie Waszego changelog’a.\n\n3) Jakość:\n   - po reindeksacji odpalimy test regression:\n     - zestaw ~100 pytań billingowych z oznaczoną prawdą,\n     - policzymy precision@3 i wyślemy raport.\n\nDo czasu zakończenia reindeksacji rekomenduję:\n- komunikat wewnętrzny: “W obszarze BILLING RAG jest w fazie korekty – w razie wątpliwości opierajcie się na docs.alphacloud.com”.\n\nDam znać po zrobieniu hotfixa, kiedy będziemy gotowi z pełnym raportem.\n\nKasia\n\n--\nKatarzyna Pawlak\nProgram Manager | SZPILEX.ai\nDział: Product Delivery"
+  }
+]

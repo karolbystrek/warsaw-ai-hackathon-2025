@@ -1,0 +1,37 @@
+[
+  {
+    "from": "Damian Osiński <damian.osinski@stockpilot.io>",
+    "to": [
+      "Karina Wrona <karina.wrona@ecommax.pl>"
+    ],
+    "date": "2025-02-02T09:12:00",
+    "CC": [
+      "logistyka@ecommax.pl"
+    ],
+    "topic": "StockPilot – rezerwacje stanów i backorder",
+    "content": "Cześć Karina,\npropozycja logiki:\n\n- zamówienie klienta:\n  - jeśli stan >= zamówiona ilość → rezerwujemy towar,\n  - jeśli stan < zamówiona ilość → blokujemy zamówienie (brak możliwości złożenia).\n\n- nie obsługujemy backorderów w MVP (dużo komplikacji logistycznych).\n\nDaje to prosty model, łatwy do wdrożenia w 6 tygodni.\n\nDamian\n\n--\nDamian Osiński\nProduct Owner | StockPilot.io"
+  },
+  {
+    "from": "Karina Wrona <karina.wrona@ecommax.pl>",
+    "to": [
+      "Damian Osiński <damian.osinski@stockpilot.io>"
+    ],
+    "date": "2025-02-02T10:00:00",
+    "CC": [
+      "logistyka@ecommax.pl"
+    ],
+    "topic": "StockPilot – rezerwacje stanów i backorder",
+    "content": "Cześć,\nniestety to \"nie przejdzie\":\n\n- w modzie sezonowej:\n  - część towaru mamy \"w drodze\",\n  - chcemy przyjmować zamówienia nawet jeśli stan magazynowy = 0, ale jest potwierdzenie dostawy.\n\nCzyli:\n- backorder jest dla nas krytyczny.\n\nKarina"
+  },
+  {
+    "from": "Damian Osiński <damian.osinski@stockpilot.io>",
+    "to": [
+      "Karina Wrona <karina.wrona@ecommax.pl>",
+      "logistyka@ecommax.pl"
+    ],
+    "date": "2025-02-02T10:42:00",
+    "CC": null,
+    "topic": "StockPilot – rezerwacje stanów i backorder",
+    "content": "OK, to obracamy logikę:\n\n- wprowadzamy:\n  - stan magazynowy (on hand),\n  - stan w dostawie (inbound),\n  - próg \"ile możemy sprzedać na backorder\" per produkt.\n\nNowy model:\n- jeśli on hand >= ilość → standardowa rezerwacja,\n- jeśli on hand < ilość, ale on hand + inbound >= ilość → zamówienie przyjęte jako backorder, z komunikatem \"wysyłka po dacie X\",\n- jeśli on hand + inbound < ilość → zamówienie blokowane.\n\nNa MVP proponuję:\n- backorder tylko dla wybranych kategorii (np. buty, kurtki).\n\nDamian"
+  }
+]

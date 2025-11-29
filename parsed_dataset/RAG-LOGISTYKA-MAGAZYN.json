@@ -1,0 +1,37 @@
+[
+  {
+    "from": "Michał Rataj <michal.rataj@szpilex.ai>",
+    "to": [
+      "Agnieszka Sokołowska <agnieszka.sokolowska@logimax.pl>"
+    ],
+    "date": "2025-02-14T09:00:00",
+    "CC": [
+      "Krzysztof Baran <krzysztof.baran@logimax.pl>"
+    ],
+    "topic": "RAG Logistyka – zakres dokumentów magazynowych",
+    "content": "Cześć,\ndla RAG-a wspierającego operacje magazynowe proponuję indeksować:\n- instrukcje przyjęcia towaru (Inbound),\n- procedury kompletacji i pakowania (Picking/Packing),\n- zasady inwentaryzacji,\n- instrukcje BHP na magazynie,\n- schematy oznaczeń stref (A/B/C, strefy chłodnicze, ADR itd.).\n\nCzy są jakieś dokumenty, których nie powinniśmy indeksować (np. specyficzne umowy z operatorami, cenniki)?\n\nMichał\n\n--\nMichał Rataj\nSolution Architect – Logistics | SZPILEX.ai"
+  },
+  {
+    "from": "Agnieszka Sokołowska <agnieszka.sokolowska@logimax.pl>",
+    "to": [
+      "Michał Rataj <michal.rataj@szpilex.ai>"
+    ],
+    "date": "2025-02-14T09:52:00",
+    "CC": [
+      "Krzysztof Baran <krzysztof.baran@logimax.pl>"
+    ],
+    "topic": "RAG Logistyka – zakres dokumentów magazynowych",
+    "content": "Cześć,\nnie indeksujcie:\n- cenników usług logistycznych,\n- indywidualnych SLA dla kluczowych klientów,\n- raportów z audytów BHP.\n\nNatomiast ważne, żeby w indeksie były:\n- instrukcje obsługi wózków widłowych,\n- zasady pracy w strefach wysokiego składowania,\n- procedury przy \"peak season\" (Q4).\n\nRAG ma pomagać brygadzistom i pracownikom zmianowym w szybkim znalezieniu odpowiedzi na konkretne sytuacje operacyjne.\n\nAgnieszka"
+  },
+  {
+    "from": "Krzysztof Baran <krzysztof.baran@logimax.pl>",
+    "to": [
+      "Michał Rataj <michal.rataj@szpilex.ai>",
+      "Agnieszka Sokołowska <agnieszka.sokolowska@logimax.pl>"
+    ],
+    "date": "2025-02-14T10:30:00",
+    "CC": null,
+    "topic": "RAG Logistyka – zakres dokumentów magazynowych",
+    "content": "Dodałbym:\n- mapy magazynu z oznaczeniem stref,\n- template'y check-list przed rozpoczęciem zmiany,\n- procedury postępowania przy awarii skanera/kolektora danych.\n\nRyzyko: jeśli RAG poda starą wersję procedury, możemy mieć problem przy kontroli. Musimy zadbać o aktualność i wersjonowanie.\n\nKrzysztof"
+  }
+]

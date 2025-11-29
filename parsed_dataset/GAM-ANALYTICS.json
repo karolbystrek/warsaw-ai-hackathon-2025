@@ -1,0 +1,38 @@
+[
+  {
+    "from": "Michał Boruta <michal.boruta@playmetrics.io>",
+    "to": [
+      "Tomasz Rzepka <tomasz.rzepka@pixelcraft.studio>"
+    ],
+    "date": "2025-02-03T09:00:00",
+    "CC": [
+      "data@pixelcraft.studio"
+    ],
+    "topic": "PlayMetrics – zakres eventów (MVP)",
+    "content": "Cześć Tomek,\npropozycja na start:\n\n- eventy:\n  - app_open,\n  - level_start / level_complete,\n  - purchase_initiated / purchase_completed,\n  - ad_impression,\n  - user_churn_risk (tagowany po stronie serwera).\n\n- sampling:\n  - 100% graczy, brak próbkowania (mamy wystarczający budżet na storage).\n\nCzy możemy tak to założyć?\n\nMichał\n\n--\nMichał Boruta\nProduct Analytics Lead | PlayMetrics.io"
+  },
+  {
+    "from": "Tomasz Rzepka <tomasz.rzepka@pixelcraft.studio>",
+    "to": [
+      "Michał Boruta <michal.boruta@playmetrics.io>"
+    ],
+    "date": "2025-02-03T09:37:00",
+    "CC": [
+      "data@pixelcraft.studio"
+    ],
+    "topic": "PlayMetrics – zakres eventów (MVP)",
+    "content": "Cześć,\nzakres eventów jest OK, ale:\n\n- po rozmowie z naszym DevOpsem:\n  - przy 100% ruchu w piku możemy przebić budżet logów,\n  - szczególnie jeśli dojdą kolejne eventy w późniejszych wersjach.\n\nPropozycja:\n- pełne logowanie dla:\n  - purchase_*,\n  - level_*,\n- sampling 20–30% dla app_open i ad_impression.\n\nTomek"
+  },
+  {
+    "from": "Michał Boruta <michal.boruta@playmetrics.io>",
+    "to": [
+      "Tomasz Rzepka <tomasz.rzepka@pixelcraft.studio>"
+    ],
+    "date": "2025-02-03T10:10:00",
+    "CC": [
+      "data@pixelcraft.studio"
+    ],
+    "topic": "PlayMetrics – zakres eventów (MVP)",
+    "content": "OK, to korygujemy:\n\n- 100%:\n  - purchase_*,\n  - level_*,\n- 30%:\n  - app_open, ad_impression,\n- opcja:\n  - na potrzeby badań A/B możemy na określony czas podnosić sampling do 100% (feature flag).\n\nW praktyce cofamy się z ambitnego \"wszystko 100%\", ale z zachowaniem pełnej jakości danych tam, gdzie to najbardziej boli (monetyzacja, progresja).\n\nMichał"
+  }
+]

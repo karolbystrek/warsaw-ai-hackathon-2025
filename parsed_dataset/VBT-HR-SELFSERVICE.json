@@ -1,0 +1,26 @@
+[
+  {
+    "from": "Katarzyna Pawlak <katarzyna.pawlak@szpilex.ai>",
+    "to": [
+      "Joanna Lewandowska <joanna.lewandowska@szpilex.ai>"
+    ],
+    "date": "2025-02-25T09:08:00",
+    "CC": [
+      "Dział HR <hr@szpilex.ai>"
+    ],
+    "topic": "Voicebot HR – zakres funkcji self-service",
+    "content": "Cześć,\nprojektujemy voicebota HR dla pracowników.\nNa start proponuję, aby obsługiwał:\n- sprawdzenie liczby dni urlopu,\n- zgłoszenie nieobecności (choroba, opieka nad dzieckiem),\n- podstawowe pytania o benefity (np. prywatna opieka medyczna),\n- dane o pensji wypłaconej w ostatnim miesiącu (kwota netto/brutto) – ew. w formie skrótu.\n\nIntegracje: system kadrowy \"PeopleCore\", moduł płacowy \"PayrollX\", wewnętrzny RAG HR.\n\nCzy są funkcje, które koniecznie powinny się znaleźć w pierwszej wersji, lub takie, których nie chcemy w voicebocie w ogóle?\n\nKasia\n\n--\nKatarzyna Pawlak\nProduct Owner – HR Solutions | SZPILEX.ai"
+  },
+  {
+    "from": "Joanna Lewandowska <joanna.lewandowska@szpilex.ai>",
+    "to": [
+      "Katarzyna Pawlak <katarzyna.pawlak@szpilex.ai>"
+    ],
+    "date": "2025-02-25T10:00:00",
+    "CC": [
+      "Dział HR <hr@szpilex.ai>"
+    ],
+    "topic": "Voicebot HR – zakres funkcji self-service",
+    "content": "Cześć,\nna MVP:\n- jak najbardziej urlopy, nieobecności, benefity,\n- pensja: tylko informacja o tym, że pasek płacowy jest dostępny w portalu, bez podawania konkretnej kwoty przez telefon (kwestie bezpieczeństwa).\n\nNie chcemy przez voicebota:\n- zmiany numeru konta do wypłaty,\n- udzielania zaświadczeń o zarobkach (to nadal przez HR).\n\nJoanna\n\n--\nJoanna Lewandowska\nHR Director | SZPILEX.ai"
+  }
+]

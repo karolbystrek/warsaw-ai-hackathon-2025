@@ -1,0 +1,75 @@
+[
+  {
+    "from": "Karolina Domańska <karolina.domanska@szpilex.ai>",
+    "to": [
+      "Piotr Malinowski <piotr.malinowski@bankalfa.pl>"
+    ],
+    "date": "2025-03-03T09:15:00",
+    "CC": null,
+    "topic": "Voicebot – potwierdzenie zakresu MVP",
+    "content": "Cześć Piotr,\npodsumowując nasze dzisiejsze spotkanie:\n1. MVP voicebota obejmuje obsługę 3 głównych intencji:\n   - sprawdzenie salda,\n   - historia transakcji z 30 dni,\n   - blokada karty.\n2. Integracje: Genesys Cloud, CoreBank API v2, system CRM Salesforce.\n3. SLA rozpoznania mowy: 95% poprawnych intencji w godzinach 8–20.\n\nDaj proszę znać, czy powyższe możemy traktować jako finalny zakres MVP.\n\nPozdrawiam,\nKarolina\n\n--\nKarolina Domańska\nProject Manager | SZPILEX.ai\nDział: Banking & Conversational AI\nTel.: +48 600 111 222"
+  },
+  {
+    "from": "Piotr Malinowski <piotr.malinowski@bankalfa.pl>",
+    "to": [
+      "Karolina Domańska <karolina.domanska@szpilex.ai>"
+    ],
+    "date": "2025-03-03T11:42:00",
+    "CC": [
+      "Katarzyna Bąk <katarzyna.bak@bankalfa.pl>",
+      "Tomasz Lis <tomasz.lis@bankalfa.pl>"
+    ],
+    "topic": "Voicebot – potwierdzenie zakresu MVP",
+    "content": "Cześć Karolino,\nzatwierdzam zakres MVP z jednym zastrzeżeniem:\n- funkcja blokady karty musi uwzględniać dwustopniową autoryzację (IVR PIN + SMS OTP).\n\nRyzyko: jeśli SMS Gateway (nasz dostawca – TelSMS) nie będzie dostępny, proces blokady musi się automatycznie przekierować do konsultanta.\n\nProszę o dopisanie tego jako wymogu niefunkcjonalnego i ryzyka projektowego.\n\nPozdrawiam,\nPiotr\n\n--\nPiotr Malinowski\nTribe Lead – Bankowość Detaliczna | Bank Alfa\nTel.: +48 600 333 444"
+  },
+  {
+    "from": "Karolina Domańska <karolina.domanska@szpilex.ai>",
+    "to": [
+      "Katarzyna Bąk <katarzyna.bak@bankalfa.pl>",
+      "Tomasz Lis <tomasz.lis@bankalfa.pl>"
+    ],
+    "date": "2025-03-03T14:08:00",
+    "CC": [
+      "Piotr Malinowski <piotr.malinowski@bankalfa.pl>"
+    ],
+    "topic": "Voicebot – potwierdzenie zakresu MVP",
+    "content": "Cześć,\nwg ustaleń z Piotrem dodajemy wymaganie:\n\n- blokada karty wymaga IVR PIN (4 cyfry) + SMS OTP (6 cyfr),\n- przy 3 nieudanych próbach SMS OTP – obowiązkowy transfer do konsultanta,\n- logujemy wszystkie próby w modułach “SecurityEvents” i “FraudMonitor”.\n\nZadania:\n1. Kasia – sprawdź, czy obecny CoreBank API v2 obsługuje logowanie tych zdarzeń.\n2. Tomek – potwierdź, czy to wystarczy z perspektywy KNF i RODO.\n\nDeadline: piątek 15:00.\n\nKarolina\n\n--\nKarolina Domańska\nProject Manager | SZPILEX.ai"
+  },
+  {
+    "from": "Katarzyna Bąk <katarzyna.bak@bankalfa.pl>",
+    "to": [
+      "Karolina Domańska <karolina.domanska@szpilex.ai>"
+    ],
+    "date": "2025-03-04T09:26:00",
+    "CC": [
+      "Piotr Malinowski <piotr.malinowski@bankalfa.pl>"
+    ],
+    "topic": "Voicebot – potwierdzenie zakresu MVP",
+    "content": "Hej,\nsprawdziłam: CoreBank API v2 ma endpoint /security/events. Możemy logować:\n- typ zdarzenia (BLOCK_CARD_ATTEMPT),\n- status (SUCCESS/FAILED/TRANSFERRED),\n- kanał (VOICEBOT).\n\nRyzyko techniczne: limit 100 req/min na ten endpoint. Jeśli liczba połączeń w szczycie przekroczy ten limit, logowanie może się „rozjechać”. Proponuję dodać asynchroniczny buffer po stronie voicebota (np. Kafka topic: security-logs).\n\nKatarzyna\n\n--\nKatarzyna Bąk\nSenior Systems Analyst | Bank Alfa"
+  },
+  {
+    "from": "Tomasz Lis <tomasz.lis@bankalfa.pl>",
+    "to": [
+      "Karolina Domańska <karolina.domanska@szpilex.ai>"
+    ],
+    "date": "2025-03-04T10:03:00",
+    "CC": [
+      "Piotr Malinowski <piotr.malinowski@bankalfa.pl>"
+    ],
+    "topic": "Voicebot – potwierdzenie zakresu MVP",
+    "content": "Karolino,\nz perspektywy compliance:\n- zestaw danych jest OK pod warunkiem maskowania numeru telefonu w logach (tylko ostatnie 3 cyfry),\n- logi muszą być przechowywane max 5 lat,\n- potrzebujemy mechanizmu “right to be forgotten” powiązanego z identyfikatorem klienta.\n\nProszę, abyście uwzględnili to w projekcie architektury i backlogu.\n\nTomasz\n\n--\nTomasz Lis\nCompliance Officer | Bank Alfa"
+  },
+  {
+    "from": "Karolina Domańska <karolina.domanska@szpilex.ai>",
+    "to": [
+      "Piotr Malinowski <piotr.malinowski@bankalfa.pl>"
+    ],
+    "date": "2025-03-04T15:47:00",
+    "CC": [
+      "Katarzyna Bąk <katarzyna.bak@bankalfa.pl>",
+      "Tomasz Lis <tomasz.lis@bankalfa.pl>"
+    ],
+    "topic": "Voicebot – potwierdzenie zakresu MVP",
+    "content": "Cześć,\npodsumowuję decyzje dla MVP:\n- Zakres: 3 intencje (saldo, historia, blokada karty).\n- Autoryzacja przy blokadzie: IVR PIN + SMS OTP (dwa czynniki).\n- Logowanie zdarzeń: CoreBank API v2 + bufor w Kafka/security-logs.\n- Ryzyka:\n  - limit 100 req/min na /security/events,\n  - awaria SMS Gateway (TelSMS) → automatyczny transfer do konsultanta.\n\nZadania na sprint 3 dodane do Jiry (epik: VBT-MVP-Security).\n\nKarolina\n\n--\nKarolina Domańska\nProject Manager | SZPILEX.ai\nDział: Banking & Conversational AI"
+  }
+]

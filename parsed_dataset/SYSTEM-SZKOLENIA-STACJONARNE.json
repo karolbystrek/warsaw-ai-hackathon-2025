@@ -1,0 +1,26 @@
+[
+  {
+    "from": "Marta Olszewska <marta.olszewska@trainflow.pl>",
+    "to": [
+      "Krzysztof Banaś <krzysztof.banas@akademiabiznesu.pl>"
+    ],
+    "date": "2025-02-11T08:50:00",
+    "CC": [
+      "Biuro Szkoleń <biuro@akademiabiznesu.pl>"
+    ],
+    "topic": "TrainFlow – zakres funkcji na start",
+    "content": "Dzień dobry,\nw ramach wdrożenia TrainFlow ustaliliśmy:\n\n- moduł rejestracji uczestników (www + ręczne dopisywanie),\n- lista obecności generowana automatycznie (PDF),\n- oznaczanie statusów: zapisany / potwierdzony / uczestniczył / nieobecny,\n- generowanie faktur dla firm zgłaszających pracowników,\n- eksport danych do systemu księgowego.\n\nCzy w pierwszej fazie potrzebujecie również ankiet poszkoleniowych, czy zostawiamy to na etap 2?\n\nPozdrawiam,\nMarta\n\n--\nMarta Olszewska\nImplementation Specialist | TrainFlow"
+  },
+  {
+    "from": "Krzysztof Banaś <krzysztof.banas@akademiabiznesu.pl>",
+    "to": [
+      "Marta Olszewska <marta.olszewska@trainflow.pl>"
+    ],
+    "date": "2025-02-11T09:25:00",
+    "CC": [
+      "Biuro Szkoleń <biuro@akademiabiznesu.pl>"
+    ],
+    "topic": "TrainFlow – zakres funkcji na start",
+    "content": "Dzień dobry,\nankiety możemy przenieść na etap 2.\n\nNa start ważniejsze są:\n- poprawne rozliczenia (faktury),\n- listy obecności i raporty dla naszych trenerów.\n\nRyzyko: jeśli coś \"urwa się\" między listą obecności a fakturą, będziemy mieć reklamacje.\n\nKrzysztof\n\n--\nKrzysztof Banaś\nDyrektor ds. Szkoleń | Akademia Biznesu"
+  }
+]

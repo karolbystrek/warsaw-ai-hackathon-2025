@@ -1,0 +1,94 @@
+[
+  {
+    "from": "Katarzyna Pawlak <katarzyna.pawlak@szpilex.ai>",
+    "to": [
+      "Marek Jaworski <marek.jaworski@alphacloud.com>"
+    ],
+    "date": "2025-03-17T09:05:00",
+    "CC": [
+      "data-team@szpilex.ai",
+      "security@alphacloud.com"
+    ],
+    "topic": "RAG Docs – wstępny zakres źródeł i architektury indeksu",
+    "content": "Cześć Marku,\npodsumowując warsztaty z piątku:\n\n1) Zakres MVP:\n   - indeksujemy:\n     - AlphaCloud Docs (portal docs.alphacloud.com),\n     - wybrane przestrzenie z Confluence (\"Customer Guides\", \"Release Notes\"),\n     - publiczne artykuły z help center (Zendesk).\n   - NIE indeksujemy jeszcze:\n     - ticketów supportowych,\n     - maili 1:1 z klientami.\n\n2) Architektura:\n   - wektorówka: PostgreSQL 16 + pgvector (db: rag_docs, schema: public),\n   - kolekcje:\n     - docs_public,\n     - docs_internal,\n     - release_notes,\n   - embedding: text-embedding-3-large,\n   - LLM: gpt-4.1-mini za NAT-em, bez dostępu do publicznego internetu (tylko nasze źródła).\n\n3) Encje / metadata:\n   - product_area (CORE / BILLING / ANALYTICS),\n   - version (v1 / v2 / v3),\n   - audience (ADMIN / END_USER / DEV),\n   - valid_from / valid_to,\n   - doc_id, source_url, space_key (dla Confluence).\n\nDaj proszę znać, czy możemy to traktować jako bazę do szczegółowego designu, czy już teraz coś powinno wylecieć / dojść.\n\nPozdrawiam,\nKasia\n\n--\nKatarzyna Pawlak\nProgram Manager | SZPILEX.ai\nDział: Product Delivery"
+  },
+  {
+    "from": "Marek Jaworski <marek.jaworski@alphacloud.com>",
+    "to": [
+      "Katarzyna Pawlak <katarzyna.pawlak@szpilex.ai>"
+    ],
+    "date": "2025-03-17T10:02:00",
+    "CC": [
+      "security@alphacloud.com"
+    ],
+    "topic": "RAG Docs – wstępny zakres źródeł i architektury indeksu",
+    "content": "Cześć,\nco do źródeł – OK, z jednym dużym “ale”:\n\n- security i legal mocno naciskają, żeby:\n  - na MVP ograniczyć się do publicznych treści,\n  - tzn. help center + public AlphaCloud Docs (bez Confluence \"internal\").\n\nRyzyko: część przestrzeni Confluence zawiera nazwy klientów i fragmenty logów → potencjalne dane osobowe.\n\nPropozycja z naszej strony:\n- Etap 1:\n  - docs_public + help center (Zendesk),\n- Etap 2:\n  - dopiero Confluence, po przejściu audytu DPO.\n\nMarek\n\n--\nMarek Jaworski\nVP Product | AlphaCloud"
+  },
+  {
+    "from": "Joanna Felińska <joanna.felinska@szpilex.ai>",
+    "to": [
+      "Katarzyna Pawlak <katarzyna.pawlak@szpilex.ai>",
+      "Marek Jaworski <marek.jaworski@alphacloud.com>"
+    ],
+    "date": "2025-03-17T11:15:00",
+    "CC": [
+      "data-team@szpilex.ai"
+    ],
+    "topic": "RAG Docs – wstępny zakres źródeł i architektury indeksu",
+    "content": "Cześć,\nz perspektywy data/ML:\n\n- brak Confluence w MVP:\n  - uprości nam pierwszą iterację (mniej różnorodnych formatów),\n  - ale RAG będzie miał mniej kontekstu dot. edge-case’ów i znanych bugów.\n\nProponuję technicznie:\n- przygotować pipeline ingestion, który:\n  - ma abstrakcyjny \"SourceType\" (DOCS / ZENDESK / CONFLUENCE),\n  - w MVP działa tylko DOCS + ZENDESK,\n  - później dołączymy CONFLUENCE bez przerabiania całego kodu.\n\nEncje, które będziemy ekstrahować z dokumentów (do JSONB w kolumnie metadata):\n- ProductName,\n- FeatureFlag,\n- BreakingChangeFlag,\n- MinimalPlan (FREE / STANDARD / ENTERPRISE),\n- API_Endpoint (np. /v3/projects/{projectId}/reports).\n\nJoanna\n\n--\nJoanna Felińska\nLead Data Scientist | SZPILEX.ai"
+  },
+  {
+    "from": "Security Team AlphaCloud <security@alphacloud.com>",
+    "to": [
+      "Marek Jaworski <marek.jaworski@alphacloud.com>",
+      "Katarzyna Pawlak <katarzyna.pawlak@szpilex.ai>"
+    ],
+    "date": "2025-03-17T12:03:00",
+    "CC": [
+      "dpo@alphacloud.com"
+    ],
+    "topic": "RAG Docs – wymagania bezpieczeństwa (MVP)",
+    "content": "Cześć,\nz naszej strony warunki brzegowe:\n\n1) Data residency:\n   - wszystkie embeddingi i indeksy muszą być w regionie EU (Azure: westeurope),\n   - backupy również w EU (geo-replika do northeurope).\n\n2) PII:\n   - RAG nie może zwracać imion/nazwisk klientów ani domen z logów,\n   - wymagamy filtra PII na poziomie post-processingu (maskowanie adresów e-mail i domen klientów).\n\n3) Audyt:\n   - potrzebujemy tabeli rag_query_log:\n     - user_id (agent/support),\n     - query_text_hash,\n     - top_k_docs_ids,\n     - timestamp,\n     - rag_session_id.\n\nDopóki nie mamy pewności, że w źródłach nie ma danych osobowych, Confluence jest out-of-scope.\n\nSecurity"
+  },
+  {
+    "from": "Katarzyna Pawlak <katarzyna.pawlak@szpilex.ai>",
+    "to": [
+      "Security Team AlphaCloud <security@alphacloud.com>",
+      "Marek Jaworski <marek.jaworski@alphacloud.com>"
+    ],
+    "date": "2025-03-17T13:30:00",
+    "CC": [
+      "data-team@szpilex.ai",
+      "dpo@alphacloud.com"
+    ],
+    "topic": "RAG Docs – aktualizacja zakresu MVP po uwagach Security",
+    "content": "Cześć,\ndzięki za doprecyzowanie.\n\nNowy zakres MVP:\n\n- Źródła:\n  - AlphaCloud Docs (tylko sekcja public),\n  - Help Center (Zendesk, artykuły public).\n- Architektura:\n  - Azure PostgreSQL Flexible Server (region: westeurope),\n  - DB: rag_docs, tabela: documents (id, content, embedding, metadata JSONB, source_type, version),\n  - logi w rag_query_log (schema: audit).\n- PII:\n  - post-processing:\n    - maskowanie e-maili (user@****.com),\n    - maskowanie domen klientów (***.customer.com),\n    - regex + NER do wychwytywania przypadkowych nazw własnych.\n\nConfluence odkładamy na Etap 2, ale projektujemy pipeline ingestion z polem SourceType, żeby potem tylko \"podpiąć\" nowe źródło.\n\nKasia"
+  },
+  {
+    "from": "DPO AlphaCloud <dpo@alphacloud.com>",
+    "to": [
+      "Katarzyna Pawlak <katarzyna.pawlak@szpilex.ai>",
+      "Security Team AlphaCloud <security@alphacloud.com>"
+    ],
+    "date": "2025-03-17T15:05:00",
+    "CC": [
+      "Marek Jaworski <marek.jaworski@alphacloud.com>"
+    ],
+    "topic": "RAG Docs – uwagi DPO do zakresu MVP",
+    "content": "Cześć,\npotwierdzam, że:\n\n- przy źródłach ograniczonych do public docs + help center,\n- przy data residency wyłącznie w EU,\n- oraz przy maskowaniu e-maili/domen:\n\nmożemy potraktować projekt jako \"low risk\" z perspektywy ochrony danych osobowych.\n\nDwa dodatkowe wymagania:\n- retencja logów w rag_query_log max 12 miesięcy,\n- wpisanie procesu do rejestru czynności przetwarzania (ID: DPO-2025-021).\n\nDPO AlphaCloud"
+  },
+  {
+    "from": "Katarzyna Pawlak <katarzyna.pawlak@szpilex.ai>",
+    "to": [
+      "Marek Jaworski <marek.jaworski@alphacloud.com>"
+    ],
+    "date": "2025-03-17T16:10:00",
+    "CC": [
+      "Security Team AlphaCloud <security@alphacloud.com>",
+      "dpo@alphacloud.com",
+      "data-team@szpilex.ai"
+    ],
+    "topic": "RAG Docs – finalne podsumowanie zakresu MVP",
+    "content": "Cześć,\npodsumowanie nitki (żebyśmy wszyscy mieli jeden punkt odniesienia):\n\n- Zakres źródeł w MVP:\n  - AlphaCloud Docs (public),\n  - Help Center (Zendesk, public),\n  - BEZ Confluence (Etap 2 po audycie).\n- Kluczowe encje/metadata:\n  - product_area, version, audience, valid_from, valid_to,\n  - ProductName, FeatureFlag, BreakingChangeFlag, MinimalPlan, API_Endpoint.\n- Bezpieczeństwo:\n  - region EU (westeurope + northeurope),\n  - maskowanie PII w odpowiedziach,\n  - logi w rag_query_log: user_id, query_text_hash, doc_ids, timestamp, rag_session_id, z retencją 12 miesięcy.\n- Compliance:\n  - wpis do rejestru: DPO-2025-021 (DPO potwierdził low risk).\n\nW praktyce wracamy do “bardziej zachowawczego” MVP (tylko public docs + help), ale cała architektura ingestion/indexu jest przygotowana pod dołożenie Confluence w Etapie 2 bez przepisywania systemu.\n\nJeśli z Waszej strony to jest zgodne z ustaleniami, zamykam tę nitkę i przenosimy szczegóły do Confluence (proj: RAG-DOC-ALPHA).\n\nKasia"
+  }
+]

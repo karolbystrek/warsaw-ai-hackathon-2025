@@ -1,0 +1,14 @@
+[
+  {
+    "from": "Kamil Borowiec <kamil.borowiec@eduxo.ai>",
+    "to": [
+      "Sylwia Jankowska <sylwia.jankowska@traininghub.pl>"
+    ],
+    "date": "2025-02-18T08:55:00",
+    "CC": [
+      "Oskar Rataj <oskar.rataj@traininghub.pl>"
+    ],
+    "topic": "Platforma e-learning – zakres modułów MVP",
+    "content": "Cześć Sylwio,\npodsumowując nasze ustalenia:\n\n1. Moduły w ramach MVP:\n   - katalog kursów z podziałem na kategorie (sprzedaż, obsługa klienta, leadership),\n   - odtwarzacz lekcji wideo + materiały PDF,\n   - quizy wiedzy na końcu modułów,\n   - certyfikaty ukończenia (PDF z logo klienta),\n   - panel administratora klienta (przypisywanie kursów użytkownikom, raporty ukończeń).\n\n2. Ścieżki:\n   - możliwość tworzenia ścieżek szkoleniowych (np. “Onboarding handlowca”),\n   - wymóg ukończenia kursów w określonej kolejności.\n\nPytanie: czy w MVP wymagacie integracji z Waszym obecnym SSO (Azure AD), czy możemy to zrobić jako etap 2?\n\nKamil\n\n--\nKamil Borowiec\nProduct Lead | Eduxo.ai\nTel.: +48 600 777 888"
+  }
+]

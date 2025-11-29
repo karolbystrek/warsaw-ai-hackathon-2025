@@ -1,0 +1,26 @@
+[
+  {
+    "from": "Karol Małecki <karol.malecki@fleetmind.io>",
+    "to": [
+      "Joanna Baran <joanna.baran@poltranslog.pl>"
+    ],
+    "date": "2025-03-05T09:10:00",
+    "CC": [
+      "Adam Lis <adam.lis@poltranslog.pl>"
+    ],
+    "topic": "System floty – potwierdzenie zakresu MVP (telemetria i GPS)",
+    "content": "Cześć Joanno,\npodsumowując nasze wczorajsze spotkanie:\n\n1. Zakres MVP systemu floty:\n   - monitorowanie lokalizacji pojazdów w czasie zbliżonym do rzeczywistego (odświeżanie co 30 sek.),\n   - podstawowe parametry telematyczne: prędkość, przebieg, czas pracy silnika, postój,\n   - widok mapy z filtrami (trasa dziś / ostatnie 7 dni),\n   - lista pojazdów z informacją: numer rejestracyjny, kierowca, status (w trasie / postój / serwis).\n\n2. Integracje:\n   - obecne urządzenia GPS (dostawca: TrackPro),\n   - import listy pojazdów z ERP (moduł \"Majątek\").\n\n3. Użytkownicy:\n   - dyspozytorzy,\n   - kierownicy transportu,\n   - dział administracji floty.\n\nDaj proszę znać, czy coś pominęliśmy albo czy są elementy, które koniecznie chcesz mieć już w MVP.\n\nPozdrawiam,\nKarol\n\n--\nKarol Małecki\nProduct Manager | FleetMind.io\nDział: Fleet & Telematics Solutions\nTel.: +48 600 321 987"
+  },
+  {
+    "from": "Joanna Baran <joanna.baran@poltranslog.pl>",
+    "to": [
+      "Karol Małecki <karol.malecki@fleetmind.io>"
+    ],
+    "date": "2025-03-05T10:02:00",
+    "CC": [
+      "Adam Lis <adam.lis@poltranslog.pl>"
+    ],
+    "topic": "System floty – potwierdzenie zakresu MVP (telemetria i GPS)",
+    "content": "Cześć,\nzakres wygląda bardzo sensownie.\n\nDoprecyzujmy tylko:\n- chcemy widzieć również status sygnału GPS (online/offline),\n- przydatna będzie flaga \"ostatni kontakt z pojazdem\" (data/godzina),\n- dla dyspozytorów kluczowe jest wskazanie, które pojazdy są najbliżej wskazanego punktu (np. adres klienta).\n\nRyzyko operacyjne: brak aktualnej lokalizacji przy pilnych zleceniach → musimy jasno widzieć, że pojazd nie nadaje sygnału.\n\nJoanna\n\n--\nJoanna Baran\nKierownik Działu Transportu | PolTransLog"
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "from": "Karolina Domańska <karolina.domanska@szpilex.ai>",
+    "to": [
+      "Piotr Malinowski <piotr.malinowski@bankalfa.pl>",
+      "Marketing Banku Alfa <marketing@bankalfa.pl>"
+    ],
+    "date": "2025-04-04T11:03:00",
+    "CC": [
+      "Tomasz Lis <tomasz.lis@bankalfa.pl>",
+      "Joanna Kwiecień <joanna.kwiecien@szpilex.ai>"
+    ],
+    "topic": "Voicebot – koniecznie scenariusze cross-sell (!)",
+    "content": "Cześć,\nda się :)\n\nProponuję kompromis:\n1. MVP (2025 H1):\n   - 4 scenariusze obsługowe (saldo, historia, blokada, reset hasła),\n   - brak faktycznego cross-sell,\n   - ALE: wzbogacamy logi o dane, które potem wykorzystamy do oceny potencjału sprzedażowego (np. częstotliwość dzwonienia, salda).\n\n2. Architektura:\n   - projektujemy intent router i warstwę \"kampanii\" tak, żeby w 2026 tylko podpiąć moduł scoringu i skrypty sprzedażowe,\n   - w UI będzie miejsce na \"widget sprzedażowy\", ale niewidoczny w MVP.\n\nW efekcie:\n- zakres funkcjonalny teraz = stricte obsługa,\n- architektonicznie = gotowość na cross-sell bez \"rzeźby\" za rok.\n\nKarolina"
+  },
+  {
+    "from": "Piotr Malinowski <piotr.malinowski@bankalfa.pl>",
+    "to": [
+      "Karolina Domańska <karolina.domanska@szpilex.ai>",
+      "Marketing Banku Alfa <marketing@bankalfa.pl>"
+    ],
+    "date": "2025-04-04T12:30:00",
+    "CC": [
+      "Tomasz Lis <tomasz.lis@bankalfa.pl>"
+    ],
+    "topic": "Voicebot – koniecznie scenariusze cross-sell (!)",
+    "content": "OK, ustalmy tak:\n\n- oficjalny zakres MVP:\n  - 4 intencje obsługowe,\n  - brak scenariuszy sprzedażowych,\n- architektura:\n  - z \"hookami\" pod cross-sell w 2026 (zgodnie z propozycją Karoliny),\n- marketing:\n  - dorzucimy to jako osobny stream w roadmapie 2026, z osobnym budżetem.\n\nW praktyce wracamy więc do pierwotnego \"obsługowego\" MVP, ale bogatszego o dane i gotowego pod przyszłą sprzedaż.\n\nZ mojej strony to jest finalna decyzja.\n\nPiotr"
+  }
+]

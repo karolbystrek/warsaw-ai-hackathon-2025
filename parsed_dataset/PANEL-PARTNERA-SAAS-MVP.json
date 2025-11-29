@@ -1,0 +1,26 @@
+[
+  {
+    "from": "Joanna Cieślak <joanna.cieslak@cloudsync.io>",
+    "to": [
+      "Łukasz Tomasik <lukasz.tomasik@resellerpro.pl>"
+    ],
+    "date": "2025-03-02T09:05:00",
+    "CC": [
+      "partnerzy@cloudsync.io"
+    ],
+    "topic": "CloudSync – zakres panelu partnera",
+    "content": "Cześć Łukasz,\nzgodnie z rozmową:\n\n1. Partner portal ma umożliwiać:\n   - rejestrację leadów (z informacją o kliencie i potencjalnym planie),\n   - podgląd statusu leada (open / in progress / closed-won / closed-lost),\n   - podgląd prowizji naliczonych i wypłaconych.\n\n2. Zasady:\n   - lead jest \"zarezerwowany\" dla partnera na 60 dni,\n   - po 60 dniach bez aktywności lead wraca do puli ogólnej.\n\nCzy taka logika pasuje do Waszego modelu partnerskiego?\n\nAsia\n\n--\nJoanna Cieślak\nChannel Program Manager | CloudSync"
+  },
+  {
+    "from": "Łukasz Tomasik <lukasz.tomasik@resellerpro.pl>",
+    "to": [
+      "Joanna Cieślak <joanna.cieslak@cloudsync.io>"
+    ],
+    "date": "2025-03-02T09:48:00",
+    "CC": [
+      "partnerzy@cloudsync.io"
+    ],
+    "topic": "CloudSync – zakres panelu partnera",
+    "content": "Cześć,\ntak, ale doprecyzujmy:\n\n- chcemy możliwość przedłużenia rezerwacji leada (np. o kolejne 30 dni) na wniosek partnera,\n- dobrze byłoby widzieć przychód MRR/ARR z klienta, jeśli lead został wygrany.\n\nRyzyko: spory o to \"kto jest właścicielem klienta\" – panel ma to maksymalnie czytelnie pokazywać.\n\nŁukasz\n\n--\nŁukasz Tomasik\nCEO | ResellerPro"
+  }
+]

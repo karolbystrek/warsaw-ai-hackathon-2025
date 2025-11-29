@@ -1,0 +1,12 @@
+[
+  {
+    "from": "AI Cloud Alliance <events@aicloud-alliance.com>",
+    "to": [
+      "Katarzyna Pawlak <katarzyna.pawlak@szpilex.ai>"
+    ],
+    "date": "2025-04-08T09:02:00",
+    "CC": null,
+    "topic": "",
+    "content": "Hi Katarzyna,\n\nwe’d like to invite you to our upcoming webinar:\n\nTitle: Practical RAG Patterns for Enterprises – Beyond the Demo\nDate: 2025-04-24, 17:00–18:30 CET\nFormat: live webinar (Zoom)\nSpeakers:\n- Michael Young – Head of AI, DataNimbus\n- Priya Rao – Principal Architect, CloudSense\n\nYou’ll learn:\n- how other SaaS vendors structure their documentation for RAG,\n- common pitfalls with permissions, PII and hallucinations,\n- real-world latency / cost trade-offs on vector DB + LLM stacks,\n- a short live demo of production RAG setups.\n\nRegistration link was sent in a separate calendar invite,\nbut you can also sign up via our portal using your work e-mail address.\n\nWe hope to see you there!\n\nBest regards,\nAI Cloud Alliance Events Team"
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "from": "Karol Małecki <karol.malecki@fleetmind.io>",
+    "to": [
+      "Joanna Baran <joanna.baran@poltranslog.pl>"
+    ],
+    "date": "2025-03-12T09:20:00",
+    "CC": [
+      "Dział HR <hr@poltranslog.pl>",
+      "Dział Prawny <legal@poltranslog.pl>"
+    ],
+    "topic": "System floty – scoring kierowców i polityka flotowa",
+    "content": "Cześć,\nwracamy do tematu oceny stylu jazdy kierowców.\n\nPropozycja modelu scoringu:\n- parametry:\n  - liczba ostrych hamowań,\n  - przyspieszenia powyżej progu,\n  - przekroczenia prędkości względem limitu,\n  - czas jazdy bez przerwy powyżej X godzin.\n\n- skala:\n  - wynik 0–100, gdzie 100 = wzorowy styl jazdy,\n  - klasy: zielony (80–100), żółty (60–79), czerwony (<60).\n\nPytania:\n1. Czy scoring ma być widoczny dla kierowców, czy tylko dla przełożonych?\n2. Jakie konsekwencje chcecie powiązać z \"czerwoną\" kategorią?\n\nKarol\n\n--\nKarol Małecki\nProduct Manager | FleetMind.io"
+  },
+  {
+    "from": "Dział HR <hr@poltranslog.pl>",
+    "to": [
+      "Karol Małecki <karol.malecki@fleetmind.io>"
+    ],
+    "date": "2025-03-12T10:05:00",
+    "CC": [
+      "Joanna Baran <joanna.baran@poltranslog.pl>",
+      "Dział Prawny <legal@poltranslog.pl>"
+    ],
+    "topic": "System floty – scoring kierowców i polityka flotowa",
+    "content": "Cześć,\nz punktu widzenia HR:\n\n- scoring powinien być:\n  - widoczny dla kierowcy (żeby wiedział, co poprawić),\n  - widoczny dla bezpośredniego przełożonego.\n\n- konsekwencje \"czerwonej\" kategorii:\n  - najpierw szkolenie z eco-drivingu / bezpieczeństwa,\n  - dopiero przy braku poprawy – możliwe działania dyscyplinujące.\n\nMusimy unikać sytuacji, w której scoring jest używany wyłącznie \"karząco\".\n\nHR PolTransLog"
+  },
+  {
+    "from": "Dział Prawny <legal@poltranslog.pl>",
+    "to": [
+      "Karol Małecki <karol.malecki@fleetmind.io>",
+      "Dział HR <hr@poltranslog.pl>",
+      "Joanna Baran <joanna.baran@poltranslog.pl>"
+    ],
+    "date": "2025-03-12T10:42:00",
+    "CC": null,
+    "topic": "System floty – scoring kierowców i polityka flotowa",
+    "content": "Cześć,\nz punktu widzenia compliance:\n\n- system nie może:\n  - służyć do ciągłego śledzenia kierowców po godzinach pracy,\n  - wyświetlać lokalizacji prywatnych przejazdów (w przypadku aut do użytku mieszanego).\n\nPotrzebujemy:\n- wyraźnego rozdziału \"jazda służbowa\" vs \"jazda prywatna\",\n- zapisów w polityce flotowej, które opisują sposób użycia danych telemetrycznych.\n\nDział Prawny"
+  },
+  {
+    "from": "Joanna Baran <joanna.baran@poltranslog.pl>",
+    "to": [
+      "Karol Małecki <karol.malecki@fleetmind.io>"
+    ],
+    "date": "2025-03-12T11:30:00",
+    "CC": [
+      "Dział HR <hr@poltranslog.pl>",
+      "Dział Prawny <legal@poltranslog.pl>"
+    ],
+    "topic": "System floty – scoring kierowców i polityka flotowa",
+    "content": "Podsumowanie:\n\n- scoring 0–100, klasy: zielony/żółty/czerwony,\n- widoczny dla kierowcy i przełożonego,\n- \"czerwony\" = najpierw szkolenie, później ewentualne działania HR,\n- prywatne przejazdy wyłączone z lokalizacji, tylko agregaty (np. liczba km prywatnych).\n\nProśba: przygotujcie z Waszej strony draft ekranów dla kierowców (jak widzą swój wynik) + propozycję zapisów do polityki flotowej.\n\nJoanna"
+  }
+]

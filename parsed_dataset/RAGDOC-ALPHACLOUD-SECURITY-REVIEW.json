@@ -1,0 +1,15 @@
+[
+  {
+    "from": "Security Team AlphaCloud <security@alphacloud.com>",
+    "to": [
+      "Katarzyna Pawlak <katarzyna.pawlak@szpilex.ai>"
+    ],
+    "date": "2025-04-18T09:20:00",
+    "CC": [
+      "dpo@alphacloud.com",
+      "marek.jaworski@alphacloud.com"
+    ],
+    "topic": "RAG Docs – wymagania security przed włączeniem Confluence",
+    "content": "Cześć,\n\nwracamy do tematu rozszerzenia RAG-a o Confluence (Etap 2).\nZanim damy formalne “GO”, potrzebujemy doprecyzować kilka kwestii:\n\n1) Redaction pipeline:\n   - czy jesteście w stanie przed indeksacją:\n     - wycinać fragmenty z potencjalnymi danymi osobowymi (logi, nazwy klientów, domeny),\n   - czy jedziemy podejściem:\n     - “indeksujemy całość, ale maskujemy na wyjściu”?\n\n2) Scope:\n   - czy macie mechanizm “deny-list” dla space_key,\n   - żebyśmy mogli wykluczyć:\n     - np. przestrzenie typu “HR”, “Legal”, “Finance”?\n\n3) Audyt:\n   - czy w rag_query_log pojawi się informacja z jakiego źródła przyszły dokumenty:\n     - np. source_type=CONFLUENCE, space_key=XXX?\n\nBez spełnienia powyższych punktów nie będziemy mogli “przepchnąć” Confluence przez DPO.\n\nDaj proszę znać:\n- co już jest zaimplementowane,\n- a co wymaga dodatkowego developmentu.\n\nSecurity Team"
+  }
+]

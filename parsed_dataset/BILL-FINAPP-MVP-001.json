@@ -1,0 +1,14 @@
+[
+  {
+    "from": "Rafał Czerwiński <rafal.czerwinski@billstream.io>",
+    "to": [
+      "Monika Zając <monika.zajac@finapp.pl>"
+    ],
+    "date": "2025-01-30T09:30:00",
+    "CC": [
+      "Paweł Tomaszek <pawel.tomaszek@finapp.pl>"
+    ],
+    "topic": "Billstream – zakres obsługi faktur w MVP",
+    "content": "Cześć Moniko,\nzgodnie z ustaleniami:\n\n1. W ramach MVP system ma obsługiwać:\n   - faktury sprzedażowe (B2B, B2C),\n   - faktury korygujące,\n   - proformy.\n\n2. Waluty:\n   - PLN, EUR, USD,\n   - automatyczne pobieranie kursów NBP (dla PLN) i ECB (dla EUR/USD).\n\n3. Podatki:\n   - stawki VAT: 0%, 5%, 8%, 23%,\n   - obsługa odwrotnego obciążenia (reverse charge) dla transakcji wewnątrz UE.\n\nPotrzebuję potwierdzenia, czy na start musimy wspierać także OSS (One Stop Shop) dla sprzedaży cyfrowej, czy to temat na później?\n\nRafał\n\n--\nRafał Czerwiński\nFounder & CTO | Billstream"
+  }
+]

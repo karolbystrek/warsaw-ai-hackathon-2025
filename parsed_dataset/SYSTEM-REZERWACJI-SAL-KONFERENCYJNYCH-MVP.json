@@ -1,0 +1,26 @@
+[
+  {
+    "from": "Aleksandra Bielawska <aleksandra.bielawska@officesuite.io>",
+    "to": [
+      "Marcin Górny <marcin.gorny@polstar.com>"
+    ],
+    "date": "2025-01-29T09:00:00",
+    "CC": [
+      "Office Management <office@polstar.com>"
+    ],
+    "topic": "OfficeSuite – zasady rezerwacji sal",
+    "content": "Cześć Marcin,\nw ramach systemu rezerwacji sal ustaliliśmy wstępnie:\n\n- integracja z Exchange/Outlook (tworzenie eventów w kalendarzu),\n- podział sal wg pojemności i wyposażenia (TV, VC, tablica),\n- zasady:\n  - max 2 h jednorazowej rezerwacji dla pojedynczego użytkownika,\n  - brak możliwości blokowania całego dnia.\n\nCzy macie jeszcze jakieś \"niepisane\" reguły, które powinniśmy sformalizować w systemie?\n\nOla\n\n--\nAleksandra Bielawska\nProduct Manager | OfficeSuite.io"
+  },
+  {
+    "from": "Marcin Górny <marcin.gorny@polstar.com>",
+    "to": [
+      "Aleksandra Bielawska <aleksandra.bielawska@officesuite.io>"
+    ],
+    "date": "2025-01-29T09:40:00",
+    "CC": [
+      "Office Management <office@polstar.com>"
+    ],
+    "topic": "OfficeSuite – zasady rezerwacji sal",
+    "content": "Cześć,\nniepisane zasady:\n\n- spotkania 1:1 nie powinny zajmować największych sal,\n- rezerwacje \"na wszelki wypadek\" (i niewykorzystane) są bardzo źle widziane,\n- chcemy mieć raport: ile rezerwacji kończy się brakiem obecności uczestników.\n\nRyzyko: jeśli system nie będzie tego \"karał\", ludzie dalej będą nadużywać.\n\nMarcin"
+  }
+]

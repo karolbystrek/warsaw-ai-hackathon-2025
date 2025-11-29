@@ -1,0 +1,25 @@
+[
+  {
+    "from": "Dorota Maj <dorota.maj@fieldcrm.io>",
+    "to": [
+      "Marta Frączak <marta.fraczak@agromax.pl>",
+      "Kacper Wysocki <kacper.wysocki@agromax.pl>"
+    ],
+    "date": "2025-03-10T09:05:00",
+    "CC": null,
+    "topic": "CRM terenowy – raporty i wskaźniki",
+    "content": "Cześć,\nprzygotowujemy zakres raportów w CRM dla sprzedaży terenowej.\n\nPropozycje KPI:\n- liczba wizyt / tydzień / handlowiec,\n- konwersja lead → oferta → wygrana,\n- średnia wartość szansy,\n- liczba \"uśpionych\" klientów (brak wizyty > 90 dni).\n\nRaporty:\n- widok dla handlowca (jego liczby),\n- widok dla RSM (zestawienie zespołu),\n- widok dla zarządu (agregaty regionów).\n\nCzy potrzebujecie jeszcze innych perspektyw (np. produktowych)?\n\nDorota\n\n--\nDorota Maj\nProduct Manager | FieldCRM.io"
+  },
+  {
+    "from": "Marta Frączak <marta.fraczak@agromax.pl>",
+    "to": [
+      "Dorota Maj <dorota.maj@fieldcrm.io>"
+    ],
+    "date": "2025-03-10T09:47:00",
+    "CC": [
+      "Kacper Wysocki <kacper.wysocki@agromax.pl>"
+    ],
+    "topic": "CRM terenowy – raporty i wskaźniki",
+    "content": "Cześć,\nz mojej strony brakuje:\n\n- podziału sprzedaży wg linii produktowych,\n- wskaźnika \"cross-sell\" (ile produktów sprzedajemy jednemu klientowi),\n- zestawienia wizyt, po których nie powstała żadna szansa.\n\nTo ostatnie jest ważne, żeby zidentyfikować \"wizyty grzecznościowe\" bez efektu.\n\nMarta"
+  }
+]

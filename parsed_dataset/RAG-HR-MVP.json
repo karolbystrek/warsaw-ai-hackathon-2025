@@ -1,0 +1,47 @@
+[
+  {
+    "from": "Katarzyna Pawlak <katarzyna.pawlak@szpilex.ai>",
+    "to": [
+      "Joanna Lewandowska <joanna.lewandowska@szpilex.ai>",
+      "Łukasz Wójcik <lukasz.wojcik@szpilex.ai>"
+    ],
+    "date": "2025-01-20T10:12:00",
+    "CC": null,
+    "topic": "RAG HR – zakres dokumentów do indeksacji",
+    "content": "Cześć,\nplan na RAG dla HR:\n- zakres: polityki urlopowe, benefity, procedury rekrutacyjne, instrukcje on/offboarding,\n- źródła: SharePoint/HR, pliki PDF, prezentacje z onboardingu,\n- użytkownicy: wszyscy pracownicy SZPILEX.ai (ok. 250 osób).\n\nCzy są dokumenty, których nie powinniśmy indeksować (np. poufne wynagrodzenia)?\n\nKasia\n\n--\nKatarzyna Pawlak\nHR Product Owner | SZPILEX.ai\nDział: People & Culture"
+  },
+  {
+    "from": "Joanna Lewandowska <joanna.lewandowska@szpilex.ai>",
+    "to": [
+      "Katarzyna Pawlak <katarzyna.pawlak@szpilex.ai>"
+    ],
+    "date": "2025-01-20T11:45:00",
+    "CC": [
+      "Łukasz Wójcik <lukasz.wojcik@szpilex.ai>"
+    ],
+    "topic": "RAG HR – zakres dokumentów do indeksacji",
+    "content": "Kasia,\nnie indeksujemy:\n- arkuszy z widełkami wynagrodzeń (Compensation_Grids.xlsx),\n- dokumentów z indywidualnymi uzgodnieniami,\n- notatek z rozmów 1:1.\n\nWażne: potrzebujemy wersjonowania polityk, np. \"Polityka urlopowa v3 – od 01.03.2025\". Odpowiedzi RAG muszą odnosić się do konkretnej wersji i daty obowiązywania.\n\nJoanna\n\n--\nJoanna Lewandowska\nHR Director | SZPILEX.ai"
+  },
+  {
+    "from": "Łukasz Wójcik <lukasz.wojcik@szpilex.ai>",
+    "to": [
+      "Katarzyna Pawlak <katarzyna.pawlak@szpilex.ai>",
+      "Joanna Lewandowska <joanna.lewandowska@szpilex.ai>"
+    ],
+    "date": "2025-01-20T14:03:00",
+    "CC": null,
+    "topic": "RAG HR – zakres dokumentów do indeksacji",
+    "content": "Hej,\ntechnicznie możemy:\n- dodać meta-dane: doc_version, effective_from, effective_to,\n- w zapytaniu do RAG domyślnie wybierać dokument z effective_from <= today <= effective_to.\n\nRyzyko: część starych dokumentów nie ma wpisanej daty. Proponuję:\n- domyślnie effective_from = data uploadu do SharePoint,\n- dla kluczowych polityk HR ręczna korekta.\n\nŁukasz\n\n--\nŁukasz Wójcik\nEnterprise Architect | SZPILEX.ai\nDział: Internal Systems"
+  },
+  {
+    "from": "Katarzyna Pawlak <katarzyna.pawlak@szpilex.ai>",
+    "to": [
+      "Joanna Lewandowska <joanna.lewandowska@szpilex.ai>",
+      "Łukasz Wójcik <lukasz.wojcik@szpilex.ai>"
+    ],
+    "date": "2025-01-21T09:27:00",
+    "CC": null,
+    "topic": "RAG HR – zakres dokumentów do indeksacji",
+    "content": "Podsumowując:\n- indeksujemy tylko dokumenty \"globalne\" HR, bez arkuszy wynagrodzeń,\n- dodajemy metadata: doc_version, effective_from, effective_to,\n- dla starych dokumentów datę bierzemy z uploadu, z możliwością nadpisania przez HR.\n\nRyzyko biznesowe: błędna odpowiedź dot. liczby dni urlopu → proszę HR o przegląd najczęściej używanych dokumentów przed produkcją.\n\nKasia\n\n--\nKatarzyna Pawlak\nHR Product Owner | SZPILEX.ai"
+  }
+]

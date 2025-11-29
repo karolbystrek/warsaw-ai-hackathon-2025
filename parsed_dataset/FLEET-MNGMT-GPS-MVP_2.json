@@ -1,0 +1,14 @@
+[
+  {
+    "from": "Adam Lis <adam.lis@poltranslog.pl>",
+    "to": [
+      "Karol Małecki <karol.malecki@fleetmind.io>"
+    ],
+    "date": "2025-03-05T10:45:00",
+    "CC": [
+      "Joanna Baran <joanna.baran@poltranslog.pl>"
+    ],
+    "topic": "System floty – potwierdzenie zakresu MVP (telemetria i GPS)",
+    "content": "Cześć,\nz mojej strony ważne jest jeszcze:\n\n- oznaczenie pojazdów z ładunkami wrażliwymi (ADR, chłodnia),\n- możliwość podglądu prędkości na trasie w formie \"heatmapy\" (czy kierowca jechał zbyt szybko),\n- eksport danych z trasy do CSV (na potrzeby analiz i ewentualnych reklamacji).\n\nAdam\n\n--\nAdam Lis\nFleet Coordinator | PolTransLog"
+  }
+]

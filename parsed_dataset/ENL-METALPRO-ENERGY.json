@@ -1,0 +1,14 @@
+[
+  {
+    "from": "Krzysztof Dębski <krzysztof.debski@enerlytics.io>",
+    "to": [
+      "Ewa Słowik <ewa.slowik@metalpro.pl>"
+    ],
+    "date": "2025-02-06T08:50:00",
+    "CC": [
+      "Jakub Rosiński <jakub.rosinski@metalpro.pl>"
+    ],
+    "topic": "Enerlytics – zakres monitoringu energii (wstępny)",
+    "content": "Cześć Ewo,\npropozycja na start:\n\n- zbieramy dane:\n  - główny licznik energii,\n  - liczniki na liniach produkcyjnych A/B/C,\n  - częstotliwość próbkowania: co 1 minutę.\n\n- dashboard:\n  - zużycie godzinowe i dzienne,\n  - porównanie linii A/B/C,\n  - alert, jeśli przekroczymy ustalony limit mocy.\n\nSzacuję ok. 6 tygodni pracy do prostego MVP.\n\nKrzysiek\n\n--\nKrzysztof Dębski\nIoT Product Lead | Enerlytics.io"
+  }
+]

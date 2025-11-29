@@ -1,0 +1,38 @@
+[
+  {
+    "from": "Robert Musiał <robert.musial@qmetrix.io>",
+    "to": [
+      "Katarzyna Duda <katarzyna.duda@metalform.pl>"
+    ],
+    "date": "2025-01-28T08:55:00",
+    "CC": [
+      "jakosc@metalform.pl"
+    ],
+    "topic": "QMetrix – audyty jakości i obsługa niezgodności",
+    "content": "Cześć Kasiu,\nna start proponuję:\n\n- audyty:\n  - checklisty per linia produkcyjna,\n  - ocena \"zaliczone / niezaliczone\" na poziomie pytania.\n\n- niezgodności:\n  - każde \"niezaliczone\" pytanie automatycznie tworzy rekord niezgodności,\n  - wymagane jest przypisanie właściciela i terminu korekty.\n\nDzięki temu nic nam nie \"ucieknie\" z audytów.\n\nRobert\n\n--\nRobert Musiał\nQMS Product Lead | QMetrix.io"
+  },
+  {
+    "from": "Katarzyna Duda <katarzyna.duda@metalform.pl>",
+    "to": [
+      "Robert Musiał <robert.musial@qmetrix.io>"
+    ],
+    "date": "2025-01-28T09:30:00",
+    "CC": [
+      "jakosc@metalform.pl"
+    ],
+    "topic": "QMetrix – audyty jakości i obsługa niezgodności",
+    "content": "Cześć,\nproblem jest taki, że:\n\n- część \"niezaliczeń\" to drobnostki (brak podpisu, źle odłożony formularz),\n- gdy z wszystkiego robimy niezgodność:\n  - system robi się przeładowany,\n  - ludzie przestają traktować zgłoszenia poważnie.\n\nProponuję:\n- rozróżnić: uwaga / niezgodność,\n- tylko część pytań w checkliście oznaczyć jako \"krytyczne\" (tam automatycznie tworzymy niezgodność).\n\nKasia\n\n--\nKatarzyna Duda\nKierownik Działu Jakości | MetalForm"
+  },
+  {
+    "from": "Robert Musiał <robert.musial@qmetrix.io>",
+    "to": [
+      "Katarzyna Duda <katarzyna.duda@metalform.pl>"
+    ],
+    "date": "2025-01-28T10:05:00",
+    "CC": [
+      "jakosc@metalform.pl"
+    ],
+    "topic": "QMetrix – audyty jakości i obsługa niezgodności",
+    "content": "Jasne, zmieniamy założenia:\n\n- checklisty:\n  - pytania: normalne / krytyczne,\n- wynik audytu:\n  - niezaliczone pytanie normalne → uwaga,\n  - niezaliczone pytanie krytyczne → automatyczna niezgodność.\n\nDodatkowo:\n- w UI damy filtr: \"tylko niezgodności\", żeby nie mieszać ich z drobnymi uwagami.\n\nCzyli cofamy się z \"wszystko = niezgodność\" do bardziej realistycznego podziału.\n\nRobert"
+  }
+]

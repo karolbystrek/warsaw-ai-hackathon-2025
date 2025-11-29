@@ -1,0 +1,37 @@
+[
+  {
+    "from": "Kamila Zając <kamila.zajac@datavista.io>",
+    "to": [
+      "Piotr Tomala <piotr.tomala@retailmax.eu>"
+    ],
+    "date": "2025-02-03T09:20:00",
+    "CC": [
+      "Zarząd RetailMax <zarzad@retailmax.eu>"
+    ],
+    "topic": "BI Sprzedaż – zakres dashboardów",
+    "content": "Cześć Piotr,\nw ramach projektu BI dla RetailMax proponujemy:\n\n1. Dashboard \"Executive\":\n   - sprzedaż dzienna/tygodniowa/miesięczna,\n   - porównanie rok do roku,\n   - top 10 sklepów i bottom 10 sklepów.\n\n2. Dashboard \"Sklep\":\n   - sprzedaż per kategoria,\n   - liczba paragonów,\n   - średnia wartość koszyka.\n\n3. Źródła:\n   - POS (sprzedaż),\n   - system lojalnościowy,\n   - dane budżetowe (Excel).\n\nCzy są jeszcze jakieś wskaźniki \"must have\" dla zarządu?\n\nKamila\n\n--\nKamila Zając\nBI Consultant | Datavista.io"
+  },
+  {
+    "from": "Piotr Tomala <piotr.tomala@retailmax.eu>",
+    "to": [
+      "Kamila Zając <kamila.zajac@datavista.io>"
+    ],
+    "date": "2025-02-03T10:05:00",
+    "CC": [
+      "Zarząd RetailMax <zarzad@retailmax.eu>"
+    ],
+    "topic": "BI Sprzedaż – zakres dashboardów",
+    "content": "Cześć,\nzarząd mocno patrzy na:\n\n- marżę brutto per kategoria,\n- udział promocji w sprzedaży,\n- udział sprzedaży lojalnościowej vs \"ulicznej\".\n\nRyzyko: jeśli dashboard nie pokaże kontekstu (np. dużej kampanii marketingowej), liczby będą mylone z \"organicznymi\".\n\nPiotr\n\n--\nPiotr Tomala\nCommercial Director | RetailMax"
+  },
+  {
+    "from": "Kamila Zając <kamila.zajac@datavista.io>",
+    "to": [
+      "Piotr Tomala <piotr.tomala@retailmax.eu>",
+      "Zarząd RetailMax <zarzad@retailmax.eu>"
+    ],
+    "date": "2025-02-03T11:30:00",
+    "CC": null,
+    "topic": "BI Sprzedaż – zakres dashboardów",
+    "content": "Dzięki,\ndodamy:\n- marżę per kategoria,\n- udział promocji,\n- rozbicie sprzedaży lojalnościowej.\n\nWprowadzimy też eventy marketingowe jako osobną warstwę (np. kampanie TV, gazetki) – żeby łatwiej interpretować piki sprzedaży.\n\nKamila"
+  }
+]

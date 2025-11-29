@@ -1,0 +1,33 @@
+[
+  {
+    "from": "Michał Wróbel <michal.wrobel@szpilex.ai>",
+    "to": [
+      "helpdesk@szpilex.ai"
+    ],
+    "date": "2025-02-01T08:55:00",
+    "CC": null,
+    "topic": "Voicebot IT – definicja zakresu",
+    "content": "Cześć,\nprojektujemy voicebota dla helpdesku IT. Zakres na start:\n- reset hasła do Active Directory,\n- odblokowanie konta VPN,\n- status zgłoszenia w Jira Service Management,\n- zgłoszenie problemu z laptopem (ticket auto-tworzenie).\n\nIntegracje: AD, VPN Gateway (Fortinet), Jira API.\n\nCzy brakuje jakichś kluczowych przypadków?\n\nMichał\n\n--\nMichał Wróbel\nIT Services Product Manager | SZPILEX.ai"
+  },
+  {
+    "from": "Robert Zieliński <robert.zielinski@szpilex.ai>",
+    "to": [
+      "Michał Wróbel <michal.wrobel@szpilex.ai>"
+    ],
+    "date": "2025-02-01T10:18:00",
+    "CC": null,
+    "topic": "Voicebot IT – definicja zakresu",
+    "content": "Dodałbym:\n- \"Nie działa Outlook\" → szybkie instrukcje + ticket,\n- reset tokenu do MFA (Azure AD).\n\nRyzyko: przy niepoprawnej identyfikacji użytkownika voicebot może resetować hasło nie tej osobie. Potrzebujemy min. 2 form weryfikacji (ID + kod SMS lub aplikacja).\n\nRobert\n\n--\nRobert Zieliński\nIT Operations Lead | SZPILEX.ai"
+  },
+  {
+    "from": "Michał Wróbel <michal.wrobel@szpilex.ai>",
+    "to": [
+      "Robert Zieliński <robert.zielinski@szpilex.ai>",
+      "security@szpilex.ai"
+    ],
+    "date": "2025-02-01T13:06:00",
+    "CC": null,
+    "topic": "Voicebot IT – definicja zakresu",
+    "content": "Decyzje:\n- identyfikacja: login domenowy + kod SMS z systemu \"OTP-Internal\",\n- brak głosowej resetacji MFA – tylko ticket do IT,\n- logowanie wszystkich operacji w IT_AuditLog (SQL).\n\nRyzyka:\n- awaria OTP-Internal → fallback do \"przekieruj do agenta IT\",\n- socjotechnika (użytkownik podaje cudzy login).\n\nMichał"
+  }
+]

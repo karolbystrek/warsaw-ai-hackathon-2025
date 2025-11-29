@@ -1,0 +1,49 @@
+[
+  {
+    "from": "Natalia Cisek <natalia.cisek@expensely.app>",
+    "to": [
+      "Piotr Gacek <piotr.gacek@globetrade.eu>"
+    ],
+    "date": "2025-03-01T09:00:00",
+    "CC": [
+      "finanse@globetrade.eu"
+    ],
+    "topic": "Expensely – zakres pilota (limity i waluty)",
+    "content": "Cześć Piotr,\nna pilota proponuję:\n\n- rozliczenia:\n  - tylko podróże europejskie,\n  - waluty: EUR, PLN, GBP,\n  - kursy – średni NBP z dnia poprzedniego.\n\n- limity:\n  - nocleg: 120 EUR / noc,\n  - diety: wg tabeli wewnętrznej (zaimportujemy jako słownik).\n\nCzy na tej podstawie możemy ruszać?\n\nNatalia\n\n--\nNatalia Cisek\nImplementation Lead | Expensely.app"
+  },
+  {
+    "from": "Piotr Gacek <piotr.gacek@globetrade.eu>",
+    "to": [
+      "Natalia Cisek <natalia.cisek@expensely.app>"
+    ],
+    "date": "2025-03-01T09:42:00",
+    "CC": [
+      "finanse@globetrade.eu"
+    ],
+    "topic": "Expensely – zakres pilota (limity i waluty)",
+    "content": "Cześć,\nmusimy rozszerzyć:\n\n- część zespołów lata do USA i Azji,\n- jeśli system nie obsłuży USD i JPY na starcie, pilot będzie \"kaleki\".\n\nPropozycja:\n- waluty: EUR, PLN, GBP, USD, JPY,\n- kursy:\n  - EBC (EUR),\n  - NBP (pozostałe),\n  - cache do 24 h.\n\nPiotr"
+  },
+  {
+    "from": "finanse@globetrade.eu",
+    "to": [
+      "Piotr Gacek <piotr.gacek@globetrade.eu>",
+      "Natalia Cisek <natalia.cisek@expensely.app>"
+    ],
+    "date": "2025-03-01T10:10:00",
+    "CC": null,
+    "topic": "Expensely – zakres pilota (limity i waluty)",
+    "content": "Cześć,\nz naszej strony OK na rozszerzenie walut, ale:\n\n- pilota i tak proponujemy ograniczyć do:\n  - jednego regionu (Europa + US east),\n  - maks. 50 użytkowników.\n\nRyzyko: jeśli od razu wrzucimy cały świat, pilota nie ogarniemy.\n\nFinanse GlobeTrade"
+  },
+  {
+    "from": "Natalia Cisek <natalia.cisek@expensely.app>",
+    "to": [
+      "Piotr Gacek <piotr.gacek@globetrade.eu>"
+    ],
+    "date": "2025-03-01T10:45:00",
+    "CC": [
+      "finanse@globetrade.eu"
+    ],
+    "topic": "Expensely – zakres pilota (limity i waluty)",
+    "content": "Podsumowanie:\n\n- funkcjonalnie:\n  - waluty: EUR, PLN, GBP, USD, JPY,\n  - kursy: EBC + NBP, cache 24 h,\n- pilotażowo:\n  - tylko wybrane regiony i 50 użytkowników.\n\nCzyli wracamy do \"węższego\" pilota, ale z pełną obsługą walut ważnych dla biznesu.\n\nNatalia"
+  }
+]
