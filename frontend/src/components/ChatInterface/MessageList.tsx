@@ -27,13 +27,14 @@ const MessageList = ({ messages, isLoading, error, onOpenModal }: MessageListPro
       ))}
 
       {isLoading && (
-        <Box className="loading-container">
-          <Box className="loading-dots">
-            <span>.</span>
-            <span>.</span>
-            <span>.</span>
+        <Box className="message-bubble-container assistant">
+          <Box className="message-bubble assistant">
+            <Box className="typing-indicator">
+              <Box className="typing-dot" />
+              <Box className="typing-dot" />
+              <Box className="typing-dot" />
+            </Box>
           </Box>
-          <span style={{ fontSize: '0.875rem', color: '#aaa' }}>Szukam odpowiedzi...</span>
         </Box>
       )}
 
