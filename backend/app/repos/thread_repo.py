@@ -34,7 +34,7 @@ async def get_threads(
             ThreadMessageSchema(
                 thread_id=thread_id,
                 emails=[e for e in group],
-                project_name=thread_map[thread_id].procjet_name,
+                project_name=thread_map[thread_id].project_name,
                 client_name=None,
                 category=None,
                 summary=None,
