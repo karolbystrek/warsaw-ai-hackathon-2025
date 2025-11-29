@@ -179,7 +179,7 @@ async def upload_emails(
 
 
 @router.get(
-    "",
+    "status",
     tags=[],
     response_model=StatusSchema,
     summary="Get status",
