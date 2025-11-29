@@ -13,7 +13,7 @@ from ..config import settings
 from ..database import get_db
 from ..models import EmailMessage, EmailThread
 from ..schemas.default import Post
-from ..schemas.email import Email
+from ..schemas.email import Email, EmailMessageSchema
 from ..utils.data_parser import parse_email_text
 from ..utils.task import process_emails
 
@@ -26,6 +26,46 @@ router = APIRouter(
 redis_conn = Redis.from_url(settings.redis_url)
 
 queue = Queue("emails", connection=redis_conn)
+
+
+@router.get(
+    "/mails/{email_id}",
+    tags=["Emails"],
+    response_model=EmailMessageSchema,
+    summary="Get email by ID",
+)
+async def get_email(email_id: int, db: AsyncSession = Depends(get_db)):
+    email = await db.get(EmailMessage, email_id)
+    if not email:
+        raise HTTPException(status_code=404, detail="Email not found")
+    return email
+
+
+@router.get(
+    "/mails/thread/{thread_id}",
+    tags=["Emails"],
+    response_model=List[EmailSchema],
+    summary="Get emails by thread ID",
+)
+async def get_emails_by_thread(thread_id: int, db: AsyncSession = Depends(get_db)):
+    result = await db.execute(
+        "SELECT * FROM email_message WHERE thread_id = :thread_id",
+        {"thread_id": thread_id},
+    )
+    emails = result.scalars().all()
+    return emails
+
+
+@router.get(
+    "/mails",
+    tags=["Emails"],
+    response_model=List[EmailSchema],
+    summary="Get all emails",
+)
+async def get_all_emails(db: AsyncSession = Depends(get_db)):
+    result = await db.execute("SELECT * FROM email_message")
+    emails = result.scalars().all()
+    return emails
 
 
 @router.post(
@@ -71,9 +111,7 @@ async def upload_emails(
                 cc_addresses=email.cc,
                 date=email.date,
                 topic=email.topic,
-                content=email.content,
-                identifier_key=None,
-                identifier_value=None,
+                content=email.content
             )
             saved_messages.append(new_email)
 
