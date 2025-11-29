@@ -1,0 +1,36 @@
+[
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-03-10T09:05:00",
+    "CC_anonymized": null,
+    "topic_anonymized": "CRM terenowy – raporty i wskaźniki",
+    "content_anonymized": "Cześć,\nprzygotowujemy zakres raportów w CRM dla sprzedaży terenowej.\n\nPropozycje [ENTITY_orgName_2]:\n- liczba wizyt / tydzień / handlowiec,\n- konwersja lead → oferta → wygrana,\n- średnia wartość szansy,\n- liczba \"uśpionych\" klientów (brak wizyty > 90 dni).\n\nRaporty:\n- widok dla handlowca (jego liczby),\n- widok dla [ENTITY_orgName_1] (zestawienie zespołu),\n- widok dla zarządu (agregaty regionów).\n\nCzy potrzebujecie jeszcze innych perspektyw (np. produktowych)?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Manager | FieldCRM.io",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "kacper.wysocki@agromax.pl",
+      "[ENTITY_persName_1]": "Dorota Maj",
+      "[ENTITY_persName_2]": "Dorota",
+      "[ENTITY_orgName_1]": "RSM",
+      "[ENTITY_orgName_2]": "KPI"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-03-10T09:47:00",
+    "CC_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "topic_anonymized": "CRM terenowy – raporty i wskaźniki",
+    "content_anonymized": "Cześć,\nz mojej strony brakuje:\n\n- podziału sprzedaży wg linii produktowych,\n- wskaźnika \"cross-sell\" (ile produktów sprzedajemy jednemu klientowi),\n- zestawienia wizyt, po których nie powstała żadna szansa.\n\nTo ostatnie jest ważne, żeby zidentyfikować \"wizyty grzecznościowe\" bez efektu.\n\n[ENTITY_persName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "kacper.wysocki@agromax.pl",
+      "[ENTITY_persName_1]": "Marta"
+    }
+  }
+]

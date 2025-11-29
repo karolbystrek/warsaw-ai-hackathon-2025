@@ -2,7 +2,6 @@
 
 __version__ = "0.1.0"
 
-from backend.app.utils.text_anonymizer.anonymizer_core import anonymize, deanonymize
-from backend.app.utils.text_anonymizer.anonymizer_main import main
+from backend.app.utils.text_anonymizer.core import anonymize, deanonymize
 
-__all__ = ["anonymize", "deanonymize", "main", "__version__"]
+__all__ = ["anonymize", "deanonymize", "__version__"]

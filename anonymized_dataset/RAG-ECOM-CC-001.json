@@ -1,0 +1,76 @@
+[
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-02-10T09:30:00",
+    "CC_anonymized": null,
+    "topic_anonymized": "[ENTITY_orgName_1] – wstępna propozycja architektury dla CC",
+    "content_anonymized": "Cześć,\npropozycja architektury [ENTITY_orgName_2] dla [ENTITY_orgName_1]:\n- źródła: Zendesk KB, [ENTITY_placeName_1]/Operations, regulaminy PDF, FAQ z www,\n- wektorówka: PostgreSQL + pgvector,\n- embeddingi: text-embedding-3-large,\n- LLM: gpt-4.1-mini z warstwą moderacji.\n\nCzy taka kombinacja pokrywa Wasze potrzeby biznesowe i compliance?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nSolution Architect | SZPILEX.ai",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "bartosz.maj@szpilex.ai",
+      "[ENTITY_persName_1]": "Łukasz Krupa",
+      "[ENTITY_orgName_1]": "Contact Center",
+      "[ENTITY_persName_2]": "Łukasz",
+      "[ENTITY_placeName_1]": "Confluence",
+      "[ENTITY_orgName_2]": "RAG"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-02-10T11:02:00",
+    "CC_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "topic_anonymized": "[ENTITY_orgName_1] – wstępna propozycja architektury dla CC",
+    "content_anonymized": "[ENTITY_persName_3],\nz biznesowego punktu widzenia: tak, pod warunkiem że:\n- system będzie rozróżniał kraje ([ENTITY_placeName_1], DE, CZ) i dobierał treści wg kraju/języka,\n- będzie możliwość oznaczania artykułów jako “do wycofania” z datą ważności (np. stare promocje).\n\nRyzyko: agent poda klientowi nieaktualne warunki zwrotu. Musimy mieć flagę valid_from / valid_to na poziomie dokumentu w indeksie.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nCustomer Service Director | eCom Client",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "bartosz.maj@szpilex.ai",
+      "[ENTITY_persName_1]": "Natalia Król",
+      "[ENTITY_orgName_1]": "RAG",
+      "[ENTITY_persName_2]": "Natalia",
+      "[ENTITY_placeName_1]": "PL",
+      "[ENTITY_persName_3]": "Michał"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-02-10T13:18:00",
+    "CC_anonymized": null,
+    "topic_anonymized": "[ENTITY_orgName_1] – wstępna propozycja architektury dla CC",
+    "content_anonymized": "Cześć,\nod strony technicznej:\n- pgvector + text-embedding-3-large jest OK,\n- rozdzielimy kolekcje na: kb_pl, kb_de, kb_cz, policy_global,\n- wprowadzimy meta-dane: country, language, channel (chat/phone/email), valid_from, valid_to.\n\nZadanie po mojej stronie: draft schematu indeksu do [ENTITY_date_1].\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nBackend Engineer | SZPILEX.ai",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "natalia.krol@ecom-client.com",
+      "[ENTITY_persName_1]": "Bartosz Maj",
+      "[ENTITY_orgName_1]": "RAG",
+      "[ENTITY_persName_2]": "Bartek",
+      "[ENTITY_date_1]": "10 grudnia"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-02-10T15:45:00",
+    "CC_anonymized": null,
+    "topic_anonymized": "[ENTITY_orgName_1] – wstępna propozycja architektury dla CC",
+    "content_anonymized": "Dzięki,\njeszcze jedna decyzja: priorytet źródeł, gdy [ENTITY_orgName_2] znajdzie konflikt:\n1. regulaminy PDF (policy_global),\n2. Zendesk KB (zatwierdzone artykuły),\n3. Confluence/[ENTITY_orgName_1] (robocze procedury).\n\nJeśli dokumenty mają sprzeczne treści, odpowiedź ma wskazywać:\n“Na podstawie regulaminu X z dnia Y oraz artykułu KB Z...”.\n\nDodajmy to jako logikę w warstwie post-processing.\n\n[ENTITY_persName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "natalia.krol@ecom-client.com",
+      "[ENTITY_persName_1]": "Łukasz",
+      "[ENTITY_orgName_1]": "Operations",
+      "[ENTITY_orgName_2]": "RAG"
+    }
+  }
+]

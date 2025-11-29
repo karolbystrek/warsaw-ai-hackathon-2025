@@ -1,0 +1,27 @@
+[
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-04-03T11:02:00",
+    "CC_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_EMAIL_1]",
+      "[ENTITY_EMAIL_1]"
+    ],
+    "topic_anonymized": "[Eskalacja] RAG Docs – błędne odpowiedzi i stara dokumentacja",
+    "content_anonymized": "Cześć [ENTITY_persName_4],\n\nprzejechaliśmy logi rag_query_log po Twoich przykładach i mamy pierwsze wnioski:\n\n- w obu case’ach [ENTITY_orgName_2] korzystał z dokumentów zaimportowanych PRZED wprowadzeniem pola valid_from/valid_to,\n- część starych plików billingowych ma version=NULL,\n  - przez to filtr “bierz tylko v3” w praktyce nie wykluczał ich z wyników.\n\nPlan po naszej stronie:\n\n1) Hotfix (dzisiaj):\n   - wykluczamy z indeksu dokumenty, gdzie:\n     - version IS NULL OR valid_to < now(),\n   - zawężamy [ENTITY_orgName_1]-a w panelu supportowym:\n     - domyślnie wyłączamy sekcję [ENTITY_placeName_2] (trzeba ją kliknięciem “rozwinąć”).\n\n2) Reindeksacja BILLING:\n   - pełny reimport plików billingowych tylko dla v3,\n   - wymuszenie ustawienia valid_from/valid_to na podstawie Waszego changelog’a.\n\n3) Jakość:\n   - po reindeksacji odpalimy test regression:\n     - zestaw ~100 pytań billingowych z oznaczoną prawdą,\n     - policzymy precision@3 i wyślemy raport.\n\nDo czasu zakończenia reindeksacji rekomenduję:\n- komunikat wewnętrzny: “W obszarze [ENTITY_placeName_1] RAG jest w fazie korekty – w razie wątpliwości opierajcie się na docs.alphacloud.com”.\n\nDam znać po zrobieniu [ENTITY_persName_3], kiedy będziemy gotowi z pełnym raportem.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProgram Manager | SZPILEX.ai\nDział: Product Delivery",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "data-team@szpilex.ai",
+      "[ENTITY_persName_1]": "Katarzyna Pawlak",
+      "[ENTITY_persName_2]": "Kasia",
+      "[ENTITY_persName_3]": "hotfixa",
+      "[ENTITY_placeName_1]": "BILLING",
+      "[ENTITY_placeName_2]": "BILLING",
+      "[ENTITY_orgName_1]": "RAG",
+      "[ENTITY_orgName_2]": "RAG",
+      "[ENTITY_persName_4]": "Tomku"
+    }
+  }
+]

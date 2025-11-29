@@ -1,0 +1,68 @@
+[
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-01-25T10:00:00",
+    "CC_anonymized": [
+      "[ENTITY_EMAIL_1]"
+    ],
+    "topic_anonymized": "[ENTITY_persName_1] – typy biletów i zasady zwrotów",
+    "content_anonymized": "Cześć [ENTITY_persName_3],\npropozycja:\n\n- typy biletów:\n  - standard,\n  - VIP,\n  - early bird.\n\n- zwroty:\n  - do 14 dni przed wydarzeniem – 100%,\n  - 13–7 dni – 50%,\n  - <7 dni – brak zwrotu.\n\nTo jest najczęściej spotykany model. Czy pasuje?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Manager | EventLane.io",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "finanse@liveculture.pl",
+      "[ENTITY_persName_1]": "Ola Pierzchała",
+      "[ENTITY_persName_2]": "Ola",
+      "[ENTITY_persName_3]": "Michał"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-01-25T10:36:00",
+    "CC_anonymized": [
+      "[ENTITY_EMAIL_1]"
+    ],
+    "topic_anonymized": "[ENTITY_persName_1] – typy biletów i zasady zwrotów",
+    "content_anonymized": "Cześć,\nmusimy to trochę złagodzić:\n\n- publiczność jest przyzwyczajona do:\n  - 100% zwrotu do 7 dni przed,\n  - 50% w ostatnim tygodniu,\n- całkowity brak zwrotów <7 dni może być wizerunkowo słaby.\n\nProponuję:\n- 100% do 7 dni,\n- 50% do 24 h,\n- <24 h – brak zwrotu.\n\n[ENTITY_persName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "finanse@liveculture.pl",
+      "[ENTITY_persName_1]": "Michał"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_EMAIL_1]",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-01-25T11:05:00",
+    "CC_anonymized": null,
+    "topic_anonymized": "[ENTITY_persName_1] – typy biletów i zasady zwrotów",
+    "content_anonymized": "Cześć,\nz punktu widzenia finansów:\n\n- model zaproponowany przez [ENTITY_persName_1] jest OK,\n- ale chcemy mieć możliwość:\n  - oznaczenia konkretnego wydarzenia jako \"non-refundable\" (np. małe, niszowe, z wysokimi kosztami stałymi).\n\nBez tego część eventów będzie ryzykowna przy dużej liczbie zwrotów w ostatniej chwili.\n\n[ENTITY_orgName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "ola.pierzchala@eventlane.io",
+      "[ENTITY_persName_1]": "Michała",
+      "[ENTITY_orgName_1]": "Finanse LiveCulture"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-01-25T11:40:00",
+    "CC_anonymized": [
+      "[ENTITY_EMAIL_1]"
+    ],
+    "topic_anonymized": "[ENTITY_persName_1] – typy biletów i zasady zwrotów",
+    "content_anonymized": "Podsumowanie:\n\n- domyślny model:\n  - 100% zwrotu do 7 dni,\n  - 50% do 24 h,\n  - <24 h – brak zwrotu,\n- opcja na poziomie wydarzenia:\n  - \"non-refundable\" (brak zwrotów, z jasnym komunikatem przy zakupie).\n\nCzyli z grubsza wracamy do bardziej przyjaznego modelu zwrotów, ale z możliwością zaostrzenia zasad tam, gdzie to biznesowo konieczne.\n\n[ENTITY_persName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "finanse@liveculture.pl",
+      "[ENTITY_persName_1]": "Ola"
+    }
+  }
+]

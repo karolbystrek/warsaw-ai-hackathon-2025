@@ -1,0 +1,34 @@
+[
+  {
+    "from_anonymized": "dr [ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-02-14T09:30:00",
+    "CC_anonymized": [
+      "[ENTITY_EMAIL_1]"
+    ],
+    "topic_anonymized": "MediLine – zakres wizyt telemedycznych (MVP)",
+    "content_anonymized": "Dzień dobry,\nco do typów wizyt – zgoda.\n\nNatomiast:\n- nie chcemy automatycznego wystawiania recept na bazie samych notatek,\n- lekarze i tak muszą to świadomie kliknąć.\n\nProszę:\n- zostawić generowanie e-recepty/e-skierowania jako akcję po stronie lekarza (przycisk),\n- dopiero wtedy dane trafiają do P1.\n\n[ENTITY_persName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "rejestracja@centrum-zdrowia24.pl",
+      "[ENTITY_persName_1]": "Anna Ptak"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "dr [ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-02-14T10:05:00",
+    "CC_anonymized": [
+      "[ENTITY_EMAIL_1]"
+    ],
+    "topic_anonymized": "MediLine – zakres wizyt telemedycznych (MVP)",
+    "content_anonymized": "Rozumiem, cofamy więc automatyzację o jeden krok:\n\n- system:\n  - podpowiada lekarzowi dane pacjenta i historię leków,\n  - proponuje szkic recepty na podstawie szablonu wizyty,\n- lekarz:\n  - musi ręcznie zatwierdzić wystawienie (lub poprawić).\n\nW praktyce:\n- wracamy do bardziej \"manualnego\" modelu,\n- ale nadal skracamy czas wypisywania dokumentów.\n\n[ENTITY_persName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "rejestracja@centrum-zdrowia24.pl",
+      "[ENTITY_persName_1]": "Adam"
+    }
+  }
+]

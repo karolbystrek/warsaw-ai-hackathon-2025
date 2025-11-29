@@ -1,0 +1,52 @@
+[
+  {
+    "from_anonymized": "[ENTITY_persName_1]",
+    "to_anonymized": [
+      "[ENTITY_EMAIL_1]"
+    ],
+    "date": "2025-02-01T09:05:00",
+    "CC_anonymized": [
+      "[ENTITY_EMAIL_1]"
+    ],
+    "topic_anonymized": "EdClass – zakres funkcji na start",
+    "content_anonymized": "Dzień dobry,\npropozycja zakresu MVP:\n\n- moduły:\n  - wpisywanie ocen (wagi, średnie),\n  - frekwencja (obecność/nieobecność/spóźnienie),\n  - uwagi pozytywne i negatywne,\n  - dostęp rodziców do podglądu wszystkiego w czasie rzeczywistym.\n\nDodatkowo:\n- prosty moduł wiadomości nauczyciel–rodzic.\n\nCzy możemy założyć pełną transparentność ocen/uwag dla rodziców od razu po wpisaniu?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]Product Manager | [ENTITY_orgName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "rada_pedagogiczna@lo-kopernik.edu.pl",
+      "[ENTITY_persName_1]": "Monika Góra\n",
+      "[ENTITY_orgName_1]": "EdClass.pl",
+      "[ENTITY_persName_2]": "Monika"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_EMAIL_1]",
+    "to_anonymized": [
+      "[ENTITY_persName_1]"
+    ],
+    "date": "2025-02-01T09:48:00",
+    "CC_anonymized": [
+      "[ENTITY_EMAIL_1]"
+    ],
+    "topic_anonymized": "EdClass – zakres funkcji na start",
+    "content_anonymized": "Dzień dobry,\nogólnie zgoda, ale:\n\n- część nauczycieli sygnalizuje, że:\n  - chciałaby mieć możliwość \"roboczego\" wpisania oceny, zanim pokaże ją uczniowi/rodzicowi,\n  - podobnie z uwagami – czasem wymagają konsultacji z wychowawcą.\n\nPropozycja:\n- status oceny/uwagi: robocza / opublikowana,\n- rodzice widzą tylko opublikowane.\n\nDyrektor",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "rada_pedagogiczna@lo-kopernik.edu.pl",
+      "[ENTITY_persName_1]": "Monika Góra <monika.gora@edclass.pl"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1]",
+    "to_anonymized": [
+      "[ENTITY_EMAIL_1]"
+    ],
+    "date": "2025-02-01T10:20:00",
+    "CC_anonymized": [
+      "[ENTITY_EMAIL_1]"
+    ],
+    "topic_anonymized": "EdClass – zakres funkcji na start",
+    "content_anonymized": "Dobrze, czyli:\n\n- MVP:\n  - oceny i uwagi z dwoma statusami (robocza/opublikowana),\n  - rodzice widzą tylko opublikowane,\n- domyślne zachowanie:\n  - ocena dodana jako robocza, nauczyciel decyduje o publikacji.\n\nCzyli cofamy się z pełnej \"real-time\" transparentności, ale dajemy nauczycielom bufor bezpieczeństwa.\n\n[ENTITY_persName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "rada_pedagogiczna@lo-kopernik.edu.pl",
+      "[ENTITY_persName_1]": "Monika"
+    }
+  }
+]

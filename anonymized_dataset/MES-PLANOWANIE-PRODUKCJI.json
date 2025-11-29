@@ -1,0 +1,56 @@
+[
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-01-19T08:55:00",
+    "CC_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "topic_anonymized": "MES – zakres obsługi zleceń produkcyjnych",
+    "content_anonymized": "Cześć [ENTITY_persName_3],\nzgodnie z ustaleniami:\n\n1. System MES ma obsługiwać:\n   - zlecenia produkcyjne z [ENTITY_orgName_2] (statusy: PLANNED, IN_PROGRESS, DONE, SCRAPPED),\n   - raportowanie czasu pracy na gniazdach produkcyjnych,\n   - rejestrację przestojów z przyczyną.\n\n2. Integracja:\n   - import zleceń z [ENTITY_orgName_1] raz na 15 minut,\n   - eksport statusów zleceń z MES do ERP.\n\nCzy na MVP potrzebujecie również śledzenia partii materiału (traceability), czy to temat na kolejną fazę?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nImplementation Consultant | FactoryFlow.io\n[ENTITY_placeName_1].: +48 609 000 321",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "marek.czaja@metaltech.pl",
+      "[ENTITY_persName_1]": "Paweł Lichoń",
+      "[ENTITY_placeName_1]": "Tel",
+      "[ENTITY_persName_2]": "Paweł",
+      "[ENTITY_orgName_1]": "ERP",
+      "[ENTITY_orgName_2]": "ERP",
+      "[ENTITY_persName_3]": "Ewo"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-01-19T09:32:00",
+    "CC_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "topic_anonymized": "MES – zakres obsługi zleceń produkcyjnych",
+    "content_anonymized": "Cześć,\ntraceability jest ważne, ale nie na sam start.\nNa MVP:\n- wystarczy śledzenie na poziomie zlecenia,\n- ale chcemy mieć już w modelu danych możliwość późniejszego dodania numerów partii.\n\nRyzyko: jeśli teraz to całkowicie pominiemy, późniejsza migracja będzie droga.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nKierownik [ENTITY_orgName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "marek.czaja@metaltech.pl",
+      "[ENTITY_persName_1]": "Ewa Nowak",
+      "[ENTITY_orgName_1]": "Produkcji | MetalTech",
+      "[ENTITY_persName_2]": "Ewa"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-01-19T10:05:00",
+    "CC_anonymized": null,
+    "topic_anonymized": "MES – zakres obsługi zleceń produkcyjnych",
+    "content_anonymized": "Dodam z perspektywy utrzymania ruchu:\n- potrzebujemy katalogu przyczyn przestojów (np. awaria, brak materiału, brak operatora),\n- w przyszłości chcielibyśmy łączyć dane o przestojach z CMMS.\n\n[ENTITY_persName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "ewa.nowak@metaltech.pl",
+      "[ENTITY_persName_1]": "Marek"
+    }
+  }
+]

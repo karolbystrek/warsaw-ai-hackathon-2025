@@ -1,0 +1,56 @@
+[
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-01-27T09:00:00",
+    "CC_anonymized": [
+      "Tech Leads <[ENTITY_EMAIL_1]>"
+    ],
+    "topic_anonymized": "[ENTITY_orgName_1] – konfiguracja tablic Kanban",
+    "content_anonymized": "Cześć [ENTITY_persName_3],\nna podstawie warsztatów z zespołami [ENTITY_orgName_1] proponujemy defaultową tablicę:\n\n- Backlog\n- Selected for Development\n- In Progress\n- Code Review\n- Testing\n- Ready for Release\n- Done\n\nDodatkowo:\n- limity WIP na \"In Progress\" i \"Code Review\",\n- SLA na \"Code Review\" (max 2 dni).\n\nCzy takie ustawienia pasują do Waszych procesów, czy potrzebne są dodatkowe kolumny (np. \"Blocked\")?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Manager | FlowBoard",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "techleads@devhouse.pl",
+      "[ENTITY_persName_1]": "Szymon Ratajczak",
+      "[ENTITY_orgName_1]": "dev",
+      "[ENTITY_persName_2]": "Szymon",
+      "[ENTITY_persName_3]": "Dorota"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-01-27T09:42:00",
+    "CC_anonymized": [
+      "Tech Leads <[ENTITY_EMAIL_1]>"
+    ],
+    "topic_anonymized": "[ENTITY_orgName_1] – konfiguracja tablic Kanban",
+    "content_anonymized": "Cześć,\npotrzebujemy jednak kolumny \"Blocked\":\n- przydaje się przy zewnętrznych zależnościach (np. czekamy na klienta),\n- chcemy raportować ile pracy \"stoi\" za długo.\n\nLimity WIP – OK, ale chcemy, żeby dało się je konfigurować per zespół.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nHead of Delivery | DevHouse",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "techleads@devhouse.pl",
+      "[ENTITY_persName_1]": "Dorota Stach",
+      "[ENTITY_orgName_1]": "FlowBoard",
+      "[ENTITY_persName_2]": "Dorota"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "Tech Leads <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-01-27T10:20:00",
+    "CC_anonymized": null,
+    "topic_anonymized": "[ENTITY_orgName_1] – konfiguracja tablic Kanban",
+    "content_anonymized": "Dzięki,\ndodamy:\n- kolumnę \"Blocked\",\n- konfigurację WIP per tablica/zespół,\n- raport \"czas w kolumnie\" (ile karta spędza w In Progress, [ENTITY_persName_2] itd.).\n\nRyzyko: przy zbyt wielu customizacjach tablice między zespołami staną się nieporównywalne – warto wypracować kilka standardów.\n\n[ENTITY_persName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "techleads@devhouse.pl",
+      "[ENTITY_persName_1]": "Szymon",
+      "[ENTITY_orgName_1]": "FlowBoard",
+      "[ENTITY_persName_2]": "Blocked"
+    }
+  }
+]

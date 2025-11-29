@@ -1,0 +1,21 @@
+[
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_EMAIL_1]",
+      "[ENTITY_EMAIL_1]"
+    ],
+    "date": "2025-04-09T12:27:00",
+    "CC_anonymized": null,
+    "topic_anonymized": "",
+    "content_anonymized": "Cześć,\n\nrobimy luźne brown-bag session (wewnętrzne, nieformalna prezentacja przy lunchu):\n\nTemat: “Jak działają nasze modele churn? – od featurów do decyzji biznesowej”\nData: [ENTITY_date_1]-04-18, [ENTITY_time_2] [ENTITY_time_1]13:00\nForma: hybryda – sala “Barcelona” + Teams (stream)\n\nDla kogo:\n- PM, analitycy, ML inżynierowie,\n- wszyscy, którzy zadają (lub powinni zadawać) pytania:\n  - “co właściwie oznacza, że klient ma score 0,82?”\n\nPlan:\n- krótkie intro o ChurnPredictor-v3 (use case [ENTITY_orgName_1]),\n- jak czytać raporty z ML Monitoring (Model Health, drift, business metrics),\n- Q&A – pytania o edge-case’y, ograniczenia, plany na v4.\n\nNie ma obowiązkowej rejestracji,\nale mile widziana jest szybka odpowiedź “Tak/Nie”, żebyśmy wiedzieli, ile zamówić pizz 🍕\n\n[ENTITY_persName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "pm-team@szpilex.ai",
+      "[ENTITY_persName_1]": "Anna",
+      "[ENTITY_orgName_1]": "TelGO",
+      "[ENTITY_time_1]": "12:00–",
+      "[ENTITY_time_2]": "godz.",
+      "[ENTITY_date_1]": "2025"
+    }
+  }
+]

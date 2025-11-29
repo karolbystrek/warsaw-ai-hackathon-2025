@@ -1,0 +1,53 @@
+[
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-01-29T08:55:00",
+    "CC_anonymized": [
+      "[ENTITY_EMAIL_1]"
+    ],
+    "topic_anonymized": "[ENTITY_persName_1] – założenia dla magazynu cross-dock (MVP)",
+    "content_anonymized": "Cześć [ENTITY_persName_3],\nzałożenia bazowe:\n\n- magazyn cross-dock:\n  - brak klasycznego składowania na lokacjach,\n  - towar wchodzi, jest sortowany i wychodzi w ciągu 24 h.\n\n- w systemie:\n  - tylko strefy przyjęcia i wysyłki,\n  - statusy przesyłek: [ENTITY_orgName_1], SORTING, LOADED, DEPARTED.\n\nChcemy uniknąć nadmiernej komplikacji lokalizacjami.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Owner | LogiSoft.io",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "operacje@speedlogistics.pl",
+      "[ENTITY_persName_1]": "Łukasz Rosiak",
+      "[ENTITY_persName_2]": "Łukasz",
+      "[ENTITY_orgName_1]": "ARRIVED",
+      "[ENTITY_persName_3]": "Ewelina"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [],
+    "date": "2025-01-29T09:30:00",
+    "CC_anonymized": null,
+    "topic_anonymized": "",
+    "content_anonymized": "To: [ENTITY_persName_3] <[ENTITY_EMAIL_2]>\nDW: [ENTITY_EMAIL_1]\nTemat: [ENTITY_persName_2] WMS – założenia dla magazynu cross-dock (MVP)\n\nCześć,\nw 95% przypadków to prawda,\nale:\n\n- mamy klientów \"project cargo\", gdzie:\n  - towar bywa zatrzymany na 48–72 h (np. czekamy na dokumenty),\n  - musimy wiedzieć gdzie dokładnie stoi.\n\nCzyli:\n- potrzebujemy prostego modelu lokalizacji \"tymczasowych\".\n\n[ENTITY_persName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "operacje@speedlogistics.pl",
+      "[ENTITY_persName_1]": "Ewelina",
+      "[ENTITY_persName_2]": "LogiSoft",
+      "[ENTITY_EMAIL_2]": "lukasz.rosiak@logisoft.io",
+      "[ENTITY_persName_3]": "Łukasz Rosiak"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-01-29T10:05:00",
+    "CC_anonymized": [
+      "[ENTITY_EMAIL_1]"
+    ],
+    "topic_anonymized": "[ENTITY_persName_1] – założenia dla magazynu cross-dock (MVP)",
+    "content_anonymized": "Rozumiem, to robimy tak:\n\n- standard:\n  - dalej zakładamy brak składowania, tylko strefy in/out,\n- wyjątek:\n  - włączamy opcję \"buffer locations\" (np. BUFF-01…BUFF-20) dla przesyłek zatrzymanych >24 h,\n  - towar na bufferze ma osobny [ENTITY_orgName_1] (72 h).\n\nCzyli nie budujemy pełnego WMS-a lokalizacyjnego, ale dodajemy cienką warstwę dla przypadków specjalnych.\n\n[ENTITY_persName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "operacje@speedlogistics.pl",
+      "[ENTITY_persName_1]": "Łukasz",
+      "[ENTITY_orgName_1]": "SLA"
+    }
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-03-05T09:02:00",
+    "CC_anonymized": null,
+    "topic_anonymized": "Dane treningowe do [ENTITY_orgName_1] – źródła i anonimizacja",
+    "content_anonymized": "Cześć,\npotrzebujemy podejścia do danych treningowych dla [ENTITY_orgName_1] voicebota:\n- źródło: nagrania z infolinii z ostatnich 12 miesięcy,\n- docelowo ok. 50k transkrypcji,\n- wymagania: pełna anonimizacja danych osobowych (imię, nazwisko, PESEL, numer karty, numer telefonu).\n\n[ENTITY_persName_3] – zaproponujesz pipeline anonimizacji + ryzyka?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nData Science Lead | SZPILEX.ai",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "piotr.malinowski@bankalfa.pl",
+      "[ENTITY_persName_1]": "Jakub Serafin",
+      "[ENTITY_orgName_1]": "NLU",
+      "[ENTITY_persName_2]": "Jakub",
+      "[ENTITY_persName_3]": "Olga"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-03-05T11:21:00",
+    "CC_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "topic_anonymized": "Dane treningowe do [ENTITY_orgName_1] – źródła i anonimizacja",
+    "content_anonymized": "Hej,\npropozycja:\n- ETL w [ENTITY_placeName_1],\n- transkrypcja przez [ENTITY_orgName_5] ([ENTITY_orgName_4]),\n- anonimizacja rule-based + model [ENTITY_orgName_3] uczony na wewnętrznych danych.\n\nRyzyka:\n1. Jakość transkrypcji w hałasie – [ENTITY_orgName_2] może przekraczać 20%.\n2. Niepełna anonimizacja – konieczny manualny sampling 1% danych.\n\nZadania:\n- przygotuję [ENTITY_orgName_1] do [ENTITY_date_2],\n- potrzebuję dostępu do S3: bank-raw-calls-[ENTITY_date_1].\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nML Engineer | SZPILEX.ai",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "piotr.malinowski@bankalfa.pl",
+      "[ENTITY_persName_1]": "Olga Kępa",
+      "[ENTITY_orgName_1]": "POC",
+      "[ENTITY_persName_2]": "Olga",
+      "[ENTITY_date_1]": "2024",
+      "[ENTITY_date_2]": "20 marca",
+      "[ENTITY_orgName_2]": "WER",
+      "[ENTITY_orgName_3]": "NER",
+      "[ENTITY_orgName_4]": "pl-PL",
+      "[ENTITY_orgName_5]": "Azure Cognitive Services",
+      "[ENTITY_placeName_1]": "Databricks"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-03-05T13:37:00",
+    "CC_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "topic_anonymized": "Dane treningowe do [ENTITY_orgName_1] – źródła i anonimizacja",
+    "content_anonymized": "[ENTITY_persName_4],\nzgoda na dostęp do S3: bank-raw-calls-[ENTITY_date_1], ale:\n- dostęp tylko z whitelista IP,\n- brak możliwości eksportu danych poza [ENTITY_orgName_3],\n- proszę o rejestr użytkowników z dostępem + logi w [ENTITY_orgName_2].\n\n[ENTITY_persName_3] – potwierdź, że to spełnia wymogi regulacyjne.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nTribe Lead – Bankowość Detaliczna | [ENTITY_orgName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "marta.sudol@bankalfa.pl",
+      "[ENTITY_persName_1]": "Piotr Malinowski",
+      "[ENTITY_orgName_1]": "Bank Alfa",
+      "[ENTITY_persName_2]": "Piotr",
+      "[ENTITY_persName_3]": "Marta",
+      "[ENTITY_orgName_2]": "CloudTrail",
+      "[ENTITY_orgName_3]": "VPC",
+      "[ENTITY_date_1]": "2024",
+      "[ENTITY_persName_4]": "Olgo"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-03-05T15:10:00",
+    "CC_anonymized": null,
+    "topic_anonymized": "Dane treningowe do [ENTITY_orgName_1] – źródła i anonimizacja",
+    "content_anonymized": "Potwierdzam, że przy powyższych ograniczeniach i pełnej anonimizacji dane mogą być użyte do trenowania [ENTITY_orgName_3].\nProszę tylko o:\n- dokument “Data Processing Agreement – [ENTITY_orgName_2],\n- wpisanie projektu do rejestru procesów danych osobowych (ID: DPO-[ENTITY_date_2]-[ENTITY_date_1]).\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nData Protection Officer | [ENTITY_orgName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "piotr.malinowski@bankalfa.pl",
+      "[ENTITY_persName_1]": "Marta Sudoł",
+      "[ENTITY_orgName_1]": "Bank Alfa",
+      "[ENTITY_persName_2]": "Marta",
+      "[ENTITY_date_1]": "014",
+      "[ENTITY_date_2]": "2025",
+      "[ENTITY_orgName_2]": "NLU Voicebot”",
+      "[ENTITY_orgName_3]": "NLU"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-03-06T10:03:00",
+    "CC_anonymized": null,
+    "topic_anonymized": "Dane treningowe do [ENTITY_orgName_1] – źródła i anonimizacja",
+    "content_anonymized": "Cześć,\npodsumowanie nitki:\n- Pipeline: Databricks + Azure Cognitive Services + wewnętrzny NER.\n- Dane: ~50k transkrypcji z 12 miesięcy, po pełnej anonimizacji.\n- Id procesu w rejestrze: DPO-[ENTITY_date_1]-014.\n- Kluczowe ryzyka: jakość transkrykcji (hałas), niepełna anonimizacja → sampling 1%.\n\nZamykam temat na tym etapie.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nData Science Lead | SZPILEX.ai",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "marta.sudol@bankalfa.pl",
+      "[ENTITY_persName_1]": "Jakub Serafin",
+      "[ENTITY_orgName_1]": "NLU",
+      "[ENTITY_persName_2]": "Jakub",
+      "[ENTITY_date_1]": "2025"
+    }
+  }
+]

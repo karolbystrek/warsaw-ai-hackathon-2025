@@ -1,0 +1,66 @@
+[
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-05-05T09:12:00",
+    "CC_anonymized": [
+      "[ENTITY_EMAIL_1]",
+      "[ENTITY_EMAIL_1]"
+    ],
+    "topic_anonymized": "RAG Docs – rozjazd deklaracji sprzedaży ze scope’em MVP",
+    "content_anonymized": "Cześć [ENTITY_persName_7],\n\nmamy małe “zamieszanie” po ostatnim [ENTITY_orgName_5] z dużym klientem [ENTITY_persName_6] (AcmeCorp).\n\nHandlowiec ([ENTITY_persName_5]) w prezentacji sprzedażowej pokazał slajd, na którym:\n- w roadmapie na Q3 znalazł się punkt:\n  - “[ENTITY_orgName_4] obejmuje: public docs + help center + ticket history + fragmenty logów”.\n\nProblem:\n- w naszych ustaleniach MVP + Etap 2:\n  - ticket history i logi są OUT (ze względu na PII / [ENTITY_orgName_3] / [ENTITY_orgName_2]),\n  - a [ENTITY_persName_4] i tak jeszcze nie wyszło z pilota.\n\nKlient już się “zakochał” w wizji:\n- agent zadaje pytanie,\n- [ENTITY_orgName_1] widzi wszystko: dokumentację, tickety, logi,\n- “jeden asystent do wszystkiego”.\n\nZanim powiem [ENTITY_persName_3], że się zagalopował:\n- chciałbym wiedzieć, co jest REALNE:\n  - czy w ogóle bierzemy tickets/logs jako potencjalne źródła (np. w [ENTITY_date_1]),\n  - czy to jest dla Was “deal-breaker” z perspektywy architektury i security.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nVP Product | AlphaCloud",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "security@alphacloud.com",
+      "[ENTITY_persName_1]": "Marek Jaworski",
+      "[ENTITY_persName_2]": "Marek",
+      "[ENTITY_date_1]": "2026",
+      "[ENTITY_persName_3]": "Piotrowi",
+      "[ENTITY_orgName_1]": "RAG",
+      "[ENTITY_persName_4]": "Confluence",
+      "[ENTITY_orgName_2]": "DPO",
+      "[ENTITY_orgName_3]": "Security",
+      "[ENTITY_orgName_4]": "RAG",
+      "[ENTITY_persName_5]": "Piotr",
+      "[ENTITY_persName_6]": "ENTERPRISE",
+      "[ENTITY_orgName_5]": "QBR",
+      "[ENTITY_persName_7]": "Kasiu"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-05-05T09:29:00",
+    "CC_anonymized": [
+      "[ENTITY_EMAIL_1]"
+    ],
+    "topic_anonymized": "Re: RAG Docs – rozjazd deklaracji sprzedaży ze scope’em MVP",
+    "content_anonymized": "Cześć,\n\nod razu mea culpa z mojej strony – na slajdzie wpisałem:\n- “ticket history + fragmenty logów”,\nbazując na tym, że:\n- “docelowo” chcemy tam dojść, a nie, że to już jest przyklepane na Q3.\n\nKlient zrozumiał to raczej jako:\n- “coś, co się pojawi po MVP, jeszcze w tym roku”.\n\nNie chcę, żeby wyszło, że ich “naciągnęliśmy”,\nwięc jeśli powiecie, że to realnie dopiero 2026 albo wcale,\nto:\n- ja biorę na siebie wytłumaczenie, że:\n  - “security & privacy” są ważniejsze niż roadmapa.\n\n[ENTITY_persName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "sales@alphacloud.com",
+      "[ENTITY_persName_1]": "Piotr"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_orgName_1]",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-05-05T10:02:00",
+    "CC_anonymized": [
+      "[ENTITY_EMAIL_1]"
+    ],
+    "topic_anonymized": "Re: RAG Docs – rozjazd deklaracji sprzedaży ze scope’em MVP",
+    "content_anonymized": "Cześć,\n\nz naszej strony sprawa jest dość jasna:\n\n- ticket history:\n  - jest pełne danych osobowych, opisów incydentów, czasem poufnych informacji,\n- logi:\n  - zawierają IP, domeny, nazwy hostów, często identyfikatory klientów.\n\nBez:\n- pełnej klasyfikacji danych,\n- bardzo agresywnego redaction,\n- i osobnego DPIA (ocena skutków dla ochrony danych):\n  - RAG na ticket history + logach jest NIEAKCEPTOWALNY.\n\nJeśli chcemy kiedykolwiek iść w tym kierunku, to:\n- mówimy o projekcie na osobny budżet i kilka miesięcy analizy.\n\nNa dziś:\n- maks, na jaki możemy się zgodzić:\n  - public docs + help center + ew. “zredagowane” wewnętrzne KB.\n\n[ENTITY_orgName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "dpo@alphacloud.com",
+      "[ENTITY_orgName_1]": "Security Team",
+      "[ENTITY_persName_1]": "Katarzyna Pawlak"
+    }
+  }
+]

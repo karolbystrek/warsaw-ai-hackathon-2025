@@ -1,0 +1,51 @@
+[
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-02-02T09:12:00",
+    "CC_anonymized": [
+      "[ENTITY_EMAIL_1]"
+    ],
+    "topic_anonymized": "StockPilot – rezerwacje stanów i backorder",
+    "content_anonymized": "Cześć [ENTITY_persName_3],\npropozycja logiki:\n\n- zamówienie klienta:\n  - jeśli stan >= zamówiona ilość → rezerwujemy towar,\n  - jeśli stan < zamówiona ilość → blokujemy zamówienie (brak możliwości złożenia).\n\n- nie obsługujemy backorderów w MVP (dużo komplikacji logistycznych).\n\nDaje to prosty model, łatwy do wdrożenia w 6 tygodni.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Owner | StockPilot.io",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "logistyka@ecommax.pl",
+      "[ENTITY_persName_1]": "Damian Osiński",
+      "[ENTITY_persName_2]": "Damian",
+      "[ENTITY_persName_3]": "Karina"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-02-02T10:00:00",
+    "CC_anonymized": [
+      "[ENTITY_EMAIL_1]"
+    ],
+    "topic_anonymized": "StockPilot – rezerwacje stanów i backorder",
+    "content_anonymized": "Cześć,\nniestety to \"nie przejdzie\":\n\n- w modzie sezonowej:\n  - część towaru mamy \"w drodze\",\n  - chcemy przyjmować zamówienia nawet jeśli stan magazynowy = 0, ale jest potwierdzenie dostawy.\n\nCzyli:\n- backorder jest dla nas krytyczny.\n\n[ENTITY_persName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "logistyka@ecommax.pl",
+      "[ENTITY_persName_1]": "Karina"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_EMAIL_1]"
+    ],
+    "date": "2025-02-02T10:42:00",
+    "CC_anonymized": null,
+    "topic_anonymized": "StockPilot – rezerwacje stanów i backorder",
+    "content_anonymized": "OK, to obracamy logikę:\n\n- wprowadzamy:\n  - stan magazynowy (on hand),\n  - stan w dostawie (inbound),\n  - próg \"ile możemy sprzedać na backorder\" per produkt.\n\nNowy model:\n- jeśli on hand >= ilość → standardowa rezerwacja,\n- jeśli on hand < ilość, ale on hand + inbound >= ilość → zamówienie przyjęte jako backorder, z komunikatem \"wysyłka po dacie X\",\n- jeśli on hand + inbound < ilość → zamówienie blokowane.\n\nNa MVP proponuję:\n- backorder tylko dla wybranych kategorii (np. buty, kurtki).\n\n[ENTITY_persName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "logistyka@ecommax.pl",
+      "[ENTITY_persName_1]": "Damian"
+    }
+  }
+]

@@ -1,0 +1,127 @@
+[
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-03-03T09:15:00",
+    "CC_anonymized": null,
+    "topic_anonymized": "[ENTITY_persName_1] – potwierdzenie zakresu MVP",
+    "content_anonymized": "Cześć [ENTITY_persName_4],\npodsumowując nasze dzisiejsze spotkanie:\n1. MVP [ENTITY_persName_3] obejmuje obsługę 3 głównych intencji:\n   - sprawdzenie salda,\n   - historia transakcji z 30 dni,\n   - blokada karty.\n2. Integracje: Genesys Cloud, [ENTITY_orgName_2] API v2, system CRM [ENTITY_orgName_1].\n3. SLA rozpoznania mowy: 95% poprawnych intencji w [ENTITY_time_1]20.\n\nDaj proszę znać, czy powyższe możemy traktować jako finalny zakres MVP.\n\nPozdrawiam,\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProject Manager | SZPILEX.ai\nDział: Banking & Conversational AI\nTel.: +48 600 111 222",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "piotr.malinowski@bankalfa.pl",
+      "[ENTITY_persName_1]": "Karolina Domańska",
+      "[ENTITY_persName_2]": "Karolina",
+      "[ENTITY_time_1]": "godzinach 8–",
+      "[ENTITY_orgName_1]": "Salesforce",
+      "[ENTITY_orgName_2]": "CoreBank",
+      "[ENTITY_persName_3]": "voicebota",
+      "[ENTITY_persName_4]": "Piotr"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-03-03T11:42:00",
+    "CC_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "topic_anonymized": "[ENTITY_persName_1] – potwierdzenie zakresu MVP",
+    "content_anonymized": "Cześć [ENTITY_persName_3],\nzatwierdzam zakres MVP z jednym zastrzeżeniem:\n- funkcja blokady karty musi uwzględniać dwustopniową autoryzację (IVR PIN + SMS OTP).\n\nRyzyko: jeśli SMS Gateway (nasz dostawca – TelSMS) nie będzie dostępny, proces blokady musi się automatycznie przekierować do konsultanta.\n\nProszę o dopisanie tego jako wymogu niefunkcjonalnego i ryzyka projektowego.\n\nPozdrawiam,\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nTribe Lead – Bankowość Detaliczna | [ENTITY_orgName_1].: +48 600 333 444",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "tomasz.lis@bankalfa.pl",
+      "[ENTITY_persName_1]": "Piotr Malinowski",
+      "[ENTITY_orgName_1]": "Bank Alfa\nTel",
+      "[ENTITY_persName_2]": "Piotr",
+      "[ENTITY_persName_3]": "Karolino"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-03-03T14:08:00",
+    "CC_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "topic_anonymized": "[ENTITY_persName_1] – potwierdzenie zakresu MVP",
+    "content_anonymized": "Cześć,\nwg ustaleń z [ENTITY_persName_5] dodajemy wymaganie:\n\n- blokada karty wymaga IVR PIN (4 cyfry) + SMS OTP (6 cyfr),\n- przy 3 nieudanych próbach SMS OTP – obowiązkowy transfer do konsultanta,\n- logujemy wszystkie próby w modułach “SecurityEvents” i “FraudMonitor”.\n\nZadania:\n1. [ENTITY_persName_4] – sprawdź, czy obecny [ENTITY_orgName_3] API v2 obsługuje logowanie tych zdarzeń.\n2. [ENTITY_persName_3] – potwierdź, czy to wystarczy z perspektywy [ENTITY_orgName_2] i RODO.\n\n[ENTITY_orgName_1]: piątek 15:00.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProject Manager | SZPILEX.ai",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "piotr.malinowski@bankalfa.pl",
+      "[ENTITY_persName_1]": "Karolina Domańska",
+      "[ENTITY_persName_2]": "Karolina",
+      "[ENTITY_orgName_1]": "Deadline",
+      "[ENTITY_orgName_2]": "KNF",
+      "[ENTITY_persName_3]": "Tomek",
+      "[ENTITY_orgName_3]": "CoreBank",
+      "[ENTITY_persName_4]": "Kasia",
+      "[ENTITY_persName_5]": "Piotrem"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-03-04T09:26:00",
+    "CC_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "topic_anonymized": "[ENTITY_persName_1] – potwierdzenie zakresu MVP",
+    "content_anonymized": "Hej,\nsprawdziłam: CoreBank API v2 ma endpoint /security/events. Możemy logować:\n- typ zdarzenia ([ENTITY_orgName_3]),\n- status (SUCCESS/FAILED/[ENTITY_orgName_2]),\n- kanał (VOICEBOT).\n\nRyzyko techniczne: limit 100 req/min na ten endpoint. Jeśli liczba połączeń w szczycie przekroczy ten limit, logowanie może się „rozjechać”. Proponuję dodać asynchroniczny buffer po stronie [ENTITY_persName_4] (np. [ENTITY_persName_3] topic: security-logs).\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nSenior Systems Analyst | [ENTITY_orgName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "piotr.malinowski@bankalfa.pl",
+      "[ENTITY_persName_1]": "Katarzyna Bąk",
+      "[ENTITY_orgName_1]": "Bank Alfa",
+      "[ENTITY_persName_2]": "Katarzyna",
+      "[ENTITY_persName_3]": "Kafka",
+      "[ENTITY_persName_4]": "voicebota",
+      "[ENTITY_orgName_2]": "TRANSFERRED",
+      "[ENTITY_orgName_3]": "BLOCK_CARD_ATTEMPT"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-03-04T10:03:00",
+    "CC_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "topic_anonymized": "[ENTITY_persName_1] – potwierdzenie zakresu MVP",
+    "content_anonymized": "[ENTITY_persName_3],\nz perspektywy compliance:\n- zestaw danych jest OK pod warunkiem maskowania numeru telefonu w logach (tylko ostatnie 3 cyfry),\n- logi muszą być przechowywane max 5 lat,\n- potrzebujemy mechanizmu “right to be forgotten” powiązanego z identyfikatorem klienta.\n\nProszę, abyście uwzględnili to w projekcie architektury i backlogu.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\n[ENTITY_orgName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "piotr.malinowski@bankalfa.pl",
+      "[ENTITY_persName_1]": "Tomasz Lis",
+      "[ENTITY_orgName_1]": "Compliance Officer | Bank Alfa",
+      "[ENTITY_persName_2]": "Tomasz",
+      "[ENTITY_persName_3]": "Karolino"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-03-04T15:47:00",
+    "CC_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "topic_anonymized": "[ENTITY_persName_1] – potwierdzenie zakresu MVP",
+    "content_anonymized": "Cześć,\npodsumowuję decyzje dla MVP:\n- Zakres: 3 intencje (saldo, historia, blokada karty).\n- Autoryzacja przy blokadzie: IVR PIN + SMS OTP (dwa czynniki).\n- Logowanie zdarzeń: CoreBank API v2 + bufor w [ENTITY_persName_4]/security-logs.\n- Ryzyka:\n  - limit 100 req/min na /security/events,\n  - awaria SMS Gateway (TelSMS) → automatyczny transfer do konsultanta.\n\nZadania na sprint 3 dodane do [ENTITY_persName_3] (epik: VBT-MVP-Security).\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProject Manager | SZPILEX.ai\nDział: Banking & Conversational AI",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "tomasz.lis@bankalfa.pl",
+      "[ENTITY_persName_1]": "Karolina Domańska",
+      "[ENTITY_persName_2]": "Karolina",
+      "[ENTITY_persName_3]": "Jiry",
+      "[ENTITY_persName_4]": "Kafka"
+    }
+  }
+]

@@ -1,0 +1,55 @@
+[
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_EMAIL_1]"
+    ],
+    "date": "2025-02-01T08:55:00",
+    "CC_anonymized": null,
+    "topic_anonymized": "Voicebot IT – definicja zakresu",
+    "content_anonymized": "Cześć,\nprojektujemy voicebota dla helpdesku IT. Zakres na start:\n- reset hasła do [ENTITY_orgName_4],\n- odblokowanie konta VPN,\n- status zgłoszenia w [ENTITY_orgName_3],\n- zgłoszenie problemu z laptopem (ticket auto-tworzenie).\n\nIntegracje: AD, VPN Gateway ([ENTITY_orgName_2]), Jira API.\n\nCzy brakuje jakichś kluczowych przypadków?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nIT [ENTITY_orgName_1] SZPILEX.ai",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "helpdesk@szpilex.ai",
+      "[ENTITY_persName_1]": "Michał Wróbel",
+      "[ENTITY_orgName_1]": "Services Product Manager |",
+      "[ENTITY_persName_2]": "Michał",
+      "[ENTITY_orgName_2]": "Fortinet",
+      "[ENTITY_orgName_3]": "Jira Service Management",
+      "[ENTITY_orgName_4]": "Active Directory"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-02-01T10:18:00",
+    "CC_anonymized": null,
+    "topic_anonymized": "Voicebot IT – definicja zakresu",
+    "content_anonymized": "Dodałbym:\n- \"Nie działa Outlook\" → szybkie instrukcje + ticket,\n- reset tokenu do [ENTITY_orgName_2] (Azure AD).\n\nRyzyko: przy niepoprawnej identyfikacji użytkownika voicebot może resetować hasło nie tej osobie. Potrzebujemy min. 2 form weryfikacji (ID + kod SMS lub aplikacja).\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nIT [ENTITY_orgName_1] SZPILEX.ai",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "michal.wrobel@szpilex.ai",
+      "[ENTITY_persName_1]": "Robert Zieliński",
+      "[ENTITY_orgName_1]": "Operations Lead |",
+      "[ENTITY_persName_2]": "Robert",
+      "[ENTITY_orgName_2]": "MFA"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_EMAIL_1]"
+    ],
+    "date": "2025-02-01T13:06:00",
+    "CC_anonymized": null,
+    "topic_anonymized": "Voicebot IT – definicja zakresu",
+    "content_anonymized": "Decyzje:\n- identyfikacja: login domenowy + kod SMS z systemu \"OTP-Internal\",\n- brak głosowej resetacji [ENTITY_orgName_2] – tylko ticket do IT,\n- logowanie wszystkich operacji w [ENTITY_orgName_1] (SQL).\n\nRyzyka:\n- awaria OTP-Internal → fallback do \"przekieruj do agenta IT\",\n- socjotechnika (użytkownik podaje cudzy login).\n\n[ENTITY_persName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "security@szpilex.ai",
+      "[ENTITY_persName_1]": "Michał",
+      "[ENTITY_orgName_1]": "IT_AuditLog",
+      "[ENTITY_orgName_2]": "MFA"
+    }
+  }
+]

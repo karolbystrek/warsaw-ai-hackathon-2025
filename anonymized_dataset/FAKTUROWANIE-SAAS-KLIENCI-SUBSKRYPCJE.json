@@ -1,0 +1,36 @@
+[
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-02-10T09:15:00",
+    "CC_anonymized": [
+      "Dział Sprzedaży FinApp <[ENTITY_EMAIL_1]>"
+    ],
+    "topic_anonymized": "Billstream – model subskrypcji i rozliczenia cykliczne",
+    "content_anonymized": "Cześć [ENTITY_persName_3],\npotrzebujemy doprecyzować model subskrypcji:\n\n- typy planów:\n  - Miesięczny (MRC),\n  - Roczny (z góry),\n  - Roczny (miesięczne raty).\n\n- rozliczenia:\n  - naliczanie cykliczne wg daty startu subskrypcji,\n  - proporcjonalne naliczanie przy upgrade/downgrade w trakcie okresu.\n\nCzy macie jakieś specyficzne przypadki, które musimy uwzględnić (np. okresy testowe, rabaty lojalnościowe)?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Manager | Billstream",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "sprzedaz@finapp.pl",
+      "[ENTITY_persName_1]": "Iwona Rutkowska",
+      "[ENTITY_persName_2]": "Iwona",
+      "[ENTITY_persName_3]": "Moniko"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-02-10T09:58:00",
+    "CC_anonymized": [
+      "Dział Sprzedaży FinApp <[ENTITY_EMAIL_1]>"
+    ],
+    "topic_anonymized": "Billstream – model subskrypcji i rozliczenia cykliczne",
+    "content_anonymized": "Cześć,\nspecjalne przypadki:\n\n- 14-dniowy okres próbny bez faktury (0 zł),\n- rabaty lojalnościowe po 12 miesiącach (np. -10%),\n- możliwość \"pauzy\" subskrypcji na max 3 miesiące (bez opłat, ale też bez dostępu).\n\nRyzyko: źle policzone rabaty → reklamacje i korekty.\n\n[ENTITY_persName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "sprzedaz@finapp.pl",
+      "[ENTITY_persName_1]": "Monika"
+    }
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "Marketing [ENTITY_orgName_1]"
+    ],
+    "date": "2025-04-04T11:03:00",
+    "CC_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "topic_anonymized": "[ENTITY_persName_1] – koniecznie scenariusze cross-sell (!)",
+    "content_anonymized": "Cześć,\nda się :)\n\nProponuję kompromis:\n1. MVP (2025 H1):\n   - 4 scenariusze obsługowe (saldo, historia, blokada, reset hasła),\n   - brak faktycznego cross-sell,\n   - ALE: wzbogacamy logi o dane, które potem wykorzystamy do oceny potencjału sprzedażowego (np. częstotliwość dzwonienia, salda).\n\n2. Architektura:\n   - projektujemy intent router i warstwę \"kampanii\" tak, żeby w [ENTITY_date_1] tylko podpiąć moduł scoringu i skrypty sprzedażowe,\n   - w UI będzie miejsce na \"widget sprzedażowy\", ale niewidoczny w MVP.\n\nW efekcie:\n- zakres funkcjonalny teraz = stricte obsługa,\n- architektonicznie = gotowość na cross-sell bez \"rzeźby\" za rok.\n\n[ENTITY_persName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "joanna.kwiecien@szpilex.ai",
+      "[ENTITY_persName_1]": "Karolina",
+      "[ENTITY_orgName_1]": "Banku Alfa <marketing@bankalfa.pl",
+      "[ENTITY_date_1]": "2026"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "Marketing [ENTITY_orgName_1]"
+    ],
+    "date": "2025-04-04T12:30:00",
+    "CC_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "topic_anonymized": "[ENTITY_persName_1] – koniecznie scenariusze cross-sell (!)",
+    "content_anonymized": "OK, ustalmy tak:\n\n- oficjalny zakres MVP:\n  - 4 intencje obsługowe,\n  - brak scenariuszy sprzedażowych,\n- architektura:\n  - z \"hookami\" pod cross-sell w [ENTITY_date_2] (zgodnie z propozycją [ENTITY_persName_2]),\n- marketing:\n  - dorzucimy to jako osobny stream w roadmapie [ENTITY_date_1], z osobnym budżetem.\n\nW praktyce wracamy więc do pierwotnego \"obsługowego\" MVP, ale bogatszego o dane i gotowego pod przyszłą sprzedaż.\n\nZ mojej strony to jest finalna decyzja.\n\n[ENTITY_persName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "tomasz.lis@bankalfa.pl",
+      "[ENTITY_persName_1]": "Piotr",
+      "[ENTITY_orgName_1]": "Banku Alfa <marketing@bankalfa.pl",
+      "[ENTITY_date_1]": "2026",
+      "[ENTITY_persName_2]": "Karoliny",
+      "[ENTITY_date_2]": "2026"
+    }
+  }
+]

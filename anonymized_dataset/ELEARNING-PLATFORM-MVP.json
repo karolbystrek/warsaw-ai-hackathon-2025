@@ -1,0 +1,56 @@
+[
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-02-21T09:05:00",
+    "CC_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "topic_anonymized": "[ENTITY_orgName_1] – ocena kursów i feedback od uczestników",
+    "content_anonymized": "Cześć,\nżeby platforma dobrze się \"uczyła\" na podstawie zachowań użytkowników, proponuję:\n\n- po każdym kursie:\n  - ocena w skali 1–5,\n  - krótkie pytanie otwarte \"Co było najbardziej wartościowe?\",\n  - pytanie [ENTITY_orgName_2]: \"Na ile prawdopodobne jest, że polecisz ten kurs współpracownikowi?\".\n\n- w panelu admina:\n  - lista kursów z najniższą średnią oceną,\n  - kursy z wysoką oglądalnością, ale niskim ukończeniem (drop-off).\n\nJakie metryki są dla Was najważniejsze przy ocenie jakości szkoleń?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1] [ENTITY_placeName_1]\n[ENTITY_orgName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "oskar.rataj@traininghub.pl",
+      "[ENTITY_persName_1]": "Julia",
+      "[ENTITY_orgName_1]": "Learning Analytics Lead | Eduxo.ai",
+      "[ENTITY_placeName_1]": "Niemiec",
+      "[ENTITY_persName_2]": "Julia",
+      "[ENTITY_orgName_2]": "NPS"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-02-21T09:52:00",
+    "CC_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "topic_anonymized": "[ENTITY_orgName_1] – ocena kursów i feedback od uczestników",
+    "content_anonymized": "Cześć,\nzależy nam szczególnie na:\n\n- % ukończeń kursu (completion rate),\n- średnim wyniku z quizów,\n- czasie spędzonym w module (czy ktoś \"przeklikał\" czy faktycznie oglądał).\n\nDodatkowo:\n- chcemy mieć alert, jeśli jakiś kurs przez 3 miesiące ma średnią ocenę < 3,5.\n\nTo będzie sygnał, że trzeba go poprawić lub wycofać.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nTraining Program Manager | TrainingHub",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "oskar.rataj@traininghub.pl",
+      "[ENTITY_persName_1]": "Sylwia Jankowska",
+      "[ENTITY_orgName_1]": "Platforma e-learning",
+      "[ENTITY_persName_2]": "Sylwia"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-02-21T11:10:00",
+    "CC_anonymized": null,
+    "topic_anonymized": "[ENTITY_orgName_1] – ocena kursów i feedback od uczestników",
+    "content_anonymized": "OK,\nzdefiniujemy następujące encje w analityce:\n\n- CourseRating (średnia ocena, [ENTITY_orgName_1]),\n- CompletionRate (% użytkowników którzy ukończyli),\n- QuizScoreAvg,\n- DropOffPoint (najczęstszy moment przerwania kursu).\n\nDo tego:\n- codzienny raport e-mailem z listą kursów \"ryzykownych\" (średnia < 3,5, completion < 50%).\n\nRyzyko: zbyt wiele alertów → wprowadzimy progi, żeby nie spamować.\n\n[ENTITY_persName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "oskar.rataj@traininghub.pl",
+      "[ENTITY_persName_1]": "Julia",
+      "[ENTITY_orgName_1]": "NPS"
+    }
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "from_anonymized": "Zarząd SZPILEX.ai <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_EMAIL_1]"
+    ],
+    "date": "2025-04-10T09:00:00",
+    "CC_anonymized": null,
+    "topic_anonymized": "",
+    "content_anonymized": "Cześć,\n\nzapraszamy na kwartalne spotkanie firmowe ([ENTITY_persName_1]):\n\nData: [ENTITY_date_2]-04-25 (piątek)\nGodzina: 15:00–16:30\nForma: hybryda – sala [ENTITY_geogName_1] + streaming (Teams)\n\nAgenda:\n- podsumowanie Q1 (przychody, nowe kontrakty, churn),\n- projekty strategiczne: voicebot [ENTITY_orgName_1], RAG Docs, ML Monitoring,\n- plany na Q2 (rekrutacje, nowe rynki),\n- Q&A z Zarządem.\n\nJeśli masz pytanie, które chcesz zadać anonimowo:\n- możesz skorzystać z formularza w intranecie (zakładka: “Townhall Q&A”)\n  do [ENTITY_date_1]-04-22 włącznie.\n\nDo zobaczenia,\nZarząd SZPILEX.ai",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "wszyscy_pracownicy@szpilex.ai",
+      "[ENTITY_date_1]": "2025",
+      "[ENTITY_orgName_1]": "TelGO",
+      "[ENTITY_geogName_1]": "“Auditorium”",
+      "[ENTITY_date_2]": "2025",
+      "[ENTITY_persName_1]": "Townhall"
+    }
+  }
+]

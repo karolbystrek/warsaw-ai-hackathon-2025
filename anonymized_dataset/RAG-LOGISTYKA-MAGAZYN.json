@@ -1,0 +1,56 @@
+[
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-02-14T09:00:00",
+    "CC_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "topic_anonymized": "RAG Logistyka – zakres dokumentów magazynowych",
+    "content_anonymized": "Cześć,\ndla [ENTITY_orgName_2]-a wspierającego operacje magazynowe proponuję indeksować:\n- instrukcje przyjęcia towaru (Inbound),\n- procedury kompletacji i pakowania ([ENTITY_persName_3]/Packing),\n- zasady inwentaryzacji,\n- instrukcje BHP na magazynie,\n- schematy oznaczeń stref (A/B/C, strefy chłodnicze, ADR itd.).\n\nCzy są jakieś dokumenty, których nie powinniśmy indeksować (np. specyficzne umowy z operatorami, cenniki)?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nSolution Architect – [ENTITY_orgName_1] SZPILEX.ai",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "krzysztof.baran@logimax.pl",
+      "[ENTITY_persName_1]": "Michał Rataj",
+      "[ENTITY_orgName_1]": "Logistics |",
+      "[ENTITY_persName_2]": "Michał",
+      "[ENTITY_persName_3]": "Picking",
+      "[ENTITY_orgName_2]": "RAG"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-02-14T09:52:00",
+    "CC_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "topic_anonymized": "RAG Logistyka – zakres dokumentów magazynowych",
+    "content_anonymized": "Cześć,\nnie indeksujcie:\n- cenników usług logistycznych,\n- indywidualnych [ENTITY_orgName_2] dla kluczowych klientów,\n- raportów z audytów BHP.\n\nNatomiast ważne, żeby w indeksie były:\n- instrukcje obsługi wózków widłowych,\n- zasady pracy w strefach wysokiego składowania,\n- procedury przy \"peak season\" (Q4).\n\n[ENTITY_orgName_1] ma pomagać brygadzistom i pracownikom zmianowym w szybkim znalezieniu odpowiedzi na konkretne sytuacje operacyjne.\n\n[ENTITY_persName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "krzysztof.baran@logimax.pl",
+      "[ENTITY_persName_1]": "Agnieszka",
+      "[ENTITY_orgName_1]": "RAG",
+      "[ENTITY_orgName_2]": "SLA"
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-02-14T10:30:00",
+    "CC_anonymized": null,
+    "topic_anonymized": "RAG Logistyka – zakres dokumentów magazynowych",
+    "content_anonymized": "Dodałbym:\n- mapy magazynu z oznaczeniem stref,\n- template'y check-list przed rozpoczęciem zmiany,\n- procedury postępowania przy awarii skanera/kolektora danych.\n\nRyzyko: jeśli [ENTITY_orgName_1] poda starą wersję procedury, możemy mieć problem przy kontroli. Musimy zadbać o aktualność i wersjonowanie.\n\n[ENTITY_persName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "agnieszka.sokolowska@logimax.pl",
+      "[ENTITY_persName_1]": "Krzysztof",
+      "[ENTITY_orgName_1]": "RAG"
+    }
+  }
+]

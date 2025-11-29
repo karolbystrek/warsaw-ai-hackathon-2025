@@ -1,0 +1,18 @@
+[
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-03-05T11:30:00",
+    "CC_anonymized": null,
+    "topic_anonymized": "System floty – potwierdzenie zakresu MVP (telemetria i GPS)",
+    "content_anonymized": "Dzięki za doprecyzowanie.\n\nPodsumowanie decyzji dla MVP:\n- zakres: lokalizacja + podstawowa telemetria (prędkość, przebieg, czas pracy silnika, postój),\n- widoki: mapa, lista pojazdów, najbliższe pojazdy względem punktu na mapie,\n- flagi: GPS online/offline, ostatni kontakt, pojazdy ADR/chłodnie,\n- eksport: CSV z trasą i parametrami (prędkość, czasy postojów).\n\nRyzyka:\n- opóźnienia danych od [ENTITY_persName_2],\n- niepełne dane dla starszych trackerów.\n\nPrzechodzę z tym pod doprecyzowanie user stories.\n\n[ENTITY_persName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "adam.lis@poltranslog.pl",
+      "[ENTITY_persName_1]": "Karol",
+      "[ENTITY_persName_2]": "TrackPro"
+    }
+  }
+]

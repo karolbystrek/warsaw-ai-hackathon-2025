@@ -1,0 +1,17 @@
+[
+  {
+    "from_anonymized": "PMO SZPILEX.ai <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_EMAIL_1]"
+    ],
+    "date": "2025-04-07T10:45:00",
+    "CC_anonymized": null,
+    "topic_anonymized": "",
+    "content_anonymized": "Cześć,\n\nuruchomiliśmy krótką ankietę dot. współpracy z klientami w projektach międzyfirmowych ([ENTITY_orgName_2], AlphaCloud, inni).\n\nCel:\n- lepiej zrozumieć, gdzie “przepalamy” czas na niepotrzebne statusy,\n- jak działają procesy decyzyjne po stronie klientów,\n- co możemy poprawić w naszych praktykach PM-owych.\n\nAnkieta:\n- średni czas wypełnienia: 6–8 minut,\n- pytania m.in. o:\n  - transparentność scope’u,\n  - eskalacje,\n  - jakość komunikacji w stylu “PM ↔ PM klienta”.\n\nLink znajdziesz w intranecie (kafelek “Ankieta PMO 2025 Q2”).\nAnkieta jest anonimowa, wyniki pokażemy zbiorczo na jednym z brown-bagów.\n\nDzięki za poświęcony czas!\n[ENTITY_orgName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "pm-team@szpilex.ai",
+      "[ENTITY_orgName_1]": "Zespół PMO\nSZPILEX.ai",
+      "[ENTITY_orgName_2]": "TelGO"
+    }
+  }
+]

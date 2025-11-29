@@ -1,0 +1,40 @@
+[
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-02-25T09:08:00",
+    "CC_anonymized": [
+      "Dział HR <[ENTITY_EMAIL_1]>"
+    ],
+    "topic_anonymized": "Voicebot HR – zakres funkcji self-service",
+    "content_anonymized": "Cześć,\nprojektujemy voicebota HR dla pracowników.\nNa start proponuję, aby obsługiwał:\n- sprawdzenie liczby dni urlopu,\n- zgłoszenie nieobecności (choroba, opieka nad dzieckiem),\n- podstawowe pytania o benefity (np. prywatna opieka medyczna),\n- dane o pensji wypłaconej w ostatnim miesiącu (kwota netto/brutto) – ew. w formie skrótu.\n\nIntegracje: system kadrowy [ENTITY_orgName_3], moduł płacowy [ENTITY_orgName_2], wewnętrzny RAG HR.\n\nCzy są funkcje, które koniecznie powinny się znaleźć w pierwszej wersji, lub takie, których nie chcemy w voicebocie w ogóle?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Owner – [ENTITY_orgName_1]",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "hr@szpilex.ai",
+      "[ENTITY_persName_1]": "Katarzyna Pawlak",
+      "[ENTITY_orgName_1]": "HR Solutions | SZPILEX.ai",
+      "[ENTITY_persName_2]": "Kasia",
+      "[ENTITY_orgName_2]": "\"PayrollX\"",
+      "[ENTITY_orgName_3]": "\"PeopleCore\""
+    }
+  },
+  {
+    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "to_anonymized": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    ],
+    "date": "2025-02-25T10:00:00",
+    "CC_anonymized": [
+      "Dział HR <[ENTITY_EMAIL_1]>"
+    ],
+    "topic_anonymized": "Voicebot HR – zakres funkcji self-service",
+    "content_anonymized": "Cześć,\nna MVP:\n- jak najbardziej urlopy, nieobecności, benefity,\n- pensja: tylko informacja o tym, że pasek płacowy jest dostępny w portalu, bez podawania konkretnej kwoty przez telefon (kwestie bezpieczeństwa).\n\nNie chcemy przez [ENTITY_persName_3]:\n- zmiany numeru konta do wypłaty,\n- udzielania zaświadczeń o zarobkach (to nadal przez HR).\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nHR Director | SZPILEX.ai",
+    "anonymization_map": {
+      "[ENTITY_EMAIL_1]": "hr@szpilex.ai",
+      "[ENTITY_persName_1]": "Joanna Lewandowska",
+      "[ENTITY_persName_2]": "Joanna",
+      "[ENTITY_persName_3]": "voicebota"
+    }
+  }
+]
