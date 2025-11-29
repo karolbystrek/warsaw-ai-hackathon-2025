@@ -47,8 +47,14 @@ async def ask_question(
     4. Odpowiedź z cytatami wraca do frontendu
     """
     try:
-        # Wywołaj RAG
-        result = await rag_service.ask(request.question)
+        # Konwertuj ConversationMessage na Dict dla RAG Service
+        conversation_history = [
+            {"role": msg.role, "content": msg.content}
+            for msg in request.conversation_history
+        ]
+        
+        # Wywołaj RAG z historią konwersacji
+        result = await rag_service.ask(request.question, conversation_history)
         
         if result is None:
             return ChatErrorResponse(

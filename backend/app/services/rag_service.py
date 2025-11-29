@@ -218,8 +218,18 @@ TREŚĆ:
             print(f"Błąd matchowania cytatu: {e}")
             return ai_quote
 
-    async def ask(self, query: str) -> Optional[RAGResponse]:
-        """Główna funkcja RAG - odpowiada na pytanie używając Bielika"""
+    async def ask(self, query: str, conversation_history: Optional[List[Dict]] = None) -> Optional[RAGResponse]:
+        """Główna funkcja RAG - odpowiada na pytanie używając Bielika
+        
+        Args:
+            query: Pytanie użytkownika
+            conversation_history: Lista poprzednich wiadomości w formacie [{"role": "user", "content": "..."}, ...]
+        """
+        if conversation_history is None:
+            conversation_history = []
+        
+        print(f"[RAG] Otrzymano historię konwersacji: {len(conversation_history)} wiadomości")
+            
         # A. Retrieve
         matches = self.search_pinecone(query, top_k=3)
         if not matches:
@@ -259,12 +269,25 @@ ZASADY GENEROWANIA ODPOWIEDZI:
 """
         
         try:
+            # Budujemy listę wiadomości dla Bielika z historią konwersacji
+            messages = [
+                {"role": "system", "content": system_prompt}
+            ]
+            
+            # Dodaj historię konwersacji (jeśli istnieje)
+            # Historia zawiera poprzednie pytania użytkownika i odpowiedzi asystenta
+            if conversation_history:
+                messages.extend(conversation_history)
+            
+            # Dodaj bieżące pytanie z kontekstem RAG
+            messages.append({
+                "role": "user", 
+                "content": f"PYTANIE: {query}\n\nKONTEKST:\n{context_text}"
+            })
+            
             response = self.client_llm.chat.completions.create(
                 model="speakleash/Bielik-11B-v2.6-Instruct",
-                messages=[
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": f"PYTANIE: {query}\n\nKONTEKST:\n{context_text}"}
-                ],
+                messages=messages,
                 temperature=0.1,
                 max_tokens=1500
             )

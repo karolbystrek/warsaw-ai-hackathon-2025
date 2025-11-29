@@ -5,9 +5,19 @@ from pydantic import BaseModel, Field
 from backend.app.schemas.thread import ThreadMessageSchema
 
 
+class ConversationMessage(BaseModel):
+    """Pojedyncza wiadomość w historii konwersacji"""
+    role: str = Field(..., description="Rola: 'user' lub 'assistant'")
+    content: str = Field(..., description="Treść wiadomości")
+
+
 class ChatRequest(BaseModel):
     """Request do endpointa /api/chat/ask"""
     question: str = Field(..., description="Pytanie użytkownika", min_length=1)
+    conversation_history: List[ConversationMessage] = Field(
+        default_factory=list, 
+        description="Historia poprzednich wiadomości w tej konwersacji"
+    )
 
 
 class Citation(BaseModel):
