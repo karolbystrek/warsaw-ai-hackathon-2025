@@ -22,7 +22,7 @@ from ..utils.data_parser import parse_email_text
 from ..utils.task import process_emails
 
 router = APIRouter(
-    prefix="/mails",
+    prefix="/threads",
     tags=["Threads"],
     responses={},
 )
