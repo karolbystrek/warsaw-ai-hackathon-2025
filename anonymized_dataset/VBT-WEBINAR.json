@@ -1,15 +1,14 @@
 [
   {
-    "from_anonymized": "HR & L&D SZPILEX.ai <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
+    "from": "HR & L&D SZPILEX.ai <[ENTITY_EMAIL_2]>",
+    "to": [
       "Product Management Team <[ENTITY_EMAIL_1]>"
     ],
     "date": "2025-04-03T10:15:00",
-    "CC_anonymized": null,
-    "topic_anonymized": "",
-    "content_anonymized": "Cześć,\n\nzapraszamy na wewnętrzne szkolenie online:\n\nTytuł: Skuteczne prezentacje dla klientów B2B\nTermin: [ENTITY_date_2]-04-17 (czwartek), [ENTITY_time_2] [ENTITY_time_1]–16:30\nForma: webinar (Teams)\nProwadząca: [ENTITY_persName_1] – trenerka z 10+ lat doświadczenia w pracy z PM-ami i konsultantami\n\n[ENTITY_orgName_5] (high-level):\n- jak opowiadać o roadmapie, żeby nie “zalać” klienta szczegółami,\n- prezentowanie ryzyk i zależności w sposób niekonfliktowy,\n- “trudne pytania” na status callach – sposoby reakcji,\n- mini-case z projektów: voicebot, [ENTITY_orgName_4], monitoring ML.\n\nDla kogo:\n- PM / [ENTITY_orgName_3] / Program Managerowie,\n- osoby, które prowadzą demo / statusy z klientami.\n\nProsimy o zapis do [ENTITY_date_1]-04-10 ([ENTITY_orgName_2]) przez:\n- kartę w HR portal → zakładka “Szkolenia”, pozycja “Skuteczne prezentacje dla PM-ów”.\n\nPozdrawiamy,\n[ENTITY_orgName_1]",
+    "CC": null,
+    "topic": "",
+    "content": "Cześć,\n\nzapraszamy na wewnętrzne szkolenie online:\n\nTytuł: Skuteczne prezentacje dla klientów B2B\nTermin: [ENTITY_date_2]-04-17 (czwartek), [ENTITY_time_2] [ENTITY_time_1]–16:30\nForma: webinar (Teams)\nProwadząca: [ENTITY_persName_1] – trenerka z 10+ lat doświadczenia w pracy z PM-ami i konsultantami\n\n[ENTITY_orgName_5] (high-level):\n- jak opowiadać o roadmapie, żeby nie “zalać” klienta szczegółami,\n- prezentowanie ryzyk i zależności w sposób niekonfliktowy,\n- “trudne pytania” na status callach – sposoby reakcji,\n- mini-case z projektów: voicebot, [ENTITY_orgName_4], monitoring ML.\n\nDla kogo:\n- PM / [ENTITY_orgName_3] / Program Managerowie,\n- osoby, które prowadzą demo / statusy z klientami.\n\nProsimy o zapis do [ENTITY_date_1]-04-10 ([ENTITY_orgName_2]) przez:\n- kartę w HR portal → zakładka “Szkolenia”, pozycja “Skuteczne prezentacje dla PM-ów”.\n\nPozdrawiamy,\n[ENTITY_orgName_1]",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "pm-team@szpilex.ai",
       "[ENTITY_orgName_1]": "Zespół HR & L&D\nSZPILEX.ai",
       "[ENTITY_orgName_2]": "EOD",
       "[ENTITY_date_1]": "2025",
@@ -19,7 +18,9 @@
       "[ENTITY_persName_1]": "Anna Domańska",
       "[ENTITY_time_1]": "14:00",
       "[ENTITY_time_2]": "godz.",
-      "[ENTITY_date_2]": "2025"
+      "[ENTITY_date_2]": "2025",
+      "[ENTITY_EMAIL_1]": "pm-team@szpilex.ai",
+      "[ENTITY_EMAIL_2]": "hr-learning@szpilex.ai"
     }
   }
 ]

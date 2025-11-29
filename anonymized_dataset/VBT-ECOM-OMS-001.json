@@ -1,61 +1,81 @@
 [
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_7] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_6] <[ENTITY_EMAIL_2]>",
+      "[ENTITY_persName_5] <[ENTITY_EMAIL_1]>"
     ],
     "date": "2025-01-15T09:18:00",
-    "CC_anonymized": null,
-    "topic_anonymized": "[ENTITY_persName_1] – integracja z [ENTITY_orgName_1]",
-    "content_anonymized": "Cześć,\nw ramach [ENTITY_persName_3] do statusu zamówień potrzebujemy:\n- dostęp do Order Management System ([ENTITY_orgName_1]: “OmniOrder v3”),\n- endpoint umożliwiający wyszukiwanie po: numerze zamówienia, numerze telefonu, adresie e-mail,\n- statusy: NEW, PAID, PACKING, SHIPPED, DELIVERED, RETURNED.\n\nCzy macie już publiczne API, czy będziemy robić dedykowy adapter?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Owner | SZPILEX.ai",
+    "CC": null,
+    "topic": "[ENTITY_persName_4] – integracja z [ENTITY_orgName_2]",
+    "content": "Cześć,\nw ramach [ENTITY_persName_3] do statusu zamówień potrzebujemy:\n- dostęp do Order Management System ([ENTITY_orgName_1]: “OmniOrder v3”),\n- endpoint umożliwiający wyszukiwanie po: numerze zamówienia, numerze telefonu, adresie e-mail,\n- statusy: NEW, PAID, PACKING, SHIPPED, DELIVERED, RETURNED.\n\nCzy macie już publiczne API, czy będziemy robić dedykowy adapter?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Owner | SZPILEX.ai",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "marta.kowalczyk@ecom-client.com",
       "[ENTITY_persName_1]": "Monika Rucińska",
-      "[ENTITY_orgName_1]": "OMS",
       "[ENTITY_persName_2]": "Monika",
-      "[ENTITY_persName_3]": "voicebota"
+      "[ENTITY_orgName_1]": "OMS",
+      "[ENTITY_persName_3]": "voicebota",
+      "[ENTITY_orgName_2]": "Order Management System",
+      "[ENTITY_persName_4]": "Voicebot",
+      "[ENTITY_EMAIL_1]": "marta.kowalczyk@ecom-client.com",
+      "[ENTITY_persName_5]": "Marta Kowalczyk",
+      "[ENTITY_EMAIL_2]": "pawel.szymanski@ecom-client.com",
+      "[ENTITY_persName_6]": "Paweł Szymański",
+      "[ENTITY_EMAIL_3]": "monika.rucinska@szpilex.ai",
+      "[ENTITY_persName_7]": "Monika Rucińska"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_6] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_5] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-01-15T10:41:00",
-    "CC_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "CC": [
+      "[ENTITY_persName_4] <[ENTITY_EMAIL_1]>"
     ],
-    "topic_anonymized": "[ENTITY_persName_1] – integracja z [ENTITY_orgName_1]",
-    "content_anonymized": "Hej,\nmamy API GET /orders/search, ale:\n- obsługuje tylko numer zamówienia,\n- brak filtrowania po telefonie/mailu,\n- ograniczenie 5 req/s per client.\n\nRyzyko: voicebot może generować większy ruch – trzeba przetestować. Proponuję na start cache’owanie statusów w [ENTITY_geogName_1] co 5 min.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nHead of IT | eCom Client",
+    "topic": "[ENTITY_persName_3] – integracja z [ENTITY_orgName_1]",
+    "content": "Hej,\nmamy API GET /orders/search, ale:\n- obsługuje tylko numer zamówienia,\n- brak filtrowania po telefonie/mailu,\n- ograniczenie 5 req/s per client.\n\nRyzyko: voicebot może generować większy ruch – trzeba przetestować. Proponuję na start cache’owanie statusów w [ENTITY_geogName_1] co 5 min.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nHead of IT | eCom Client",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "marta.kowalczyk@ecom-client.com",
       "[ENTITY_persName_1]": "Paweł Szymański",
-      "[ENTITY_orgName_1]": "Order Management System",
       "[ENTITY_persName_2]": "Paweł",
-      "[ENTITY_geogName_1]": "Redis"
+      "[ENTITY_geogName_1]": "Redis",
+      "[ENTITY_orgName_1]": "Order Management System",
+      "[ENTITY_persName_3]": "Voicebot",
+      "[ENTITY_EMAIL_1]": "marta.kowalczyk@ecom-client.com",
+      "[ENTITY_persName_4]": "Marta Kowalczyk",
+      "[ENTITY_EMAIL_2]": "monika.rucinska@szpilex.ai",
+      "[ENTITY_persName_5]": "Monika Rucińska",
+      "[ENTITY_EMAIL_3]": "pawel.szymanski@ecom-client.com",
+      "[ENTITY_persName_6]": "Paweł Szymański"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_6] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_5] <[ENTITY_EMAIL_2]>",
+      "[ENTITY_persName_4] <[ENTITY_EMAIL_1]>"
     ],
     "date": "2025-01-15T13:09:00",
-    "CC_anonymized": null,
-    "topic_anonymized": "[ENTITY_persName_1] – integracja z [ENTITY_orgName_1]",
-    "content_anonymized": "Decyzje po callu:\n- na MVP używamy GET /orders/search po numerze zamówienia,\n- identyfikacja: klient podaje numer zamówienia + 2 ostatnie cyfry telefonu,\n- wprowadzamy [ENTITY_orgName_4] cache dla statusów [ENTITY_orgName_3] i DELIVERED.\n\nZadania:\n- [ENTITY_persName_2] – [ENTITY_orgName_2] z [ENTITY_orgName_1] + test obciążeniowy (do 500 req/min) do [ENTITY_date_1],\n- ja – aktualizacja [ENTITY_placeName_1].\n\n[ENTITY_persName_1]",
+    "CC": null,
+    "topic": "[ENTITY_persName_3] – integracja z [ENTITY_orgName_5]",
+    "content": "Decyzje po callu:\n- na MVP używamy GET /orders/search po numerze zamówienia,\n- identyfikacja: klient podaje numer zamówienia + 2 ostatnie cyfry telefonu,\n- wprowadzamy [ENTITY_orgName_4] cache dla statusów [ENTITY_orgName_3] i DELIVERED.\n\nZadania:\n- [ENTITY_persName_2] – [ENTITY_orgName_2] z [ENTITY_orgName_1] + test obciążeniowy (do 500 req/min) do [ENTITY_date_1],\n- ja – aktualizacja [ENTITY_placeName_1].\n\n[ENTITY_persName_1]",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "marta.kowalczyk@ecom-client.com",
       "[ENTITY_persName_1]": "Monika",
-      "[ENTITY_orgName_1]": "Redis",
       "[ENTITY_placeName_1]": "backlogu",
       "[ENTITY_date_1]": "7 stycznia",
+      "[ENTITY_orgName_1]": "Redis",
       "[ENTITY_orgName_2]": "POC",
       "[ENTITY_persName_2]": "Paweł",
       "[ENTITY_orgName_3]": "SHIPPED",
-      "[ENTITY_orgName_4]": "Redis"
+      "[ENTITY_orgName_4]": "Redis",
+      "[ENTITY_orgName_5]": "Order Management System",
+      "[ENTITY_persName_3]": "Voicebot",
+      "[ENTITY_EMAIL_1]": "marta.kowalczyk@ecom-client.com",
+      "[ENTITY_persName_4]": "Marta Kowalczyk",
+      "[ENTITY_EMAIL_2]": "pawel.szymanski@ecom-client.com",
+      "[ENTITY_persName_5]": "Paweł Szymański",
+      "[ENTITY_EMAIL_3]": "monika.rucinska@szpilex.ai",
+      "[ENTITY_persName_6]": "Monika Rucińska"
     }
   }
 ]

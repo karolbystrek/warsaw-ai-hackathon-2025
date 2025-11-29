@@ -1,106 +1,118 @@
 [
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_EMAIL_1]"
+    "from": "[ENTITY_persName_4] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_EMAIL_2]"
     ],
     "date": "2025-03-11T09:00:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "ML Monitoring – zakres metryk i model danych (MVP)",
-    "content_anonymized": "Cześć,\nzgodnie z ustaleniami z offsite, zbieram w jednym miejscu proposal na MVP platformy ML Monitoring.\n\n1) Zakres modeli na start:\n   - “IntentClassifer-v4” (voicebot),\n   - “RAG-Ranker-v2” (scoring dokumentów),\n   - “ChurnPredictor-v3” (projekt [ENTITY_orgName_2]).\n\n2) Metryki online:\n   - dla klasyfikatorów:\n     - predicted_label_distribution (per dzień),\n     - confidence_histogram,\n     - input_feature_stats (min/max/mean/std),\n   - dla RAG-[ENTITY_persName_3]:\n     - click-through-rate na pierwszą propozycję (ctr_top1),\n     - average_rank_accepted_doc.\n\n3) Data model (PostgreSQL, schema: ml_monitoring):\n   - tables:\n     - model_registry(model_name, version, owner, baseline_dataset, created_at),\n     - model_stats_daily(model_name, version, date, metric_name, metric_value, slice_key),\n     - model_drift_events(id, model_name, version, event_type, p_value, triggered_at).\n\nPytania:\n- czy na MVP chcemy od razu wchodzić w pełny drift inputów ([ENTITY_orgName_1] test dla każdej cechy),\n- czy zaczynamy od prostszych agregatów?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Manager – Data & ML | SZPILEX.ai",
+    "topic": "ML Monitoring – zakres metryk i model danych (MVP)",
+    "content": "Cześć,\nzgodnie z ustaleniami z offsite, zbieram w jednym miejscu proposal na MVP platformy ML Monitoring.\n\n1) Zakres modeli na start:\n   - “IntentClassifer-v4” (voicebot),\n   - “RAG-Ranker-v2” (scoring dokumentów),\n   - “ChurnPredictor-v3” (projekt [ENTITY_orgName_2]).\n\n2) Metryki online:\n   - dla klasyfikatorów:\n     - predicted_label_distribution (per dzień),\n     - confidence_histogram,\n     - input_feature_stats (min/max/mean/std),\n   - dla RAG-[ENTITY_persName_3]:\n     - click-through-rate na pierwszą propozycję (ctr_top1),\n     - average_rank_accepted_doc.\n\n3) Data model (PostgreSQL, schema: ml_monitoring):\n   - tables:\n     - model_registry(model_name, version, owner, baseline_dataset, created_at),\n     - model_stats_daily(model_name, version, date, metric_name, metric_value, slice_key),\n     - model_drift_events(id, model_name, version, event_type, p_value, triggered_at).\n\nPytania:\n- czy na MVP chcemy od razu wchodzić w pełny drift inputów ([ENTITY_orgName_1] test dla każdej cechy),\n- czy zaczynamy od prostszych agregatów?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Manager – Data & ML | SZPILEX.ai",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "data-platform@szpilex.ai",
       "[ENTITY_persName_1]": "Szymon Ratajczak",
       "[ENTITY_persName_2]": "Szymon",
       "[ENTITY_orgName_1]": "KS",
       "[ENTITY_persName_3]": "Ranker",
-      "[ENTITY_orgName_2]": "TelGO"
-    }
-  },
-  {
-    "from_anonymized": "Zespół ML – [ENTITY_orgName_1]",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
-    ],
-    "date": "2025-03-11T09:42:00",
-    "CC_anonymized": [
-      "[ENTITY_EMAIL_1]"
-    ],
-    "topic_anonymized": "ML Monitoring – zakres metryk i model danych (MVP)",
-    "content_anonymized": "Cześć,\nkilka uwag z naszej strony:\n\n- IntentClassifier-v4:\n  - chcemy osobne metryki dla kanałów: VOICE / CHAT,\n  - bardzo pomagają “confusion pairs” (np. SALDO vs HISTORIA → typowa pomyłka).\n\n- RAG-Ranker-v2:\n  - CTR to za mało,\n  - przyda się:\n    - avg_n_docs_in_context,\n    - % pytań, gdzie user kliknie “not helpful”.\n\n- Drift:\n  - pełny [ENTITY_orgName_1] na start może być overkill,\n  - ale chętnie zobaczymy:\n    - PSI (Population Stability Index) na kilku kluczowych featurach.\n\nML Leads",
-    "anonymization_map": {
+      "[ENTITY_orgName_2]": "TelGO",
       "[ENTITY_EMAIL_1]": "data-platform@szpilex.ai",
-      "[ENTITY_orgName_1]": "KS test per feature",
-      "[ENTITY_persName_1]": "Szymon Ratajczak"
+      "[ENTITY_EMAIL_2]": "ml-leads@szpilex.ai",
+      "[ENTITY_EMAIL_3]": "szymon.ratajczak@szpilex.ai",
+      "[ENTITY_persName_4]": "Szymon Ratajczak"
     }
   },
   {
-    "from_anonymized": "Data Platform Team <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "from": "",
+    "to": [],
+    "date": "2025-03-11T09:42:00",
+    "CC": null,
+    "topic": "",
+    "content": "",
+    "anonymization_map": {
+      "[ENTITY_orgName_1]": "KS test per feature",
+      "[ENTITY_EMAIL_1]": "data-platform@szpilex.ai",
+      "[ENTITY_EMAIL_2]": "szymon.ratajczak@szpilex.ai",
+      "[ENTITY_persName_1]": "Szymon Ratajczak",
+      "[ENTITY_EMAIL_3]": "ml-leads@szpilex.ai",
+      "[ENTITY_orgName_2]": "Voice & RAG <ml-leads@szpilex.ai"
+    }
+  },
+  {
+    "from": "Data Platform Team <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_2] <[ENTITY_EMAIL_2]>",
       "[ENTITY_EMAIL_1]"
     ],
     "date": "2025-03-11T10:15:00",
-    "CC_anonymized": null,
-    "topic_anonymized": "ML Monitoring – koszty i limity (MVP)",
-    "content_anonymized": "Cześć,\nz punktu widzenia platformy:\n\n- jeśli będziemy logować każdy request online:\n  - przy wolumenach IntentClassifier + RAG-Ranker skończymy z > 100M rekordów / miesiąc,\n  - to jest do udźwignięcia, ale potrzebujemy:\n    - partycjonowania po dacie,\n    - archiwizacji do S3 po 90 dniach.\n\nPropozycja:\n- nie logujemy RAW eventów w relacyjnej bazie,\n- tylko:\n  - agregaty dzienne w model_stats_daily,\n  - a surowe logi lądują w S3 (bucket: s3://ml-monitoring-raw/..., format: [ENTITY_persName_1]).\n\nData Platform",
+    "CC": null,
+    "topic": "ML Monitoring – koszty i limity (MVP)",
+    "content": "Cześć,\nz punktu widzenia platformy:\n\n- jeśli będziemy logować każdy request online:\n  - przy wolumenach IntentClassifier + RAG-Ranker skończymy z > 100M rekordów / miesiąc,\n  - to jest do udźwignięcia, ale potrzebujemy:\n    - partycjonowania po dacie,\n    - archiwizacji do S3 po 90 dniach.\n\nPropozycja:\n- nie logujemy RAW eventów w relacyjnej bazie,\n- tylko:\n  - agregaty dzienne w model_stats_daily,\n  - a surowe logi lądują w S3 (bucket: s3://ml-monitoring-raw/..., format: [ENTITY_persName_1]).\n\nData Platform",
     "anonymization_map": {
+      "[ENTITY_persName_1]": "Parquet",
       "[ENTITY_EMAIL_1]": "ml-leads@szpilex.ai",
-      "[ENTITY_persName_1]": "Parquet"
+      "[ENTITY_EMAIL_2]": "szymon.ratajczak@szpilex.ai",
+      "[ENTITY_persName_2]": "Szymon Ratajczak",
+      "[ENTITY_EMAIL_3]": "data-platform@szpilex.ai"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "Data Platform Team <[ENTITY_EMAIL_1]>",
+    "from": "[ENTITY_persName_2] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "Data Platform Team <[ENTITY_EMAIL_2]>",
       "[ENTITY_EMAIL_1]"
     ],
     "date": "2025-03-11T11:05:00",
-    "CC_anonymized": null,
-    "topic_anonymized": "ML Monitoring – doprecyzowanie modelu danych",
-    "content_anonymized": "OK, doprecyzowuję:\n\n- PostgreSQL (ml_monitoring):\n  - model_registry,\n  - model_stats_daily,\n  - model_drift_events.\n\n- S3:\n  - RAW:\n    - s3://ml-monitoring-raw/{model_name}/{yyyy}/{MM}/{dd}/events.parquet\n      - pola: model_name, version, ts, input_hash, features_vector (hash), predicted_label, confidence, channel, extra_json.\n  - AGGREGATES:\n    - generowane raz dziennie przez job “ml-monitoring-aggregator”.\n\nDrift:\n- na MVP:\n  - [ENTITY_orgName_1] dla wybranych featurów (feature_key in ('country', 'segment', 'channel')),\n  - zapis w model_drift_events (event_type='PSI_THRESHOLD_EXCEEDED').\n\n[ENTITY_persName_1]",
+    "CC": null,
+    "topic": "ML Monitoring – doprecyzowanie modelu danych",
+    "content": "OK, doprecyzowuję:\n\n- PostgreSQL (ml_monitoring):\n  - model_registry,\n  - model_stats_daily,\n  - model_drift_events.\n\n- S3:\n  - RAW:\n    - s3://ml-monitoring-raw/{model_name}/{yyyy}/{MM}/{dd}/events.parquet\n      - pola: model_name, version, ts, input_hash, features_vector (hash), predicted_label, confidence, channel, extra_json.\n  - AGGREGATES:\n    - generowane raz dziennie przez job “ml-monitoring-aggregator”.\n\nDrift:\n- na MVP:\n  - [ENTITY_orgName_1] dla wybranych featurów (feature_key in ('country', 'segment', 'channel')),\n  - zapis w model_drift_events (event_type='PSI_THRESHOLD_EXCEEDED').\n\n[ENTITY_persName_1]",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "ml-leads@szpilex.ai",
       "[ENTITY_persName_1]": "Szymon",
-      "[ENTITY_orgName_1]": "PSI"
+      "[ENTITY_orgName_1]": "PSI",
+      "[ENTITY_EMAIL_1]": "ml-leads@szpilex.ai",
+      "[ENTITY_EMAIL_2]": "data-platform@szpilex.ai",
+      "[ENTITY_EMAIL_3]": "szymon.ratajczak@szpilex.ai",
+      "[ENTITY_persName_2]": "Szymon Ratajczak"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-      "[ENTITY_EMAIL_1]"
+    "from": "[ENTITY_persName_4] <[ENTITY_EMAIL_4]>",
+    "to": [
+      "[ENTITY_persName_3] <[ENTITY_EMAIL_3]>",
+      "[ENTITY_EMAIL_2]"
     ],
     "date": "2025-03-11T12:00:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "ML Monitoring – widoki dla PM / Biznesu",
-    "content_anonymized": "Cześć,\nz perspektywy PM-ów i biznesu (szczególnie przy ChurnPredictor-v3):\n\n- chcielibyśmy:\n  - widok “Model Health” z prostą sygnalizacją:\n    - GREEN / YELLOW / RED,\n  - powiązanie:\n    - zmian w metrykach modelu z [ENTITY_orgName_2] biznesowymi (np. “czy pogorszenie [ENTITY_orgName_1] koreluje ze wzrostem churnu”).\n\nPropozycja:\n- dodać do model_stats_daily:\n  - kolumnę business_metric_value (np. churn_rate),\n  - slice_key = np. “segment=SMB;country=PL”.\n\nReszta może być ukryta w zaawansowanych dashboardach, PM potrzebuje prostego “termometru”.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nSenior Product Manager | SZPILEX.ai",
+    "topic": "ML Monitoring – widoki dla PM / Biznesu",
+    "content": "Cześć,\nz perspektywy PM-ów i biznesu (szczególnie przy ChurnPredictor-v3):\n\n- chcielibyśmy:\n  - widok “Model Health” z prostą sygnalizacją:\n    - GREEN / YELLOW / RED,\n  - powiązanie:\n    - zmian w metrykach modelu z [ENTITY_orgName_2] biznesowymi (np. “czy pogorszenie [ENTITY_orgName_1] koreluje ze wzrostem churnu”).\n\nPropozycja:\n- dodać do model_stats_daily:\n  - kolumnę business_metric_value (np. churn_rate),\n  - slice_key = np. “segment=SMB;country=PL”.\n\nReszta może być ukryta w zaawansowanych dashboardach, PM potrzebuje prostego “termometru”.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nSenior Product Manager | SZPILEX.ai",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "data-platform@szpilex.ai",
       "[ENTITY_persName_1]": "Anna Wysocka",
       "[ENTITY_persName_2]": "Anna",
       "[ENTITY_orgName_1]": "AUC",
-      "[ENTITY_orgName_2]": "KPI"
+      "[ENTITY_orgName_2]": "KPI",
+      "[ENTITY_EMAIL_1]": "data-platform@szpilex.ai",
+      "[ENTITY_EMAIL_2]": "ml-leads@szpilex.ai",
+      "[ENTITY_EMAIL_3]": "szymon.ratajczak@szpilex.ai",
+      "[ENTITY_persName_3]": "Szymon Ratajczak",
+      "[ENTITY_EMAIL_4]": "anna.wysocka@szpilex.ai",
+      "[ENTITY_persName_4]": "Anna Wysocka"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-      "[ENTITY_EMAIL_1]"
+    "from": "[ENTITY_persName_6] <[ENTITY_EMAIL_4]>",
+    "to": [
+      "[ENTITY_persName_5] <[ENTITY_EMAIL_3]>",
+      "[ENTITY_EMAIL_2]"
     ],
     "date": "2025-03-11T13:05:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "ML Monitoring – podsumowanie ustaleń i korekta zakresu MVP",
-    "content_anonymized": "Podsumowanie:\n\n- Zakres modeli w MVP:\n  - IntentClassifier-v4, RAG-Ranker-v2, ChurnPredictor-v3.\n\n- Metryki:\n  - [ENTITY_persName_4]:\n    - predicted_label_distribution per kanał (VOICE / CHAT),\n    - confusion_pairs (np. SALDO vs HISTORIA),\n  - RAG-[ENTITY_persName_3]:\n    - ctr_top1,\n    - avg_n_docs_in_context,\n    - % “not helpful”,\n  - ChurnPredictor:\n    - stabilność score’ów + [ENTITY_persName_2]: churn_rate (per segment/country).\n\n- Drift:\n  - [ENTITY_orgName_4] na wybranych featurach (country, segment, channel),\n  - zapis eventów w model_drift_events.\n\n- Model danych:\n  - RAW → S3 ([ENTITY_placeName_1]),\n  - AGG → PostgreSQL (model_stats_daily), z kolumną business_metric_value i slice_key.\n\nW praktyce zeszliśmy z ambitnego pełnego [ENTITY_orgName_3] na MVP z [ENTITY_orgName_2] na kilku kluczowych encjach, ale za to mamy od razu sensowną warstwę “Model Health” dla PM-ów i biznesu.\n\nJeśli nie ma veto, przenoszę to do RFC: ML-[ENTITY_orgName_1]-PLATFORM-MVP-001.\n\n[ENTITY_persName_1]",
+    "topic": "ML Monitoring – podsumowanie ustaleń i korekta zakresu MVP",
+    "content": "Podsumowanie:\n\n- Zakres modeli w MVP:\n  - IntentClassifier-v4, RAG-Ranker-v2, ChurnPredictor-v3.\n\n- Metryki:\n  - [ENTITY_persName_4]:\n    - predicted_label_distribution per kanał (VOICE / CHAT),\n    - confusion_pairs (np. SALDO vs HISTORIA),\n  - RAG-[ENTITY_persName_3]:\n    - ctr_top1,\n    - avg_n_docs_in_context,\n    - % “not helpful”,\n  - ChurnPredictor:\n    - stabilność score’ów + [ENTITY_persName_2]: churn_rate (per segment/country).\n\n- Drift:\n  - [ENTITY_orgName_4] na wybranych featurach (country, segment, channel),\n  - zapis eventów w model_drift_events.\n\n- Model danych:\n  - RAW → S3 ([ENTITY_placeName_1]),\n  - AGG → PostgreSQL (model_stats_daily), z kolumną business_metric_value i slice_key.\n\nW praktyce zeszliśmy z ambitnego pełnego [ENTITY_orgName_3] na MVP z [ENTITY_orgName_2] na kilku kluczowych encjach, ale za to mamy od razu sensowną warstwę “Model Health” dla PM-ów i biznesu.\n\nJeśli nie ma veto, przenoszę to do RFC: ML-[ENTITY_orgName_1]-PLATFORM-MVP-001.\n\n[ENTITY_persName_1]",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "data-platform@szpilex.ai",
       "[ENTITY_persName_1]": "Szymon",
       "[ENTITY_orgName_1]": "MON",
       "[ENTITY_orgName_2]": "PSI",
@@ -109,7 +121,13 @@
       "[ENTITY_orgName_4]": "PSI",
       "[ENTITY_persName_2]": "business_metric",
       "[ENTITY_persName_3]": "Ranker",
-      "[ENTITY_persName_4]": "IntentClassifier"
+      "[ENTITY_persName_4]": "IntentClassifier",
+      "[ENTITY_EMAIL_1]": "data-platform@szpilex.ai",
+      "[ENTITY_EMAIL_2]": "ml-leads@szpilex.ai",
+      "[ENTITY_EMAIL_3]": "anna.wysocka@szpilex.ai",
+      "[ENTITY_persName_5]": "Anna Wysocka",
+      "[ENTITY_EMAIL_4]": "szymon.ratajczak@szpilex.ai",
+      "[ENTITY_persName_6]": "Szymon Ratajczak"
     }
   }
 ]

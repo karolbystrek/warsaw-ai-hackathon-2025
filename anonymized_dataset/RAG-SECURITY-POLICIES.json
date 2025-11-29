@@ -1,57 +1,60 @@
 [
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_EMAIL_1]"
+    "from": "[ENTITY_persName_3] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_EMAIL_2]"
     ],
     "date": "2025-02-08T09:25:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "RAG Security – zakres i wersjonowanie polityk",
-    "content_anonymized": "Cześć,\nbudujemy [ENTITY_orgName_2] dla działu bezpieczeństwa. Zakres na start:\n- polityka haseł,\n- polityka dostępu zdalnego,\n- procedury incydentów bezpieczeństwa,\n- standardy hardeningu systemów,\n- wytyczne dot. przetwarzania danych w chmurze.\n\nChcemy, żeby odpowiedzi [ENTITY_orgName_1] zawsze wskazywały:\n- wersję dokumentu,\n- datę obowiązywania,\n- status (draft/approved/deprecated).\n\nCzy są dokumenty, których nie powinniśmy indeksować (np. wewnętrzne raporty z incydentów)?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nSecurity Product Owner | SZPILEX.ai\nDział: Cybersecurity",
+    "topic": "RAG Security – zakres i wersjonowanie polityk",
+    "content": "Cześć,\nbudujemy [ENTITY_orgName_2] dla działu bezpieczeństwa. Zakres na start:\n- polityka haseł,\n- polityka dostępu zdalnego,\n- procedury incydentów bezpieczeństwa,\n- standardy hardeningu systemów,\n- wytyczne dot. przetwarzania danych w chmurze.\n\nChcemy, żeby odpowiedzi [ENTITY_orgName_1] zawsze wskazywały:\n- wersję dokumentu,\n- datę obowiązywania,\n- status (draft/approved/deprecated).\n\nCzy są dokumenty, których nie powinniśmy indeksować (np. wewnętrzne raporty z incydentów)?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nSecurity Product Owner | SZPILEX.ai\nDział: Cybersecurity",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "it-ops@szpilex.ai",
       "[ENTITY_persName_1]": "Krzysztof Grenda",
       "[ENTITY_persName_2]": "Krzysiek",
       "[ENTITY_orgName_1]": "RAG",
-      "[ENTITY_orgName_2]": "RAG"
+      "[ENTITY_orgName_2]": "RAG",
+      "[ENTITY_EMAIL_1]": "it-ops@szpilex.ai",
+      "[ENTITY_EMAIL_2]": "security@szpilex.ai",
+      "[ENTITY_EMAIL_3]": "krzysztof.grenda@szpilex.ai",
+      "[ENTITY_persName_3]": "Krzysztof Grenda"
     }
   },
   {
-    "from_anonymized": "[ENTITY_orgName_1]",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
-    ],
+    "from": "",
+    "to": [],
     "date": "2025-02-08T10:10:00",
-    "CC_anonymized": [
-      "[ENTITY_EMAIL_1]"
-    ],
-    "topic_anonymized": "RAG Security – zakres i wersjonowanie polityk",
-    "content_anonymized": "Cześć,\nnie indeksujemy:\n- szczegółowych raportów z incydentów,\n- logów bezpieczeństwa,\n- dokumentów z danymi personalnymi (np. listy użytkowników).\n\nIndeksujemy:\n- zatwierdzone polityki,\n- standardy techniczne,\n- \"how-to\" dla inżynierów (np. jak zgłosić incydent).\n\nWarunek: każdy dokument musi mieć pola effective_from / [ENTITY_persName_1].\n\n[ENTITY_orgName_1]",
+    "CC": null,
+    "topic": "",
+    "content": "",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "it-ops@szpilex.ai",
       "[ENTITY_orgName_1]": "Security Team",
-      "[ENTITY_persName_1]": "effective_to"
+      "[ENTITY_persName_1]": "effective_to",
+      "[ENTITY_EMAIL_1]": "it-ops@szpilex.ai",
+      "[ENTITY_EMAIL_2]": "krzysztof.grenda@szpilex.ai",
+      "[ENTITY_persName_2]": "Krzysztof Grenda",
+      "[ENTITY_EMAIL_3]": "security@szpilex.ai",
+      "[ENTITY_orgName_2]": "Security Team <security@szpilex.ai>"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_orgName_1]"
-    ],
+    "from": "",
+    "to": [],
     "date": "2025-02-08T11:45:00",
-    "CC_anonymized": [
-      "[ENTITY_EMAIL_1]"
-    ],
-    "topic_anonymized": "RAG Security – zakres i wersjonowanie polityk",
-    "content_anonymized": "OK, zrobimy tak:\n- metadane: security_policy_id, version, effective_from, [ENTITY_persName_3], owner_team,\n- domyślnie [ENTITY_orgName_1] zwraca tylko dokumenty, w których effective_from <= today <= [ENTITY_persName_2],\n- starsze wersje będą dostępne tylko po użyciu filtra \"pokaż archiwalne\".\n\nRyzyko: brak dat w starych dokumentach → musimy zrobić jednorazowe uzupełnienie.\n\n[ENTITY_persName_1]",
+    "CC": null,
+    "topic": "",
+    "content": "",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "it-ops@szpilex.ai",
       "[ENTITY_persName_1]": "Krzysiek",
-      "[ENTITY_orgName_1]": "RAG",
       "[ENTITY_persName_2]": "effective_to",
-      "[ENTITY_persName_3]": "effective_to"
+      "[ENTITY_orgName_1]": "RAG",
+      "[ENTITY_persName_3]": "effective_to",
+      "[ENTITY_EMAIL_1]": "it-ops@szpilex.ai",
+      "[ENTITY_EMAIL_2]": "security@szpilex.ai",
+      "[ENTITY_orgName_2]": "Security Team <security@szpilex.ai>",
+      "[ENTITY_EMAIL_3]": "krzysztof.grenda@szpilex.ai",
+      "[ENTITY_persName_4]": "Krzysztof Grenda"
     }
   }
 ]

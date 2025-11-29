@@ -1,54 +1,66 @@
 [
   {
-    "from_anonymized": "[ENTITY_persName_1] Musiał <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_5] Musiał <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_4] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-01-28T08:55:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "QMetrix – audyty jakości i obsługa niezgodności",
-    "content_anonymized": "Cześć [ENTITY_persName_3],\nna start proponuję:\n\n- audyty:\n  - checklisty per linia produkcyjna,\n  - ocena \"zaliczone / niezaliczone\" na poziomie pytania.\n\n- niezgodności:\n  - każde \"niezaliczone\" pytanie automatycznie tworzy rekord niezgodności,\n  - wymagane jest przypisanie właściciela i terminu korekty.\n\nDzięki temu nic nam nie \"ucieknie\" z audytów.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1] Musiał\nQMS Product Lead | QMetrix.io",
+    "topic": "QMetrix – audyty jakości i obsługa niezgodności",
+    "content": "Cześć [ENTITY_persName_3],\nna start proponuję:\n\n- audyty:\n  - checklisty per linia produkcyjna,\n  - ocena \"zaliczone / niezaliczone\" na poziomie pytania.\n\n- niezgodności:\n  - każde \"niezaliczone\" pytanie automatycznie tworzy rekord niezgodności,\n  - wymagane jest przypisanie właściciela i terminu korekty.\n\nDzięki temu nic nam nie \"ucieknie\" z audytów.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1] Musiał\nQMS Product Lead | QMetrix.io",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "jakosc@metalform.pl",
       "[ENTITY_persName_1]": "Robert",
       "[ENTITY_persName_2]": "Robert",
-      "[ENTITY_persName_3]": "Kasiu"
+      "[ENTITY_persName_3]": "Kasiu",
+      "[ENTITY_EMAIL_1]": "jakosc@metalform.pl",
+      "[ENTITY_EMAIL_2]": "katarzyna.duda@metalform.pl",
+      "[ENTITY_persName_4]": "Katarzyna Duda",
+      "[ENTITY_EMAIL_3]": "robert.musial@qmetrix.io",
+      "[ENTITY_persName_5]": "Robert"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] Musiał <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_4] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_3] Musiał <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-01-28T09:30:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "QMetrix – audyty jakości i obsługa niezgodności",
-    "content_anonymized": "Cześć,\nproblem jest taki, że:\n\n- część \"niezaliczeń\" to drobnostki (brak podpisu, źle odłożony formularz),\n- gdy z wszystkiego robimy niezgodność:\n  - system robi się przeładowany,\n  - ludzie przestają traktować zgłoszenia poważnie.\n\nProponuję:\n- rozróżnić: uwaga / niezgodność,\n- tylko część pytań w checkliście oznaczyć jako \"krytyczne\" (tam automatycznie tworzymy niezgodność).\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nKierownik [ENTITY_orgName_1] MetalForm",
+    "topic": "QMetrix – audyty jakości i obsługa niezgodności",
+    "content": "Cześć,\nproblem jest taki, że:\n\n- część \"niezaliczeń\" to drobnostki (brak podpisu, źle odłożony formularz),\n- gdy z wszystkiego robimy niezgodność:\n  - system robi się przeładowany,\n  - ludzie przestają traktować zgłoszenia poważnie.\n\nProponuję:\n- rozróżnić: uwaga / niezgodność,\n- tylko część pytań w checkliście oznaczyć jako \"krytyczne\" (tam automatycznie tworzymy niezgodność).\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nKierownik [ENTITY_orgName_1] MetalForm",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "jakosc@metalform.pl",
-      "[ENTITY_persName_1]": "Katarzyna Duda",
       "[ENTITY_orgName_1]": "Działu Jakości |",
-      "[ENTITY_persName_2]": "Kasia"
+      "[ENTITY_persName_1]": "Katarzyna Duda",
+      "[ENTITY_persName_2]": "Kasia",
+      "[ENTITY_EMAIL_1]": "jakosc@metalform.pl",
+      "[ENTITY_EMAIL_2]": "robert.musial@qmetrix.io",
+      "[ENTITY_persName_3]": "Robert",
+      "[ENTITY_EMAIL_3]": "katarzyna.duda@metalform.pl",
+      "[ENTITY_persName_4]": "Katarzyna Duda"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] Musiał <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_3] Musiał <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_2] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-01-28T10:05:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "QMetrix – audyty jakości i obsługa niezgodności",
-    "content_anonymized": "Jasne, zmieniamy założenia:\n\n- checklisty:\n  - pytania: normalne / krytyczne,\n- wynik audytu:\n  - niezaliczone pytanie normalne → uwaga,\n  - niezaliczone pytanie krytyczne → automatyczna niezgodność.\n\nDodatkowo:\n- w UI damy filtr: \"tylko niezgodności\", żeby nie mieszać ich z drobnymi uwagami.\n\nCzyli cofamy się z \"wszystko = niezgodność\" do bardziej realistycznego podziału.\n\n[ENTITY_persName_1]",
+    "topic": "QMetrix – audyty jakości i obsługa niezgodności",
+    "content": "Jasne, zmieniamy założenia:\n\n- checklisty:\n  - pytania: normalne / krytyczne,\n- wynik audytu:\n  - niezaliczone pytanie normalne → uwaga,\n  - niezaliczone pytanie krytyczne → automatyczna niezgodność.\n\nDodatkowo:\n- w UI damy filtr: \"tylko niezgodności\", żeby nie mieszać ich z drobnymi uwagami.\n\nCzyli cofamy się z \"wszystko = niezgodność\" do bardziej realistycznego podziału.\n\n[ENTITY_persName_1]",
     "anonymization_map": {
+      "[ENTITY_persName_1]": "Robert",
       "[ENTITY_EMAIL_1]": "jakosc@metalform.pl",
-      "[ENTITY_persName_1]": "Robert"
+      "[ENTITY_EMAIL_2]": "katarzyna.duda@metalform.pl",
+      "[ENTITY_persName_2]": "Katarzyna Duda",
+      "[ENTITY_EMAIL_3]": "robert.musial@qmetrix.io",
+      "[ENTITY_persName_3]": "Robert"
     }
   }
 ]

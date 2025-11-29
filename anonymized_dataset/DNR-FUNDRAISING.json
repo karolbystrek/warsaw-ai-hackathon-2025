@@ -1,55 +1,70 @@
 [
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_6] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_5] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-03-09T09:15:00",
-    "CC_anonymized": [
-      "[ENTITY_persName_1]"
+    "CC": [
+      "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "[ENTITY_persName_1] – segmentacja i scoring darczyńców",
-    "content_anonymized": "Cześć [ENTITY_persName_3],\npropozycja zakresu:\n\n- segmenty:\n  - nowi darczyńcy,\n  - powracający,\n  - wysokowartościowi,\n  - ryzyko odejścia.\n\n- scoring:\n  - 0–100, na podstawie:\n    - częstotliwości wpłat,\n    - kwot,\n    - reakcji na kampanie (otwarcia maili, kliknięcia).\n\nSystem mógłby:\n- automatycznie sugerować, do którego segmentu trafi darczyńca,\n- podpowiadać, kiedy wysłać kolejną kampanię.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Manager | DonorLink.org",
+    "topic": "[ENTITY_persName_4] – segmentacja i scoring darczyńców",
+    "content": "Cześć [ENTITY_persName_3],\npropozycja zakresu:\n\n- segmenty:\n  - nowi darczyńcy,\n  - powracający,\n  - wysokowartościowi,\n  - ryzyko odejścia.\n\n- scoring:\n  - 0–100, na podstawie:\n    - częstotliwości wpłat,\n    - kwot,\n    - reakcji na kampanie (otwarcia maili, kliknięcia).\n\nSystem mógłby:\n- automatycznie sugerować, do którego segmentu trafi darczyńca,\n- podpowiadać, kiedy wysłać kolejną kampanię.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Manager | DonorLink.org",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "fundraising@pomoc-dzieciom.org",
       "[ENTITY_persName_1]": "Julia Kaczmarczyk",
       "[ENTITY_persName_2]": "Julia",
-      "[ENTITY_persName_3]": "Marku"
+      "[ENTITY_persName_3]": "Marku",
+      "[ENTITY_persName_4]": "DonorLink",
+      "[ENTITY_EMAIL_1]": "fundraising@pomoc-dzieciom.org",
+      "[ENTITY_EMAIL_2]": "marek.piotrowski@pomoc-dzieciom.org",
+      "[ENTITY_persName_5]": "Marek Piotrowski",
+      "[ENTITY_EMAIL_3]": "julia.kaczmarczyk@donorlink.org",
+      "[ENTITY_persName_6]": "Julia Kaczmarczyk"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_5] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_4] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-03-09T09:58:00",
-    "CC_anonymized": [
-      "[ENTITY_persName_1]"
+    "CC": [
+      "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "[ENTITY_persName_1] – segmentacja i scoring darczyńców",
-    "content_anonymized": "Cześć,\nsegmentacja – super, scoring też, ale:\n\n- nie chcemy:\n  - sytuacji, gdzie system \"karze\" kogoś za rok przerwy (np. trudna sytuacja życiowa),\n  - zbyt agresywnych kampanii do osób, które od dawna nie reagują.\n\nChciałbym:\n- scoring tylko jako wskazówkę,\n- obowiązkowo możliwość ręcznej zmiany segmentu.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nKierownik [ENTITY_orgName_2][ENTITY_orgName_1]",
+    "topic": "[ENTITY_persName_3] – segmentacja i scoring darczyńców",
+    "content": "Cześć,\nsegmentacja – super, scoring też, ale:\n\n- nie chcemy:\n  - sytuacji, gdzie system \"karze\" kogoś za rok przerwy (np. trudna sytuacja życiowa),\n  - zbyt agresywnych kampanii do osób, które od dawna nie reagują.\n\nChciałbym:\n- scoring tylko jako wskazówkę,\n- obowiązkowo możliwość ręcznej zmiany segmentu.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nKierownik [ENTITY_orgName_2][ENTITY_orgName_1]",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "fundraising@pomoc-dzieciom.org",
-      "[ENTITY_persName_1]": "Marek Piotrowski",
       "[ENTITY_orgName_1]": "Fundacja Pomoc Dzieciom",
       "[ENTITY_orgName_2]": "Działu Fundraisingu\n",
-      "[ENTITY_persName_2]": "Marek"
+      "[ENTITY_persName_1]": "Marek Piotrowski",
+      "[ENTITY_persName_2]": "Marek",
+      "[ENTITY_persName_3]": "DonorLink",
+      "[ENTITY_EMAIL_1]": "fundraising@pomoc-dzieciom.org",
+      "[ENTITY_EMAIL_2]": "julia.kaczmarczyk@donorlink.org",
+      "[ENTITY_persName_4]": "Julia Kaczmarczyk",
+      "[ENTITY_EMAIL_3]": "marek.piotrowski@pomoc-dzieciom.org",
+      "[ENTITY_persName_5]": "Marek Piotrowski"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_4] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_3] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-03-09T10:35:00",
-    "CC_anonymized": [
-      "[ENTITY_persName_1]"
+    "CC": [
+      "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "[ENTITY_persName_1] – segmentacja i scoring darczyńców",
-    "content_anonymized": "Rozumiem, aktualizuję:\n\n- CRM:\n  - automatycznie wylicza scoring i proponuje segment,\n  - ale zawsze można go ręcznie nadpisać (z pozostawieniem historii zmian),\n- kampanie:\n  - dodamy ograniczenia, żeby nie wysyłać zbyt wielu wiadomości do darczyńców z niską aktywnością.\n\nCzyli cofamy się z \"twardego\" przypisywania segmentów w 100% przez algorytm, na rzecz modelu \"propozycja + kontrola człowieka\".\n\n[ENTITY_persName_1]",
+    "topic": "[ENTITY_persName_2] – segmentacja i scoring darczyńców",
+    "content": "Rozumiem, aktualizuję:\n\n- CRM:\n  - automatycznie wylicza scoring i proponuje segment,\n  - ale zawsze można go ręcznie nadpisać (z pozostawieniem historii zmian),\n- kampanie:\n  - dodamy ograniczenia, żeby nie wysyłać zbyt wielu wiadomości do darczyńców z niską aktywnością.\n\nCzyli cofamy się z \"twardego\" przypisywania segmentów w 100% przez algorytm, na rzecz modelu \"propozycja + kontrola człowieka\".\n\n[ENTITY_persName_1]",
     "anonymization_map": {
+      "[ENTITY_persName_1]": "Julia",
+      "[ENTITY_persName_2]": "DonorLink",
       "[ENTITY_EMAIL_1]": "fundraising@pomoc-dzieciom.org",
-      "[ENTITY_persName_1]": "Julia"
+      "[ENTITY_EMAIL_2]": "marek.piotrowski@pomoc-dzieciom.org",
+      "[ENTITY_persName_3]": "Marek Piotrowski",
+      "[ENTITY_EMAIL_3]": "julia.kaczmarczyk@donorlink.org",
+      "[ENTITY_persName_4]": "Julia Kaczmarczyk"
     }
   }
 ]

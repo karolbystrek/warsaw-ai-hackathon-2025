@@ -1,17 +1,19 @@
 [
   {
-    "from_anonymized": "[ENTITY_orgName_1][ENTITY_EMAIL_1]>",
-    "to_anonymized": [],
+    "from": "[ENTITY_orgName_2][ENTITY_EMAIL_4]>",
+    "to": [],
     "date": "2025-04-18T13:00:00",
-    "CC_anonymized": null,
-    "topic_anonymized": "",
-    "content_anonymized": "To: [ENTITY_EMAIL_3], [ENTITY_EMAIL_2], [ENTITY_EMAIL_1]\n\nCześć,\n\nżebyśmy widzieli się nie tylko na retro i incident callach,\nzapraszamy na wspólny wieczór integracyjny:\n\nPizza & Games Night\nData: [ENTITY_date_1]-04-26 (piątek),\nGodzina: od 18:00\nMiejsce: kuchnia na 5. piętrze + chill room\n\nPlan:\n- pizza, napoje,\n- planszówki (można przynieść ulubione),\n- luźne rozmowy o wszystkim, byle nie tylko o backlogu ;)\n\nJeśli masz alergie / preferencje żywieniowe,\ndaj znać w komentarzu w wydarzeniu w kalendarzu firmowym.\n\n[ENTITY_orgName_1]",
+    "CC": null,
+    "topic": "",
+    "content": "To: [ENTITY_EMAIL_3], [ENTITY_EMAIL_2], [ENTITY_EMAIL_1]\n\nCześć,\n\nżebyśmy widzieli się nie tylko na retro i incident callach,\nzapraszamy na wspólny wieczór integracyjny:\n\nPizza & Games Night\nData: [ENTITY_date_1]-04-26 (piątek),\nGodzina: od 18:00\nMiejsce: kuchnia na 5. piętrze + chill room\n\nPlan:\n- pizza, napoje,\n- planszówki (można przynieść ulubione),\n- luźne rozmowy o wszystkim, byle nie tylko o backlogu ;)\n\nJeśli masz alergie / preferencje żywieniowe,\ndaj znać w komentarzu w wydarzeniu w kalendarzu firmowym.\n\n[ENTITY_orgName_1]",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "data-platform@szpilex.ai",
       "[ENTITY_orgName_1]": "Office Management\nSZPILEX.ai",
       "[ENTITY_date_1]": "2025",
+      "[ENTITY_EMAIL_1]": "data-platform@szpilex.ai",
       "[ENTITY_EMAIL_2]": "ml-leads@szpilex.ai",
-      "[ENTITY_EMAIL_3]": "pm-team@szpilex.ai"
+      "[ENTITY_EMAIL_3]": "pm-team@szpilex.ai",
+      "[ENTITY_EMAIL_4]": "office@szpilex.ai",
+      "[ENTITY_orgName_2]": "Office Management SZPILEX.ai <"
     }
   }
 ]

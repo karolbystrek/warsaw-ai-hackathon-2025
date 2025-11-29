@@ -1,25 +1,25 @@
 [
   {
-    "from_anonymized": "[ENTITY_orgName_1]",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
-    ],
+    "from": "",
+    "to": [],
     "date": "2025-04-18T09:20:00",
-    "CC_anonymized": [
-      "[ENTITY_EMAIL_1]",
-      "[ENTITY_EMAIL_1]"
-    ],
-    "topic_anonymized": "RAG Docs – wymagania security przed włączeniem [ENTITY_placeName_1]",
-    "content_anonymized": "Cześć,\n\nwracamy do tematu rozszerzenia RAG-a o [ENTITY_persName_3] (Etap 2).\nZanim damy formalne “GO”, potrzebujemy doprecyzować kilka kwestii:\n\n1) Redaction pipeline:\n   - czy jesteście w stanie przed indeksacją:\n     - wycinać fragmenty z potencjalnymi danymi osobowymi (logi, nazwy klientów, domeny),\n   - czy jedziemy podejściem:\n     - “indeksujemy całość, ale maskujemy na wyjściu”?\n\n2) Scope:\n   - czy macie mechanizm “deny-list” dla space_key,\n   - żebyśmy mogli wykluczyć:\n     - np. przestrzenie typu “HR”, “Legal”, [ENTITY_orgName_3]?\n\n3) Audyt:\n   - czy w rag_query_log pojawi się informacja z jakiego źródła przyszły dokumenty:\n     - np. [ENTITY_persName_2], space_key=XXX?\n\nBez spełnienia powyższych punktów nie będziemy mogli “przepchnąć” [ENTITY_persName_1] przez [ENTITY_orgName_2].\n\nDaj proszę znać:\n- co już jest zaimplementowane,\n- a co wymaga dodatkowego developmentu.\n\n[ENTITY_orgName_1]",
+    "CC": null,
+    "topic": "",
+    "content": "",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "marek.jaworski@alphacloud.com",
       "[ENTITY_orgName_1]": "Security Team",
-      "[ENTITY_persName_1]": "Confluence",
-      "[ENTITY_placeName_1]": "Confluence",
       "[ENTITY_orgName_2]": "DPO",
+      "[ENTITY_persName_1]": "Confluence",
       "[ENTITY_persName_2]": "source_type=CONFLUENCE",
       "[ENTITY_orgName_3]": "“Finance”",
-      "[ENTITY_persName_3]": "Confluence"
+      "[ENTITY_persName_3]": "Confluence",
+      "[ENTITY_persName_4]": "Confluence",
+      "[ENTITY_EMAIL_1]": "marek.jaworski@alphacloud.com",
+      "[ENTITY_EMAIL_2]": "dpo@alphacloud.com",
+      "[ENTITY_EMAIL_3]": "katarzyna.pawlak@szpilex.ai",
+      "[ENTITY_persName_5]": "Katarzyna Pawlak",
+      "[ENTITY_EMAIL_4]": "security@alphacloud.com",
+      "[ENTITY_orgName_4]": "Security Team AlphaCloud <security@alphacloud.com"
     }
   }
 ]

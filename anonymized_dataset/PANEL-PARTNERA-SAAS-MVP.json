@@ -1,39 +1,47 @@
 [
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_5] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_4] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-03-02T09:05:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "CloudSync – zakres panelu partnera",
-    "content_anonymized": "Cześć [ENTITY_persName_3],\nzgodnie z rozmową:\n\n1. Partner portal ma umożliwiać:\n   - rejestrację leadów (z informacją o kliencie i potencjalnym planie),\n   - podgląd statusu leada (open / in progress / closed-won / closed-lost),\n   - podgląd prowizji naliczonych i wypłaconych.\n\n2. Zasady:\n   - lead jest \"zarezerwowany\" dla partnera na 60 dni,\n   - po 60 dniach bez aktywności lead wraca do puli ogólnej.\n\nCzy taka logika pasuje do Waszego modelu partnerskiego?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nChannel Program Manager | CloudSync",
+    "topic": "CloudSync – zakres panelu partnera",
+    "content": "Cześć [ENTITY_persName_3],\nzgodnie z rozmową:\n\n1. Partner portal ma umożliwiać:\n   - rejestrację leadów (z informacją o kliencie i potencjalnym planie),\n   - podgląd statusu leada (open / in progress / closed-won / closed-lost),\n   - podgląd prowizji naliczonych i wypłaconych.\n\n2. Zasady:\n   - lead jest \"zarezerwowany\" dla partnera na 60 dni,\n   - po 60 dniach bez aktywności lead wraca do puli ogólnej.\n\nCzy taka logika pasuje do Waszego modelu partnerskiego?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nChannel Program Manager | CloudSync",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "partnerzy@cloudsync.io",
       "[ENTITY_persName_1]": "Joanna Cieślak",
       "[ENTITY_persName_2]": "Asia",
-      "[ENTITY_persName_3]": "Łukasz"
+      "[ENTITY_persName_3]": "Łukasz",
+      "[ENTITY_EMAIL_1]": "partnerzy@cloudsync.io",
+      "[ENTITY_EMAIL_2]": "lukasz.tomasik@resellerpro.pl",
+      "[ENTITY_persName_4]": "Łukasz Tomasik",
+      "[ENTITY_EMAIL_3]": "joanna.cieslak@cloudsync.io",
+      "[ENTITY_persName_5]": "Joanna Cieślak"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_4] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_3] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-03-02T09:48:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "CloudSync – zakres panelu partnera",
-    "content_anonymized": "Cześć,\ntak, ale doprecyzujmy:\n\n- chcemy możliwość przedłużenia rezerwacji leada (np. o kolejne 30 dni) na wniosek partnera,\n- dobrze byłoby widzieć przychód [ENTITY_orgName_2]/[ENTITY_orgName_1] z klienta, jeśli lead został wygrany.\n\nRyzyko: spory o to \"kto jest właścicielem klienta\" – panel ma to maksymalnie czytelnie pokazywać.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nCEO | ResellerPro",
+    "topic": "CloudSync – zakres panelu partnera",
+    "content": "Cześć,\ntak, ale doprecyzujmy:\n\n- chcemy możliwość przedłużenia rezerwacji leada (np. o kolejne 30 dni) na wniosek partnera,\n- dobrze byłoby widzieć przychód [ENTITY_orgName_2]/[ENTITY_orgName_1] z klienta, jeśli lead został wygrany.\n\nRyzyko: spory o to \"kto jest właścicielem klienta\" – panel ma to maksymalnie czytelnie pokazywać.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nCEO | ResellerPro",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "partnerzy@cloudsync.io",
       "[ENTITY_persName_1]": "Łukasz Tomasik",
       "[ENTITY_persName_2]": "Łukasz",
       "[ENTITY_orgName_1]": "ARR",
-      "[ENTITY_orgName_2]": "MRR"
+      "[ENTITY_orgName_2]": "MRR",
+      "[ENTITY_EMAIL_1]": "partnerzy@cloudsync.io",
+      "[ENTITY_EMAIL_2]": "joanna.cieslak@cloudsync.io",
+      "[ENTITY_persName_3]": "Joanna Cieślak",
+      "[ENTITY_EMAIL_3]": "lukasz.tomasik@resellerpro.pl",
+      "[ENTITY_persName_4]": "Łukasz Tomasik"
     }
   }
 ]

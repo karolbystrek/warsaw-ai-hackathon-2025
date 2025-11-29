@@ -1,52 +1,67 @@
 [
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_5] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_4] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-03-02T09:08:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "Chatbot – automatyczna obsługa zwrotów (MVP)",
-    "content_anonymized": "Cześć [ENTITY_persName_3],\npierwsza wersja założeń:\n\n- chatbot ma:\n  - przyjmować zgłoszenia zwrotu,\n  - automatycznie je akceptować, jeśli:\n    - mieści się w 30 dniach od dostawy,\n    - produkt nie jest z kategorii \"higiena\",\n  - generować etykietę nadawczą.\n\n- reklamacje:\n  - przekierowujemy do agenta (MVP).\n\nDzięki temu powinniśmy zdjąć z zespołu większość prostych zwrotów.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nConversational CX Lead | SZPILEX.ai",
+    "topic": "[ENTITY_orgName_1] – automatyczna obsługa zwrotów (MVP)",
+    "content": "Cześć [ENTITY_persName_3],\npierwsza wersja założeń:\n\n- chatbot ma:\n  - przyjmować zgłoszenia zwrotu,\n  - automatycznie je akceptować, jeśli:\n    - mieści się w 30 dniach od dostawy,\n    - produkt nie jest z kategorii \"higiena\",\n  - generować etykietę nadawczą.\n\n- reklamacje:\n  - przekierowujemy do agenta (MVP).\n\nDzięki temu powinniśmy zdjąć z zespołu większość prostych zwrotów.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nConversational CX Lead | SZPILEX.ai",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "customer-care@fashionbox.pl",
       "[ENTITY_persName_1]": "Kamila Olesiuk",
       "[ENTITY_persName_2]": "Kamila",
-      "[ENTITY_persName_3]": "Marku"
+      "[ENTITY_persName_3]": "Marku",
+      "[ENTITY_orgName_1]": "Chatbot",
+      "[ENTITY_EMAIL_1]": "customer-care@fashionbox.pl",
+      "[ENTITY_EMAIL_2]": "marek.szatan@fashionbox.pl",
+      "[ENTITY_persName_4]": "Marek Szatan",
+      "[ENTITY_EMAIL_3]": "kamila.olesiuk@szpilex.ai",
+      "[ENTITY_persName_5]": "Kamila Olesiuk"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_3] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_2] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-03-02T09:50:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "Chatbot – automatyczna obsługa zwrotów (MVP)",
-    "content_anonymized": "Cześć,\nco do zwrotów – super, ale:\n\n- mamy kilka \"trudniejszych\" kategorii:\n  - buty premium,\n  - kolekcje kapsułowe w krótkim dropie,\n- tam chcemy:\n  - ręcznie zatwierdzać zwrot (przynajmniej na początku),\n  - zwłaszcza w okresie tuż po premierze.\n\nCzyli:\n- automatyczna akceptacja tak, ale nie dla wszystkich kategorii.\n\n[ENTITY_persName_1]",
+    "topic": "[ENTITY_orgName_1] – automatyczna obsługa zwrotów (MVP)",
+    "content": "Cześć,\nco do zwrotów – super, ale:\n\n- mamy kilka \"trudniejszych\" kategorii:\n  - buty premium,\n  - kolekcje kapsułowe w krótkim dropie,\n- tam chcemy:\n  - ręcznie zatwierdzać zwrot (przynajmniej na początku),\n  - zwłaszcza w okresie tuż po premierze.\n\nCzyli:\n- automatyczna akceptacja tak, ale nie dla wszystkich kategorii.\n\n[ENTITY_persName_1]",
     "anonymization_map": {
+      "[ENTITY_persName_1]": "Marek",
+      "[ENTITY_orgName_1]": "Chatbot",
       "[ENTITY_EMAIL_1]": "customer-care@fashionbox.pl",
-      "[ENTITY_persName_1]": "Marek"
+      "[ENTITY_EMAIL_2]": "kamila.olesiuk@szpilex.ai",
+      "[ENTITY_persName_2]": "Kamila Olesiuk",
+      "[ENTITY_EMAIL_3]": "marek.szatan@fashionbox.pl",
+      "[ENTITY_persName_3]": "Marek Szatan"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_3] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_2] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-03-02T10:25:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "Chatbot – automatyczna obsługa zwrotów (MVP)",
-    "content_anonymized": "OK, doprecyzowuję MVP:\n\n- automatyczna akceptacja:\n  - tylko dla kategorii \"standardowych\",\n  - z wykluczeniem: higiena, buty premium, kolekcje kapsułowe.\n\n- pozostałe:\n  - chatbot zbiera dane i tworzy zgłoszenie,\n  - decyzja po stronie agenta.\n\nCzyli cofamy zakres \"pełnej automatyzacji\" i zostajemy przy częściowym modelu, bezpieczniejszym na start.\n\n[ENTITY_persName_1]",
+    "topic": "[ENTITY_orgName_1] – automatyczna obsługa zwrotów (MVP)",
+    "content": "OK, doprecyzowuję MVP:\n\n- automatyczna akceptacja:\n  - tylko dla kategorii \"standardowych\",\n  - z wykluczeniem: higiena, buty premium, kolekcje kapsułowe.\n\n- pozostałe:\n  - chatbot zbiera dane i tworzy zgłoszenie,\n  - decyzja po stronie agenta.\n\nCzyli cofamy zakres \"pełnej automatyzacji\" i zostajemy przy częściowym modelu, bezpieczniejszym na start.\n\n[ENTITY_persName_1]",
     "anonymization_map": {
+      "[ENTITY_persName_1]": "Kamila",
+      "[ENTITY_orgName_1]": "Chatbot",
       "[ENTITY_EMAIL_1]": "customer-care@fashionbox.pl",
-      "[ENTITY_persName_1]": "Kamila"
+      "[ENTITY_EMAIL_2]": "marek.szatan@fashionbox.pl",
+      "[ENTITY_persName_2]": "Marek Szatan",
+      "[ENTITY_EMAIL_3]": "kamila.olesiuk@szpilex.ai",
+      "[ENTITY_persName_3]": "Kamila Olesiuk"
     }
   }
 ]

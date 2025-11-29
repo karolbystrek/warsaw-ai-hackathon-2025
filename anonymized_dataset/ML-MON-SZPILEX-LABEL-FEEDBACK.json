@@ -1,42 +1,48 @@
 [
   {
-    "from_anonymized": "Zespół ML – [ENTITY_orgName_1]",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
-    ],
+    "from": "",
+    "to": [],
     "date": "2025-04-05T10:40:00",
-    "CC_anonymized": [
-      "[ENTITY_EMAIL_1]",
-      "[ENTITY_EMAIL_1]"
-    ],
-    "topic_anonymized": "ML Monitoring – feedback od agentów jako etykiety",
-    "content_anonymized": "Cześć,\n\nprzy IntentClassifier-v4 i RAG-Ranker-v2 brakuje nam jednego klocka,\nżeby móc realnie ocenić jakość w online:\n\n- w tej chwili widzimy:\n  - rozkład predykcji,\n  - confidence,\n  - [ENTITY_orgName_3] na kilku featurach,\n- ale nie mamy:\n  - “twardych” etykiet z biznesu (czy wynik był przydatny / poprawny).\n\nPropozycja:\n- dodać do model_stats_daily / osobnej tabeli:\n  - eventy feedbackowe z UI:\n    - “agent skorygował intent”,\n    - “agent oznaczył odpowiedź [ENTITY_orgName_2] jako [ENTITY_orgName_1].\n\nZ naszej perspektywy wystarczy schema:\n- feedback_events(\n    id,\n    model_name,\n    version,\n    ts,\n    feedback_type,      -- np. INTENT_CORRECTED / [ENTITY_persName_1]\n    original_label,\n    corrected_label,\n    channel,\n    extra_json\n  )\n\nPytanie:\n- czy to Waszym zdaniem należy do ML Monitoring (schema ml_monitoring),\n  - czy powinniśmy to traktować jako osobny strumień w data-platform?\n\nML Leads",
+    "CC": null,
+    "topic": "",
+    "content": "",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "voicebot-pm@szpilex.ai",
-      "[ENTITY_orgName_1]": "not helpful / helpful”",
       "[ENTITY_persName_1]": "ANSWER_NOT_HELPFUL",
+      "[ENTITY_orgName_1]": "not helpful / helpful”",
       "[ENTITY_orgName_2]": "RAG",
-      "[ENTITY_orgName_3]": "PSI"
+      "[ENTITY_orgName_3]": "PSI",
+      "[ENTITY_EMAIL_1]": "voicebot-pm@szpilex.ai",
+      "[ENTITY_EMAIL_2]": "data-platform@szpilex.ai",
+      "[ENTITY_EMAIL_3]": "szymon.ratajczak@szpilex.ai",
+      "[ENTITY_persName_2]": "Szymon Ratajczak",
+      "[ENTITY_EMAIL_4]": "ml-leads@szpilex.ai",
+      "[ENTITY_orgName_4]": "Voice & RAG <ml-leads@szpilex.ai"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "Zespół ML – [ENTITY_orgName_1]"
+    "from": "[ENTITY_persName_3] <[ENTITY_EMAIL_4]>",
+    "to": [
+      "[ENTITY_orgName_3] [ENTITY_orgName_2][ENTITY_EMAIL_3]>"
     ],
     "date": "2025-04-05T12:02:00",
-    "CC_anonymized": [
-      "[ENTITY_EMAIL_1]",
+    "CC": [
+      "[ENTITY_EMAIL_2]",
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "Re: ML Monitoring – feedback od agentów jako etykiety",
-    "content_anonymized": "Cześć,\n\nz mojego punktu widzenia to jest dokładnie brakujący element między “surowymi logami” a “jakością modelu”.\n\nPropozycja docelowa:\n\n1) RAW:\n   - feedback_events lądują w S3:\n     - s3://ml-monitoring-feedback/{model}/{yyyy}/{MM}/{dd}/events.parquet\n\n2) AGGREGATES:\n   - w ml_monitoring dodamy tabelę:\n     - model_feedback_daily(\n         model_name,\n         version,\n         date,\n         feedback_type,\n         count_events,\n         correction_rate,      -- np. % przypadków, gdzie intent został poprawiony\n         slice_key             -- kanał / kraj / segment\n       )\n\n3) Dashboard:\n   - w “Model Health” dorzucimy panel:\n     - “Agent feedback”:\n       - correction_rate,\n       - % “not helpful” dla [ENTITY_orgName_1].\n\n[ENTITY_placeName_1] możemy:\n- zacząć od logowania eventów w S3 + prosty job agregujący raz dziennie,\n- dopiero potem dobudować “ładny” dashboard.\n\nTo jest w mojej ocenie część ML Monitoring,\nbo bez tego będziemy wiecznie zgadywać jakość pośrednio z driftu i rozkładów predykcji.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Manager – Data & ML | SZPILEX.ai",
+    "topic": "Re: ML Monitoring – feedback od agentów jako etykiety",
+    "content": "Cześć,\n\nz mojego punktu widzenia to jest dokładnie brakujący element między “surowymi logami” a “jakością modelu”.\n\nPropozycja docelowa:\n\n1) RAW:\n   - feedback_events lądują w S3:\n     - s3://ml-monitoring-feedback/{model}/{yyyy}/{MM}/{dd}/events.parquet\n\n2) AGGREGATES:\n   - w ml_monitoring dodamy tabelę:\n     - model_feedback_daily(\n         model_name,\n         version,\n         date,\n         feedback_type,\n         count_events,\n         correction_rate,      -- np. % przypadków, gdzie intent został poprawiony\n         slice_key             -- kanał / kraj / segment\n       )\n\n3) Dashboard:\n   - w “Model Health” dorzucimy panel:\n     - “Agent feedback”:\n       - correction_rate,\n       - % “not helpful” dla [ENTITY_orgName_1].\n\n[ENTITY_placeName_1] możemy:\n- zacząć od logowania eventów w S3 + prosty job agregujący raz dziennie,\n- dopiero potem dobudować “ładny” dashboard.\n\nTo jest w mojej ocenie część ML Monitoring,\nbo bez tego będziemy wiecznie zgadywać jakość pośrednio z driftu i rozkładów predykcji.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Manager – Data & ML | SZPILEX.ai",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "voicebot-pm@szpilex.ai",
       "[ENTITY_persName_1]": "Szymon Ratajczak",
-      "[ENTITY_orgName_1]": "RAG",
       "[ENTITY_persName_2]": "Szymon",
-      "[ENTITY_placeName_1]": "Krótkoterminowo"
+      "[ENTITY_placeName_1]": "Krótkoterminowo",
+      "[ENTITY_orgName_1]": "RAG",
+      "[ENTITY_EMAIL_1]": "voicebot-pm@szpilex.ai",
+      "[ENTITY_EMAIL_2]": "data-platform@szpilex.ai",
+      "[ENTITY_EMAIL_3]": "ml-leads@szpilex.ai",
+      "[ENTITY_orgName_2]": "Voice & RAG <",
+      "[ENTITY_orgName_3]": "Zespół ML –",
+      "[ENTITY_EMAIL_4]": "szymon.ratajczak@szpilex.ai",
+      "[ENTITY_persName_3]": "Szymon Ratajczak"
     }
   }
 ]

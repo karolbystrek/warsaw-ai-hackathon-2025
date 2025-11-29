@@ -1,51 +1,63 @@
 [
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_4] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_3] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-01-20T08:45:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "CityFlow – zakres komunikatów dla pasażerów (MVP)",
-    "content_anonymized": "Dzień dobry,\npropozycja:\n\n- kanały:\n  - ekrany na przystankach,\n  - aplikacja mobilna,\n  - API dla zewnętrznych integracji.\n\n- komunikaty:\n  - planowy czas przyjazdu,\n  - opóźnienia w minutach,\n  - komunikaty o remontach i objazdach.\n\nZakładamy, że wszystkie komunikaty generujemy automatycznie na bazie GPS + rozkładu.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nSolution Architect | CityFlow.tech",
+    "topic": "CityFlow – zakres komunikatów dla pasażerów (MVP)",
+    "content": "Dzień dobry,\npropozycja:\n\n- kanały:\n  - ekrany na przystankach,\n  - aplikacja mobilna,\n  - API dla zewnętrznych integracji.\n\n- komunikaty:\n  - planowy czas przyjazdu,\n  - opóźnienia w minutach,\n  - komunikaty o remontach i objazdach.\n\nZakładamy, że wszystkie komunikaty generujemy automatycznie na bazie GPS + rozkładu.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nSolution Architect | CityFlow.tech",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "dyspozytornia@ztm-miasto.pl",
       "[ENTITY_persName_1]": "Piotr Czekaj",
-      "[ENTITY_persName_2]": "Piotr"
+      "[ENTITY_persName_2]": "Piotr",
+      "[ENTITY_EMAIL_1]": "dyspozytornia@ztm-miasto.pl",
+      "[ENTITY_EMAIL_2]": "magdalena.gawlik@ztm-miasto.pl",
+      "[ENTITY_persName_3]": "Magdalena Gawlik",
+      "[ENTITY_EMAIL_3]": "piotr.czekaj@cityflow.tech",
+      "[ENTITY_persName_4]": "Piotr Czekaj"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_3] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_2] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-01-20T09:18:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "CityFlow – zakres komunikatów dla pasażerów (MVP)",
-    "content_anonymized": "Dzień dobry,\nrozsądek podpowiada, że:\n\n- remonty/objazdy:\n  - nie są tak częste jak opóźnienia,\n  - i zwykle wymagają \"ludzkiej\" edycji treści.\n\nProponuję:\n- na MVP:\n  - automatyczne: czas przyjazdu + opóźnienia,\n  - ręczne wprowadzanie komunikatów o remontach/objazdach (panel dyspozytora).\n\nRemonty możemy zautomatyzować później.\n\n[ENTITY_persName_1]",
+    "topic": "CityFlow – zakres komunikatów dla pasażerów (MVP)",
+    "content": "Dzień dobry,\nrozsądek podpowiada, że:\n\n- remonty/objazdy:\n  - nie są tak częste jak opóźnienia,\n  - i zwykle wymagają \"ludzkiej\" edycji treści.\n\nProponuję:\n- na MVP:\n  - automatyczne: czas przyjazdu + opóźnienia,\n  - ręczne wprowadzanie komunikatów o remontach/objazdach (panel dyspozytora).\n\nRemonty możemy zautomatyzować później.\n\n[ENTITY_persName_1]",
     "anonymization_map": {
+      "[ENTITY_persName_1]": "Magdalena",
       "[ENTITY_EMAIL_1]": "dyspozytornia@ztm-miasto.pl",
-      "[ENTITY_persName_1]": "Magdalena"
+      "[ENTITY_EMAIL_2]": "piotr.czekaj@cityflow.tech",
+      "[ENTITY_persName_2]": "Piotr Czekaj",
+      "[ENTITY_EMAIL_3]": "magdalena.gawlik@ztm-miasto.pl",
+      "[ENTITY_persName_3]": "Magdalena Gawlik"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_3] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_2] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-01-20T09:55:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "CityFlow – zakres komunikatów dla pasażerów (MVP)",
-    "content_anonymized": "Rozumiem, czyli zmieniamy:\n\n- MVP:\n  - automatyczne: przyjazd + opóźnienia,\n  - panel do ręcznego dodawania/edycji komunikatów specjalnych (remonty, objazdy, awarie),\n- etap 2:\n  - dopiero wtedy myślimy o integracji z systemem planowania remontów.\n\nCzyli wracamy do \"rdzenia\" (czas + opóźnienie), a część redakcyjną zostawiamy po stronie dyspozytorów.\n\n[ENTITY_persName_1]",
+    "topic": "CityFlow – zakres komunikatów dla pasażerów (MVP)",
+    "content": "Rozumiem, czyli zmieniamy:\n\n- MVP:\n  - automatyczne: przyjazd + opóźnienia,\n  - panel do ręcznego dodawania/edycji komunikatów specjalnych (remonty, objazdy, awarie),\n- etap 2:\n  - dopiero wtedy myślimy o integracji z systemem planowania remontów.\n\nCzyli wracamy do \"rdzenia\" (czas + opóźnienie), a część redakcyjną zostawiamy po stronie dyspozytorów.\n\n[ENTITY_persName_1]",
     "anonymization_map": {
+      "[ENTITY_persName_1]": "Piotr",
       "[ENTITY_EMAIL_1]": "dyspozytornia@ztm-miasto.pl",
-      "[ENTITY_persName_1]": "Piotr"
+      "[ENTITY_EMAIL_2]": "magdalena.gawlik@ztm-miasto.pl",
+      "[ENTITY_persName_2]": "Magdalena Gawlik",
+      "[ENTITY_EMAIL_3]": "piotr.czekaj@cityflow.tech",
+      "[ENTITY_persName_3]": "Piotr Czekaj"
     }
   }
 ]

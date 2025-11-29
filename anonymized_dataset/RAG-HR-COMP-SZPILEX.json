@@ -1,150 +1,196 @@
 [
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_6] <[ENTITY_EMAIL_4]>",
+    "to": [
+      "[ENTITY_persName_5] <[ENTITY_EMAIL_3]>",
+      "[ENTITY_persName_4] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-03-10T09:00:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "RAG HR – wstępny (szeroki) zakres dokumentów",
-    "content_anonymized": "Cześć,\nwstępny, bardzo szeroki zakres dla [ENTITY_orgName_2] HR:\n\n- polityki globalne (urlopy, benefity, praca zdalna),\n- procesy HR (rekrutacja, on/offboarding),\n- widełki wynagrodzeń per poziom stanowiska,\n- guidelines dot. podwyżek i premii,\n- FAQ dla menedżerów nt. awansów i zmiany poziomów.\n\nZałożenie na start:\n- RAG jest narzędziem GŁÓWNIE dla menedżerów i [ENTITY_persName_3],\n- pracownicy mają dostęp tylko do \"publicznych\" polityk (bez widełek płacowych).\n\nWiem, że dotykamy wrażliwego obszaru (wynagrodzenia), więc proszę o feedback, zanim ruszymy z indeksacją.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProgram Manager | SZPILEX.ai\nDział: [ENTITY_orgName_1]",
+    "topic": "RAG HR – wstępny (szeroki) zakres dokumentów",
+    "content": "Cześć,\nwstępny, bardzo szeroki zakres dla [ENTITY_orgName_2] HR:\n\n- polityki globalne (urlopy, benefity, praca zdalna),\n- procesy HR (rekrutacja, on/offboarding),\n- widełki wynagrodzeń per poziom stanowiska,\n- guidelines dot. podwyżek i premii,\n- FAQ dla menedżerów nt. awansów i zmiany poziomów.\n\nZałożenie na start:\n- RAG jest narzędziem GŁÓWNIE dla menedżerów i [ENTITY_persName_3],\n- pracownicy mają dostęp tylko do \"publicznych\" polityk (bez widełek płacowych).\n\nWiem, że dotykamy wrażliwego obszaru (wynagrodzenia), więc proszę o feedback, zanim ruszymy z indeksacją.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProgram Manager | SZPILEX.ai\nDział: [ENTITY_orgName_1]",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "cfo@szpilex.ai",
-      "[ENTITY_persName_1]": "Katarzyna Pawlak",
       "[ENTITY_orgName_1]": "PMO",
+      "[ENTITY_persName_1]": "Katarzyna Pawlak",
       "[ENTITY_persName_2]": "Kasia",
       "[ENTITY_persName_3]": "HRBP",
-      "[ENTITY_orgName_2]": "RAG"
+      "[ENTITY_orgName_2]": "RAG",
+      "[ENTITY_EMAIL_1]": "cfo@szpilex.ai",
+      "[ENTITY_EMAIL_2]": "anna.kwiatkowska@szpilex.ai",
+      "[ENTITY_persName_4]": "Anna Kwiatkowska",
+      "[ENTITY_EMAIL_3]": "joanna.lewandowska@szpilex.ai",
+      "[ENTITY_persName_5]": "Joanna Lewandowska",
+      "[ENTITY_EMAIL_4]": "katarzyna.pawlak@szpilex.ai",
+      "[ENTITY_persName_6]": "Katarzyna Pawlak"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_5] <[ENTITY_EMAIL_4]>",
+    "to": [
+      "[ENTITY_persName_4] <[ENTITY_EMAIL_3]>"
     ],
     "date": "2025-03-10T09:42:00",
-    "CC_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "CC": [
+      "[ENTITY_persName_3] <[ENTITY_EMAIL_2]>",
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "RAG HR – wstępny (szeroki) zakres dokumentów",
-    "content_anonymized": "Cześć,\nna poziomie koncepcji brzmi super, ale:\n\n- nie widzę zgody na indeksację arkuszy z widełkami wynagrodzeń w pierwszym kroku,\n- mamy zbyt dużo \"specjalnych przypadków\" i indywidualnych ustaleń.\n\nProponuję:\n- etap 1:\n  - tylko globalne polityki + FAQ,\n- etap 2:\n  - rozważymy ograniczony dostęp do widełek (tylko HR + wybrani menedżerowie).\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nHR Director | SZPILEX.ai",
+    "topic": "RAG HR – wstępny (szeroki) zakres dokumentów",
+    "content": "Cześć,\nna poziomie koncepcji brzmi super, ale:\n\n- nie widzę zgody na indeksację arkuszy z widełkami wynagrodzeń w pierwszym kroku,\n- mamy zbyt dużo \"specjalnych przypadków\" i indywidualnych ustaleń.\n\nProponuję:\n- etap 1:\n  - tylko globalne polityki + FAQ,\n- etap 2:\n  - rozważymy ograniczony dostęp do widełek (tylko HR + wybrani menedżerowie).\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nHR Director | SZPILEX.ai",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "cfo@szpilex.ai",
       "[ENTITY_persName_1]": "Joanna Lewandowska",
-      "[ENTITY_persName_2]": "Joanna"
+      "[ENTITY_persName_2]": "Joanna",
+      "[ENTITY_EMAIL_1]": "cfo@szpilex.ai",
+      "[ENTITY_EMAIL_2]": "anna.kwiatkowska@szpilex.ai",
+      "[ENTITY_persName_3]": "Anna Kwiatkowska",
+      "[ENTITY_EMAIL_3]": "katarzyna.pawlak@szpilex.ai",
+      "[ENTITY_persName_4]": "Katarzyna Pawlak",
+      "[ENTITY_EMAIL_4]": "joanna.lewandowska@szpilex.ai",
+      "[ENTITY_persName_5]": "Joanna Lewandowska"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_6] <[ENTITY_EMAIL_4]>",
+    "to": [
+      "[ENTITY_persName_5] <[ENTITY_EMAIL_3]>",
+      "[ENTITY_persName_4] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-03-10T10:15:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "RAG HR – wstępny (szeroki) zakres dokumentów",
-    "content_anonymized": "Hej,\nz perspektywy [ENTITY_persName_3]:\n- RAG bez widełek będzie nadal użyteczny (zwłaszcza polityki, procesy),\n- ALE: największe maile do HR to \"jakie są widełki na poziom X\" i \"czy mogę zaproponować Y kandydatowi\".\n\nMoże:\n- nie indeksować surowych arkuszy z widełkami,\n- ale wyciągnąć z nich \"zakresy referencyjne\" po poziomie i regionie, z silnym ograniczeniem dostępu?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nHR Business Partner | SZPILEX.ai",
+    "topic": "RAG HR – wstępny (szeroki) zakres dokumentów",
+    "content": "Hej,\nz perspektywy [ENTITY_persName_3]:\n- RAG bez widełek będzie nadal użyteczny (zwłaszcza polityki, procesy),\n- ALE: największe maile do HR to \"jakie są widełki na poziom X\" i \"czy mogę zaproponować Y kandydatowi\".\n\nMoże:\n- nie indeksować surowych arkuszy z widełkami,\n- ale wyciągnąć z nich \"zakresy referencyjne\" po poziomie i regionie, z silnym ograniczeniem dostępu?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nHR Business Partner | SZPILEX.ai",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "cfo@szpilex.ai",
       "[ENTITY_persName_1]": "Anna Kwiatkowska",
       "[ENTITY_persName_2]": "Anna",
-      "[ENTITY_persName_3]": "HRBP"
+      "[ENTITY_persName_3]": "HRBP",
+      "[ENTITY_EMAIL_1]": "cfo@szpilex.ai",
+      "[ENTITY_EMAIL_2]": "joanna.lewandowska@szpilex.ai",
+      "[ENTITY_persName_4]": "Joanna Lewandowska",
+      "[ENTITY_EMAIL_3]": "katarzyna.pawlak@szpilex.ai",
+      "[ENTITY_persName_5]": "Katarzyna Pawlak",
+      "[ENTITY_EMAIL_4]": "anna.kwiatkowska@szpilex.ai",
+      "[ENTITY_persName_6]": "Anna Kwiatkowska"
     }
   },
   {
-    "from_anonymized": "CFO SZPILEX.ai <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "from": "CFO SZPILEX.ai <[ENTITY_EMAIL_4]>",
+    "to": [
+      "[ENTITY_persName_3] <[ENTITY_EMAIL_3]>",
+      "[ENTITY_persName_2] <[ENTITY_EMAIL_2]>",
       "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
     ],
     "date": "2025-03-10T11:02:00",
-    "CC_anonymized": null,
-    "topic_anonymized": "RAG HR – wstępny (szeroki) zakres dokumentów",
-    "content_anonymized": "Cześć,\nmoja perspektywa:\n\n- nie chcę, żeby [ENTITY_orgName_2] wypowiadał się \"wprost\" o pensjach,\n- natomiast sensownie widzę:\n  - podpowiedzi \"typowy poziom wynagrodzeń dla roli X w regionie Y\" dla HR i [ENTITY_geogName_1],\n  - z logowaniem, kto zadaje jakie pytania.\n\nInnymi słowy: zakres tak, ale ściśle kontrolowany dostęp i logowanie.\n\n[ENTITY_orgName_1]",
+    "CC": null,
+    "topic": "RAG HR – wstępny (szeroki) zakres dokumentów",
+    "content": "Cześć,\nmoja perspektywa:\n\n- nie chcę, żeby [ENTITY_orgName_2] wypowiadał się \"wprost\" o pensjach,\n- natomiast sensownie widzę:\n  - podpowiedzi \"typowy poziom wynagrodzeń dla roli X w regionie Y\" dla HR i [ENTITY_geogName_1],\n  - z logowaniem, kto zadaje jakie pytania.\n\nInnymi słowy: zakres tak, ale ściśle kontrolowany dostęp i logowanie.\n\n[ENTITY_orgName_1]",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "anna.kwiatkowska@szpilex.ai",
-      "[ENTITY_persName_1]": "Anna Kwiatkowska",
       "[ENTITY_orgName_1]": "CFO",
       "[ENTITY_geogName_1]": "HRBP",
-      "[ENTITY_orgName_2]": "RAG"
+      "[ENTITY_orgName_2]": "RAG",
+      "[ENTITY_EMAIL_1]": "anna.kwiatkowska@szpilex.ai",
+      "[ENTITY_persName_1]": "Anna Kwiatkowska",
+      "[ENTITY_EMAIL_2]": "katarzyna.pawlak@szpilex.ai",
+      "[ENTITY_persName_2]": "Katarzyna Pawlak",
+      "[ENTITY_EMAIL_3]": "joanna.lewandowska@szpilex.ai",
+      "[ENTITY_persName_3]": "Joanna Lewandowska",
+      "[ENTITY_EMAIL_4]": "cfo@szpilex.ai"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "from": "[ENTITY_persName_4] <[ENTITY_EMAIL_4]>",
+    "to": [
+      "[ENTITY_persName_3] <[ENTITY_EMAIL_3]>",
+      "[ENTITY_persName_2] <[ENTITY_EMAIL_2]>",
       "[ENTITY_EMAIL_1]"
     ],
     "date": "2025-03-10T12:30:00",
-    "CC_anonymized": null,
-    "topic_anonymized": "RAG HR – wstępny (szeroki) zakres dokumentów",
-    "content_anonymized": "OK, zmieniamy podejście:\n\n- Etap 1:\n  - indeksujemy tylko globalne polityki, FAQ, procesy,\n  - użytkownicy: wszyscy pracownicy (z ograniczeniami, żeby nie wyciekały treści typowo \"HR only\").\n\n- Etap 2 (po POC):\n  - rozważymy moduł \"Compensation Advisor\" dla HR/HRBP z dostępem do widełek.\n\nCzyli na razie wycinamy całkowicie temat wynagrodzeń z [ENTITY_orgName_1]-a.\n\n[ENTITY_persName_1]",
+    "CC": null,
+    "topic": "RAG HR – wstępny (szeroki) zakres dokumentów",
+    "content": "OK, zmieniamy podejście:\n\n- Etap 1:\n  - indeksujemy tylko globalne polityki, FAQ, procesy,\n  - użytkownicy: wszyscy pracownicy (z ograniczeniami, żeby nie wyciekały treści typowo \"HR only\").\n\n- Etap 2 (po POC):\n  - rozważymy moduł \"Compensation Advisor\" dla HR/HRBP z dostępem do widełek.\n\nCzyli na razie wycinamy całkowicie temat wynagrodzeń z [ENTITY_orgName_1]-a.\n\n[ENTITY_persName_1]",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "cfo@szpilex.ai",
       "[ENTITY_persName_1]": "Kasia",
-      "[ENTITY_orgName_1]": "RAG"
+      "[ENTITY_orgName_1]": "RAG",
+      "[ENTITY_EMAIL_1]": "cfo@szpilex.ai",
+      "[ENTITY_EMAIL_2]": "anna.kwiatkowska@szpilex.ai",
+      "[ENTITY_persName_2]": "Anna Kwiatkowska",
+      "[ENTITY_EMAIL_3]": "joanna.lewandowska@szpilex.ai",
+      "[ENTITY_persName_3]": "Joanna Lewandowska",
+      "[ENTITY_EMAIL_4]": "katarzyna.pawlak@szpilex.ai",
+      "[ENTITY_persName_4]": "Katarzyna Pawlak"
     }
   },
   {
-    "from_anonymized": "CFO SZPILEX.ai <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "CFO SZPILEX.ai <[ENTITY_EMAIL_4]>",
+    "to": [
+      "[ENTITY_persName_3] <[ENTITY_EMAIL_3]>",
+      "[ENTITY_persName_2] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-03-12T09:05:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
     ],
-    "topic_anonymized": "RAG HR – zmiana priorytetów (Compensation)",
-    "content_anonymized": "Cześć,\npo ostatniej dyskusji w zarządzie:\n- temat wynagrodzeń wraca na stół.\n\nPowód:\n- przy obecnej skali rośniemy bardzo szybko,\n- HRBP nie nadążają z odpowiedziami o widełki i poziomy.\n\nChciałbym, żeby:\n- moduł \"Compensation Advisor\" jednak znalazł się w ETAPIE 1, ale:\n  - dostęp tylko dla HR + HRBP,\n  - brak odpowiedzi wprost typu \"płacimy X–Y\",\n  - raczej rekomendacja: \"poziom rynkowy dla roli X w regionie Y mieści się w przedziale Z\".\n\nTak, wiem, że trochę wracamy do pierwotnego pomysłu ;)\n\n[ENTITY_orgName_1]",
+    "topic": "RAG HR – zmiana priorytetów (Compensation)",
+    "content": "Cześć,\npo ostatniej dyskusji w zarządzie:\n- temat wynagrodzeń wraca na stół.\n\nPowód:\n- przy obecnej skali rośniemy bardzo szybko,\n- HRBP nie nadążają z odpowiedziami o widełki i poziomy.\n\nChciałbym, żeby:\n- moduł \"Compensation Advisor\" jednak znalazł się w ETAPIE 1, ale:\n  - dostęp tylko dla HR + HRBP,\n  - brak odpowiedzi wprost typu \"płacimy X–Y\",\n  - raczej rekomendacja: \"poziom rynkowy dla roli X w regionie Y mieści się w przedziale Z\".\n\nTak, wiem, że trochę wracamy do pierwotnego pomysłu ;)\n\n[ENTITY_orgName_1]",
     "anonymization_map": {
+      "[ENTITY_orgName_1]": "CFO",
       "[ENTITY_EMAIL_1]": "anna.kwiatkowska@szpilex.ai",
       "[ENTITY_persName_1]": "Anna Kwiatkowska",
-      "[ENTITY_orgName_1]": "CFO"
+      "[ENTITY_EMAIL_2]": "joanna.lewandowska@szpilex.ai",
+      "[ENTITY_persName_2]": "Joanna Lewandowska",
+      "[ENTITY_EMAIL_3]": "katarzyna.pawlak@szpilex.ai",
+      "[ENTITY_persName_3]": "Katarzyna Pawlak",
+      "[ENTITY_EMAIL_4]": "cfo@szpilex.ai"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_EMAIL_1]",
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_4] <[ENTITY_EMAIL_4]>",
+    "to": [
+      "[ENTITY_EMAIL_3]",
+      "[ENTITY_persName_3] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-03-12T10:10:00",
-    "CC_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "CC": [
+      "[ENTITY_persName_2] <[ENTITY_EMAIL_1]>"
     ],
-    "topic_anonymized": "RAG HR – zmiana priorytetów (Compensation)",
-    "content_anonymized": "Cześć,\njestem OK z tym kierunkiem pod warunkiem:\n\n- zakres:\n  - tylko role standardowe (bez zarządu, bez \"special deals\"),\n- odpowiedź RAG:\n  - zawsze z disclaimers: \"rekomendacja orientacyjna, ostateczna decyzja należy do HR\",\n- audyt:\n  - logujemy wszystkie zapytania i odpowiedzi.\n\nTo jest trochę powrót do szerokiego zakresu, ale z dużo większą kontrolą.\n\n[ENTITY_persName_1]",
+    "topic": "RAG HR – zmiana priorytetów (Compensation)",
+    "content": "Cześć,\njestem OK z tym kierunkiem pod warunkiem:\n\n- zakres:\n  - tylko role standardowe (bez zarządu, bez \"special deals\"),\n- odpowiedź RAG:\n  - zawsze z disclaimers: \"rekomendacja orientacyjna, ostateczna decyzja należy do HR\",\n- audyt:\n  - logujemy wszystkie zapytania i odpowiedzi.\n\nTo jest trochę powrót do szerokiego zakresu, ale z dużo większą kontrolą.\n\n[ENTITY_persName_1]",
     "anonymization_map": {
+      "[ENTITY_persName_1]": "Joanna",
       "[ENTITY_EMAIL_1]": "anna.kwiatkowska@szpilex.ai",
-      "[ENTITY_persName_1]": "Joanna"
+      "[ENTITY_persName_2]": "Anna Kwiatkowska",
+      "[ENTITY_EMAIL_2]": "katarzyna.pawlak@szpilex.ai",
+      "[ENTITY_persName_3]": "Katarzyna Pawlak",
+      "[ENTITY_EMAIL_3]": "cfo@szpilex.ai",
+      "[ENTITY_EMAIL_4]": "joanna.lewandowska@szpilex.ai",
+      "[ENTITY_persName_4]": "Joanna Lewandowska"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-      "[ENTITY_EMAIL_1]",
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_4] <[ENTITY_EMAIL_4]>",
+    "to": [
+      "[ENTITY_persName_3] <[ENTITY_EMAIL_3]>",
+      "[ENTITY_EMAIL_2]",
+      "[ENTITY_persName_2] <[ENTITY_EMAIL_1]>"
     ],
     "date": "2025-03-12T11:25:00",
-    "CC_anonymized": null,
-    "topic_anonymized": "RAG HR – finalny kompromis",
-    "content_anonymized": "Podsumowując tę sinusoidę :)\n\n- RAG HR Etap 1:\n  - moduł \"Policies & FAQ\" – dostępny dla wszystkich,\n  - moduł \"Compensation Advisor\" – TYLKO dla HR i [ENTITY_geogName_1],\n- zakres compensation:\n  - role standardowe, bez zarządu i wyjątków,\n  - rekomendacje widełek z disclaimers,\n- kontrola:\n  - pełne logowanie zapytań,\n  - regularny przegląd zapytań przez HR i [ENTITY_orgName_2].\n\nW praktyce wracamy do pierwotnego pomysłu ([ENTITY_orgName_1] zna widełki), ale:\n- z silnym ograniczeniem dostępu,\n- z dodatkową warstwą kontroli, o którą prosiliście.\n\nJeśli nie ma sprzeciwu, traktuję to jako finalną decyzję zakresową.\n\n[ENTITY_persName_1]",
+    "CC": null,
+    "topic": "RAG HR – finalny kompromis",
+    "content": "Podsumowując tę sinusoidę :)\n\n- RAG HR Etap 1:\n  - moduł \"Policies & FAQ\" – dostępny dla wszystkich,\n  - moduł \"Compensation Advisor\" – TYLKO dla HR i [ENTITY_geogName_1],\n- zakres compensation:\n  - role standardowe, bez zarządu i wyjątków,\n  - rekomendacje widełek z disclaimers,\n- kontrola:\n  - pełne logowanie zapytań,\n  - regularny przegląd zapytań przez HR i [ENTITY_orgName_2].\n\nW praktyce wracamy do pierwotnego pomysłu ([ENTITY_orgName_1] zna widełki), ale:\n- z silnym ograniczeniem dostępu,\n- z dodatkową warstwą kontroli, o którą prosiliście.\n\nJeśli nie ma sprzeciwu, traktuję to jako finalną decyzję zakresową.\n\n[ENTITY_persName_1]",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "anna.kwiatkowska@szpilex.ai",
       "[ENTITY_persName_1]": "Kasia",
       "[ENTITY_orgName_1]": "RAG",
       "[ENTITY_orgName_2]": "CFO",
-      "[ENTITY_geogName_1]": "HRBP"
+      "[ENTITY_geogName_1]": "HRBP",
+      "[ENTITY_EMAIL_1]": "anna.kwiatkowska@szpilex.ai",
+      "[ENTITY_persName_2]": "Anna Kwiatkowska",
+      "[ENTITY_EMAIL_2]": "cfo@szpilex.ai",
+      "[ENTITY_EMAIL_3]": "joanna.lewandowska@szpilex.ai",
+      "[ENTITY_persName_3]": "Joanna Lewandowska",
+      "[ENTITY_EMAIL_4]": "katarzyna.pawlak@szpilex.ai",
+      "[ENTITY_persName_4]": "Katarzyna Pawlak"
     }
   }
 ]

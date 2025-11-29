@@ -1,37 +1,41 @@
 [
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1]"
+    "from": "[ENTITY_persName_5] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_4] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-02-12T09:00:00",
-    "CC_anonymized": [
+    "CC": [
       "Dział Operacyjny <[ENTITY_EMAIL_1]>"
     ],
-    "topic_anonymized": "ShiftPlanner – audyt grafików i eksport danych",
-    "content_anonymized": "Cześć [ENTITY_persName_3],\nuzupełniając wymagania:\n\n- audyt:\n  - log każdej zmiany w grafiku (kto, kiedy, jakie pole),\n  - rozróżnienie: zmiana planu vs korekta po fakcie.\n\n- eksport:\n  - CSV/Excel do systemu kadrowo-płacowego (pracownik, data, godziny),\n  - miesięczne raporty dla HR.\n\nCzy potrzebujecie dedykowanych raportów pod [ENTITY_orgName_1] (kontrole czasu pracy), czy wystarczy standardowy export?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Owner | ShiftPlanner.io",
+    "topic": "ShiftPlanner – audyt grafików i eksport danych",
+    "content": "Cześć [ENTITY_persName_3],\nuzupełniając wymagania:\n\n- audyt:\n  - log każdej zmiany w grafiku (kto, kiedy, jakie pole),\n  - rozróżnienie: zmiana planu vs korekta po fakcie.\n\n- eksport:\n  - CSV/Excel do systemu kadrowo-płacowego (pracownik, data, godziny),\n  - miesięczne raporty dla HR.\n\nCzy potrzebujecie dedykowanych raportów pod [ENTITY_orgName_1] (kontrole czasu pracy), czy wystarczy standardowy export?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Owner | ShiftPlanner.io",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "operacje@fashionretail.eu",
       "[ENTITY_persName_1]": "Kinga Wójcik",
       "[ENTITY_persName_2]": "Kinga",
       "[ENTITY_orgName_1]": "PIP",
-      "[ENTITY_persName_3]": "Natalio"
+      "[ENTITY_persName_3]": "Natalio",
+      "[ENTITY_EMAIL_1]": "operacje@fashionretail.eu",
+      "[ENTITY_EMAIL_2]": "natalia.paz@fashionretail.eu",
+      "[ENTITY_persName_4]": "Natalia Paź",
+      "[ENTITY_EMAIL_3]": "kinga.wojcik@shiftplanner.io",
+      "[ENTITY_persName_5]": "Kinga Wójcik"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1]",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
-    ],
+    "from": "",
+    "to": [],
     "date": "2025-02-12T09:42:00",
-    "CC_anonymized": [
-      "Dział Operacyjny <[ENTITY_EMAIL_1]>"
-    ],
-    "topic_anonymized": "ShiftPlanner – audyt grafików i eksport danych",
-    "content_anonymized": "Cześć,\nPIP:\n- przydałby się gotowy raport \"kontrolny\":\n  - przekroczenia norm (czas pracy, odpoczynek),\n  - liczba dni pracy z rzędu,\n  - praca w niedziele/święta.\n\nTo bardzo ułatwi nam przygotowanie się do ewentualnych kontroli.\n\n[ENTITY_persName_1]",
+    "CC": null,
+    "topic": "",
+    "content": "",
     "anonymization_map": {
+      "[ENTITY_persName_1]": "Natalia",
       "[ENTITY_EMAIL_1]": "operacje@fashionretail.eu",
-      "[ENTITY_persName_1]": "Natalia"
+      "[ENTITY_EMAIL_2]": "kinga.wojcik@shiftplanner.io",
+      "[ENTITY_persName_2]": "Kinga Wójcik",
+      "[ENTITY_EMAIL_3]": "natalia.paz@fashionretail.eu",
+      "[ENTITY_persName_3]": "Natalia Paź <natalia.paz@fashionretail.eu"
     }
   }
 ]

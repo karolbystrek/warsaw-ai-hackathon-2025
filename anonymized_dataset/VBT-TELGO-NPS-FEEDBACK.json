@@ -1,44 +1,55 @@
 [
   {
-    "from_anonymized": "Zespół CX TelGO <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "Zespół CX TelGO <[ENTITY_EMAIL_4]>",
+    "to": [
+      "[ENTITY_persName_4] <[ENTITY_EMAIL_3]>"
     ],
     "date": "2025-04-15T08:37:00",
-    "CC_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "CC": [
+      "[ENTITY_persName_3] <[ENTITY_EMAIL_2]>",
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "[ENTITY_orgName_2] – spadek [ENTITY_orgName_1] po wdrożeniu MVP",
-    "content_anonymized": "Cześć [ENTITY_persName_2],\n\nmamy pierwsze dane po 2 tygodniach od rollout’u [ENTITY_persName_1] (flow TECH_ISSUE):\n\n- [ENTITY_orgName_2] (voicebot-only) = -12\n- [ENTITY_orgName_1] (grupa kontrolna – konsultanci) = +5\n\nDominujące komentarze z ankiet:\n- “za długo nic się nie dzieje po podaniu numeru usługi”,\n- “bot na siłę namawia do resetu routera”,\n- “zbyt techniczny język – nie rozumiem, co on do mnie mówi”.\n\nDodatkowe obserwacje:\n- ~40% klientów kończy rozmowę zaraz po pierwszej propozycji reboot’u,\n- w przypadku, gdy jest już otwarte zgłoszenie w statusie “IN_PROGRESS”,\n  - voicebot i tak często wchodzi w pełny flow diagnostyczny zamiast skróconej ścieżki.\n\nChcielibyśmy:\n1) uprościć komunikaty (uniknąć żargonu typu “CPE”, “parametry linii”),\n2) skrócić albo “wypełnić” ciszę w czasie oczekiwania na wynik lineTest FAST,\n3) dodać prostszy “escape hatch” do konsultanta po pierwszej odmowie restartu routera.\n\nDaj proszę znać:\n- co z tego możemy zrobić szybkim configiem/scriptingiem, a co wymaga większej zmiany po Waszej stronie.\n\nPozdrawiamy,\nCX TelGO",
+    "topic": "[ENTITY_orgName_4] – spadek [ENTITY_orgName_3] po wdrożeniu MVP",
+    "content": "Cześć [ENTITY_persName_2],\n\nmamy pierwsze dane po 2 tygodniach od rollout’u [ENTITY_persName_1] (flow TECH_ISSUE):\n\n- [ENTITY_orgName_2] (voicebot-only) = -12\n- [ENTITY_orgName_1] (grupa kontrolna – konsultanci) = +5\n\nDominujące komentarze z ankiet:\n- “za długo nic się nie dzieje po podaniu numeru usługi”,\n- “bot na siłę namawia do resetu routera”,\n- “zbyt techniczny język – nie rozumiem, co on do mnie mówi”.\n\nDodatkowe obserwacje:\n- ~40% klientów kończy rozmowę zaraz po pierwszej propozycji reboot’u,\n- w przypadku, gdy jest już otwarte zgłoszenie w statusie “IN_PROGRESS”,\n  - voicebot i tak często wchodzi w pełny flow diagnostyczny zamiast skróconej ścieżki.\n\nChcielibyśmy:\n1) uprościć komunikaty (uniknąć żargonu typu “CPE”, “parametry linii”),\n2) skrócić albo “wypełnić” ciszę w czasie oczekiwania na wynik lineTest FAST,\n3) dodać prostszy “escape hatch” do konsultanta po pierwszej odmowie restartu routera.\n\nDaj proszę znać:\n- co z tego możemy zrobić szybkim configiem/scriptingiem, a co wymaga większej zmiany po Waszej stronie.\n\nPozdrawiamy,\nCX TelGO",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "contact-center@telgo.pl",
-      "[ENTITY_persName_1]": "voicebota",
       "[ENTITY_orgName_1]": "NPS",
       "[ENTITY_orgName_2]": "NPS",
-      "[ENTITY_persName_2]": "Michał"
+      "[ENTITY_persName_1]": "voicebota",
+      "[ENTITY_persName_2]": "Michał",
+      "[ENTITY_orgName_3]": "NPS",
+      "[ENTITY_orgName_4]": "Voicebot TelGO",
+      "[ENTITY_EMAIL_1]": "contact-center@telgo.pl",
+      "[ENTITY_EMAIL_2]": "agnieszka.rutkowska@telgo.pl",
+      "[ENTITY_persName_3]": "Agnieszka Rutkowska",
+      "[ENTITY_EMAIL_3]": "michal.wrobel@szpilex.ai",
+      "[ENTITY_persName_4]": "Michał Wróbel",
+      "[ENTITY_EMAIL_4]": "cx@telgo.pl"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "Zespół CX TelGO <[ENTITY_EMAIL_1]>"
-    ],
+    "from": "",
+    "to": [],
     "date": "2025-04-15T10:05:00",
-    "CC_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-      "[ENTITY_orgName_1]"
-    ],
-    "topic_anonymized": "Re: [ENTITY_orgName_2] – spadek [ENTITY_orgName_1] po wdrożeniu MVP",
-    "content_anonymized": "Cześć,\n\ndzięki za dane – sprawdziliśmy logi z ostatnich 7 dni i odsłuchaliśmy kilkadziesiąt rozmów.\n\nCo widzimy:\n- średni “dead air” po podaniu numeru usługi: ~4,8 s,\n- w 70% przypadków, gdy klient odmawia reboot’u, bot próbuje przekonać go drugi raz,\n- w części scenariuszy z otwartym zgłoszeniem “IN_PROGRESS” faktycznie wchodzimy w zbyt ciężką diagnostykę.\n\nZmiany, które możemy zrobić po naszej stronie w 1. kroku (bez developmentu po stronie [ENTITY_orgName_3]/BSS):\n\n1) Komunikaty:\n   - zamiana technicznych fraz na prostsze:\n     - “Wykonuję test linii i odczytuję parametry CPE”\n       → “Sprawdzam teraz jakość Twojego łącza. To potrwa kilka sekund.”\n   - usuwamy słowo “CPE” z wszystkich promptów.\n\n2) Logika reboot’u:\n   - po pierwszej odmowie restartu:\n     - tylko jedno dodatkowe pytanie doprecyzowujące,\n     - po drugiej odmowie → od razu propozycja rozmowy z konsultantem.\n\n3) Dead air:\n   - dokładamy krótkie komunikaty co 2–3 s:\n     - “Wciąż sprawdzam Twoje połączenie…”, “Jeszcze chwila…”\n   - technicznie to tylko zmiana scenariusza w platformie voicebotowej.\n\n4) “IN_PROGRESS”:\n   - dla spraw w statusie [ENTITY_orgName_2] i ostatnim zgłoszeniu < 24 h:\n     - skrócony flow:\n       - informacja o istniejącym zgłoszeniu,\n       - opcja: dopisanie informacji dla technika lub rozmowa z konsultantem,\n       - bez prób reboot’u / testu linii.\n\nProponuję:\n- przygotować nową wersję scenariusza jako A/B test na części ruchu (np. 20%),\n- po tygodniu porównać [ENTITY_orgName_1] + odsetek successfully resolved.\n\nJeśli OK, nasz zespół może przygotować propozycję konkretnych komunikatów ([ENTITY_placeName_1]) i wrzucić do akceptacji.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Manager – Telco Automation | SZPILEX.ai",
+    "CC": null,
+    "topic": "",
+    "content": "",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "oss-team@telgo.pl",
       "[ENTITY_persName_1]": "Michał Wróbel",
-      "[ENTITY_orgName_1]": "NPS",
-      "[ENTITY_orgName_2]": "“IN_PROGRESS”",
       "[ENTITY_persName_2]": "Michał",
       "[ENTITY_placeName_1]": "PL",
-      "[ENTITY_orgName_3]": "OSS"
+      "[ENTITY_orgName_1]": "NPS",
+      "[ENTITY_orgName_2]": "“IN_PROGRESS”",
+      "[ENTITY_orgName_3]": "OSS",
+      "[ENTITY_orgName_4]": "NPS",
+      "[ENTITY_orgName_5]": "Voicebot TelGO",
+      "[ENTITY_EMAIL_1]": "oss-team@telgo.pl",
+      "[ENTITY_orgName_6]": "OSS Team TelGO <oss-team@telgo.pl> |||SEP||| Re",
+      "[ENTITY_EMAIL_2]": "agnieszka.rutkowska@telgo.pl",
+      "[ENTITY_persName_3]": "Agnieszka Rutkowska",
+      "[ENTITY_EMAIL_3]": "cx@telgo.pl",
+      "[ENTITY_orgName_7]": "Zespół CX TelGO <cx@telgo.pl",
+      "[ENTITY_EMAIL_4]": "michal.wrobel@szpilex.ai",
+      "[ENTITY_persName_4]": "Michał Wróbel"
     }
   }
 ]

@@ -1,91 +1,111 @@
 [
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
+    "from": "[ENTITY_persName_3] <[ENTITY_EMAIL_2]>",
+    "to": [
       "[ENTITY_EMAIL_1]"
     ],
     "date": "2025-02-15T09:40:00",
-    "CC_anonymized": null,
-    "topic_anonymized": "[ENTITY_orgName_1] – zakres dokumentów",
-    "content_anonymized": "Cześć,\ntworzymy wewnętrznego asystenta [ENTITY_orgName_2] dla działu prawnego. Zakres:\n- wzory umów ramowych z klientami,\n- NDA (PL/EN),\n- standardowe klauzule RODO,\n- instrukcje do [ENTITY_placeName_1].\n\nCzy możemy indeksować również podpisane umowy klientów, czy ograniczamy się do wzorów?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Manager – [ENTITY_orgName_1]",
+    "CC": null,
+    "topic": "[ENTITY_orgName_3] – zakres dokumentów",
+    "content": "Cześć,\ntworzymy wewnętrznego asystenta [ENTITY_orgName_2] dla działu prawnego. Zakres:\n- wzory umów ramowych z klientami,\n- NDA (PL/EN),\n- standardowe klauzule RODO,\n- instrukcje do [ENTITY_placeName_1].\n\nCzy możemy indeksować również podpisane umowy klientów, czy ograniczamy się do wzorów?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Manager – [ENTITY_orgName_1]",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "legal@szpilex.ai",
-      "[ENTITY_persName_1]": "Anna Nowicka",
       "[ENTITY_orgName_1]": "Legal Tech | SZPILEX.ai",
+      "[ENTITY_persName_1]": "Anna Nowicka",
       "[ENTITY_persName_2]": "Anna",
       "[ENTITY_placeName_1]": "DPIA",
-      "[ENTITY_orgName_2]": "RAG"
+      "[ENTITY_orgName_2]": "RAG",
+      "[ENTITY_orgName_3]": "RAG Legal",
+      "[ENTITY_EMAIL_1]": "legal@szpilex.ai",
+      "[ENTITY_EMAIL_2]": "anna.nowicka@szpilex.ai",
+      "[ENTITY_persName_3]": "Anna Nowicka"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_5] <[ENTITY_EMAIL_2]>",
+    "to": [
+      "[ENTITY_persName_4] <[ENTITY_EMAIL_1]>"
     ],
     "date": "2025-02-15T11:03:00",
-    "CC_anonymized": null,
-    "topic_anonymized": "[ENTITY_orgName_1] – zakres dokumentów",
-    "content_anonymized": "[ENTITY_persName_3],\nna start indeksujmy tylko:\n- wzory umów,\n- zatwierdzone \"playbooki negocjacyjne\",\n- checklisty legal.\n\nPodpisane umowy klientów NIE (ryzyko poufności + złożoność). [ENTITY_orgName_1] ma pomagać w:\n- podsuwaniu propozycji klauzul,\n- wskazywaniu standardu vs propozycji klienta.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nSenior Legal Counsel | SZPILEX.ai",
+    "CC": null,
+    "topic": "[ENTITY_orgName_2] – zakres dokumentów",
+    "content": "[ENTITY_persName_3],\nna start indeksujmy tylko:\n- wzory umów,\n- zatwierdzone \"playbooki negocjacyjne\",\n- checklisty legal.\n\nPodpisane umowy klientów NIE (ryzyko poufności + złożoność). [ENTITY_orgName_1] ma pomagać w:\n- podsuwaniu propozycji klauzul,\n- wskazywaniu standardu vs propozycji klienta.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nSenior Legal Counsel | SZPILEX.ai",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "anna.nowicka@szpilex.ai",
       "[ENTITY_persName_1]": "Magdalena Kowalska",
-      "[ENTITY_orgName_1]": "RAG",
       "[ENTITY_persName_2]": "Magda",
-      "[ENTITY_persName_3]": "Aniu"
+      "[ENTITY_orgName_1]": "RAG",
+      "[ENTITY_persName_3]": "Aniu",
+      "[ENTITY_orgName_2]": "RAG Legal",
+      "[ENTITY_EMAIL_1]": "anna.nowicka@szpilex.ai",
+      "[ENTITY_persName_4]": "Anna Nowicka",
+      "[ENTITY_EMAIL_2]": "magdalena.kowalska@szpilex.ai",
+      "[ENTITY_persName_5]": "Magdalena Kowalska"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "from": "[ENTITY_persName_3] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_2] <[ENTITY_EMAIL_2]>",
       "[ENTITY_EMAIL_1]"
     ],
     "date": "2025-02-15T13:22:00",
-    "CC_anonymized": null,
-    "topic_anonymized": "[ENTITY_orgName_1] – zakres dokumentów",
-    "content_anonymized": "Cześć,\npropozycja encji do ekstrakcji:\n- PartyName, [ENTITY_placeName_1], [ENTITY_orgName_2], SLA_Level,\n- DataCategory (zwykłe / wrażliwe),\n- [ENTITY_orgName_1] (true/false).\n\nTe encje będziemy wykorzystywać do szybkiego porównywania wzorca z propozycją klienta. Czy coś jeszcze jest dla Was krytyczne?\n\n[ENTITY_persName_1]",
+    "CC": null,
+    "topic": "[ENTITY_orgName_3] – zakres dokumentów",
+    "content": "Cześć,\npropozycja encji do ekstrakcji:\n- PartyName, [ENTITY_placeName_1], [ENTITY_orgName_2], SLA_Level,\n- DataCategory (zwykłe / wrażliwe),\n- [ENTITY_orgName_1] (true/false).\n\nTe encje będziemy wykorzystywać do szybkiego porównywania wzorca z propozycją klienta. Czy coś jeszcze jest dla Was krytyczne?\n\n[ENTITY_persName_1]",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "ds-team@szpilex.ai",
       "[ENTITY_persName_1]": "Anna",
       "[ENTITY_orgName_1]": "DPA_Required",
       "[ENTITY_orgName_2]": "LiabilityCap",
-      "[ENTITY_placeName_1]": "Jurisdiction"
+      "[ENTITY_placeName_1]": "Jurisdiction",
+      "[ENTITY_orgName_3]": "RAG Legal",
+      "[ENTITY_EMAIL_1]": "ds-team@szpilex.ai",
+      "[ENTITY_EMAIL_2]": "magdalena.kowalska@szpilex.ai",
+      "[ENTITY_persName_2]": "Magdalena Kowalska",
+      "[ENTITY_EMAIL_3]": "anna.nowicka@szpilex.ai",
+      "[ENTITY_persName_3]": "Anna Nowicka"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_4] <[ENTITY_EMAIL_2]>",
+    "to": [
+      "[ENTITY_persName_3] <[ENTITY_EMAIL_1]>"
     ],
     "date": "2025-02-15T14:55:00",
-    "CC_anonymized": null,
-    "topic_anonymized": "[ENTITY_orgName_1] – zakres dokumentów",
-    "content_anonymized": "Dodałabym:\n- TerminationNoticePeriod,\n- AutoRenewal (yes/no),\n- GoverningLaw.\n\nZ punktu widzenia ryzyka ważne jest też oznaczanie klauzul jako: standard / czerwone flagi / do negocjacji – nawet prostym tagiem.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nSenior Legal Counsel | SZPILEX.ai",
+    "CC": null,
+    "topic": "[ENTITY_orgName_1] – zakres dokumentów",
+    "content": "Dodałabym:\n- TerminationNoticePeriod,\n- AutoRenewal (yes/no),\n- GoverningLaw.\n\nZ punktu widzenia ryzyka ważne jest też oznaczanie klauzul jako: standard / czerwone flagi / do negocjacji – nawet prostym tagiem.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nSenior Legal Counsel | SZPILEX.ai",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "anna.nowicka@szpilex.ai",
       "[ENTITY_persName_1]": "Magdalena Kowalska",
+      "[ENTITY_persName_2]": "Magda",
       "[ENTITY_orgName_1]": "RAG Legal",
-      "[ENTITY_persName_2]": "Magda"
+      "[ENTITY_EMAIL_1]": "anna.nowicka@szpilex.ai",
+      "[ENTITY_persName_3]": "Anna Nowicka",
+      "[ENTITY_EMAIL_2]": "magdalena.kowalska@szpilex.ai",
+      "[ENTITY_persName_4]": "Magdalena Kowalska"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
+    "from": "[ENTITY_persName_4] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_3] <[ENTITY_EMAIL_2]>",
       "[ENTITY_EMAIL_1]"
     ],
     "date": "2025-02-16T09:10:00",
-    "CC_anonymized": null,
-    "topic_anonymized": "[ENTITY_orgName_1] – zakres dokumentów",
-    "content_anonymized": "Podsumowanie:\n- zakres: wzory umów, playbooki negocjacyjne, checklisty, bez podpisanych umów,\n- encje: PartyName, [ENTITY_placeName_1], [ENTITY_orgName_3], SLA_Level, DataCategory, [ENTITY_orgName_2], [ENTITY_orgName_1], AutoRenewal, [ENTITY_persName_2],\n- dodatkowe tagi: clause_risk_level (standard / red_flag / negotiable).\n\nRyzyko: błędne oznaczenie klauzuli → konieczny manualny przegląd na etapie pilota.\n\n[ENTITY_persName_1]",
+    "CC": null,
+    "topic": "[ENTITY_orgName_4] – zakres dokumentów",
+    "content": "Podsumowanie:\n- zakres: wzory umów, playbooki negocjacyjne, checklisty, bez podpisanych umów,\n- encje: PartyName, [ENTITY_placeName_1], [ENTITY_orgName_3], SLA_Level, DataCategory, [ENTITY_orgName_2], [ENTITY_orgName_1], AutoRenewal, [ENTITY_persName_2],\n- dodatkowe tagi: clause_risk_level (standard / red_flag / negotiable).\n\nRyzyko: błędne oznaczenie klauzuli → konieczny manualny przegląd na etapie pilota.\n\n[ENTITY_persName_1]",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "ds-team@szpilex.ai",
       "[ENTITY_persName_1]": "Anna",
-      "[ENTITY_orgName_1]": "TerminationNoticePeriod",
       "[ENTITY_persName_2]": "GoverningLaw",
+      "[ENTITY_orgName_1]": "TerminationNoticePeriod",
       "[ENTITY_orgName_2]": "DPA_Required",
       "[ENTITY_orgName_3]": "LiabilityCap",
-      "[ENTITY_placeName_1]": "Jurisdiction"
+      "[ENTITY_placeName_1]": "Jurisdiction",
+      "[ENTITY_orgName_4]": "RAG Legal",
+      "[ENTITY_EMAIL_1]": "ds-team@szpilex.ai",
+      "[ENTITY_EMAIL_2]": "magdalena.kowalska@szpilex.ai",
+      "[ENTITY_persName_3]": "Magdalena Kowalska",
+      "[ENTITY_EMAIL_3]": "anna.nowicka@szpilex.ai",
+      "[ENTITY_persName_4]": "Anna Nowicka"
     }
   }
 ]

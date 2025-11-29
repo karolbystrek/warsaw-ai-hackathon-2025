@@ -1,25 +1,28 @@
 [
   {
-    "from_anonymized": "CloudSec Events <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_EMAIL_1]"
+    "from": "CloudSec Events <[ENTITY_EMAIL_4]>",
+    "to": [
+      "[ENTITY_EMAIL_3]"
     ],
     "date": "2025-04-01T07:45:00",
-    "CC_anonymized": [
-      "[ENTITY_EMAIL_1]",
+    "CC": [
+      "[ENTITY_EMAIL_2]",
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "",
-    "content_anonymized": "Szanowni Państwo,\n\nzapraszamy na bezpłatne wydarzenie online:\n\nCloud Security Day [ENTITY_date_3]\nData: [ENTITY_date_2]-[ENTITY_date_1]-07\nForma: konferencja online (stream + Q&A)\n\nW programie m.in.:\n- zarządzanie tożsamością i dostępem w środowiskach multi-cloud,\n- praktyczne podejścia do data residency w [ENTITY_orgName_4],\n- casy z wdrożeń security dla rozwiązań [ENTITY_orgName_3] (w tym [ENTITY_orgName_2]),\n- panel dyskusyjny z przedstawicielami dostawców chmury.\n\nUdział:\n- bezpłatny, wymagana wcześniejsza rejestracja,\n- możliwość otrzymania certyfikatu uczestnictwa.\n\nZachęcamy do zgłoszenia zespołów security / compliance / architektury.\n\nZ poważaniem,\n[ENTITY_orgName_1]",
+    "topic": "",
+    "content": "Szanowni Państwo,\n\nzapraszamy na bezpłatne wydarzenie online:\n\nCloud Security Day [ENTITY_date_3]\nData: [ENTITY_date_2]-[ENTITY_date_1]-07\nForma: konferencja online (stream + Q&A)\n\nW programie m.in.:\n- zarządzanie tożsamością i dostępem w środowiskach multi-cloud,\n- praktyczne podejścia do data residency w [ENTITY_orgName_4],\n- casy z wdrożeń security dla rozwiązań [ENTITY_orgName_3] (w tym [ENTITY_orgName_2]),\n- panel dyskusyjny z przedstawicielami dostawców chmury.\n\nUdział:\n- bezpłatny, wymagana wcześniejsza rejestracja,\n- możliwość otrzymania certyfikatu uczestnictwa.\n\nZachęcamy do zgłoszenia zespołów security / compliance / architektury.\n\nZ poważaniem,\n[ENTITY_orgName_1]",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "it-ops@alphacloud.com",
       "[ENTITY_orgName_1]": "Zespół CloudSec Events",
       "[ENTITY_orgName_2]": "LLM & RAG",
       "[ENTITY_orgName_3]": "AI",
       "[ENTITY_orgName_4]": "UE",
       "[ENTITY_date_1]": "05",
       "[ENTITY_date_2]": "2025",
-      "[ENTITY_date_3]": "2025"
+      "[ENTITY_date_3]": "2025",
+      "[ENTITY_EMAIL_1]": "it-ops@alphacloud.com",
+      "[ENTITY_EMAIL_2]": "marek.jaworski@alphacloud.com",
+      "[ENTITY_EMAIL_3]": "security@alphacloud.com",
+      "[ENTITY_EMAIL_4]": "info@cloudsec-day.com"
     }
   }
 ]

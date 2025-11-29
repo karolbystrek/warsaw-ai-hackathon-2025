@@ -1,38 +1,39 @@
 [
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
-    ],
+    "from": "",
+    "to": [],
     "date": "2025-01-29T09:00:00",
-    "CC_anonymized": [
-      "[ENTITY_orgName_1]"
-    ],
-    "topic_anonymized": "OfficeSuite – zasady rezerwacji sal",
-    "content_anonymized": "Cześć [ENTITY_persName_3],\nw ramach systemu rezerwacji sal ustaliliśmy wstępnie:\n\n- integracja z [ENTITY_orgName_1]/Outlook (tworzenie eventów w kalendarzu),\n- podział sal wg pojemności i wyposażenia (TV, VC, tablica),\n- zasady:\n  - max 2 h jednorazowej rezerwacji dla pojedynczego użytkownika,\n  - brak możliwości blokowania całego dnia.\n\nCzy macie jeszcze jakieś \"niepisane\" reguły, które powinniśmy sformalizować w systemie?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Manager | OfficeSuite.io",
+    "CC": null,
+    "topic": "",
+    "content": "",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "office@polstar.com",
       "[ENTITY_persName_1]": "Aleksandra Bielawska",
-      "[ENTITY_orgName_1]": "Exchange",
       "[ENTITY_persName_2]": "Ola",
-      "[ENTITY_persName_3]": "Marcin"
+      "[ENTITY_orgName_1]": "Exchange",
+      "[ENTITY_persName_3]": "Marcin",
+      "[ENTITY_EMAIL_1]": "office@polstar.com",
+      "[ENTITY_orgName_2]": "Office Management <office@polstar.com",
+      "[ENTITY_EMAIL_2]": "marcin.gorny@polstar.com",
+      "[ENTITY_persName_4]": "Marcin Górny",
+      "[ENTITY_EMAIL_3]": "aleksandra.bielawska@officesuite.io",
+      "[ENTITY_persName_5]": "Aleksandra Bielawska"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
-    ],
+    "from": "",
+    "to": [],
     "date": "2025-01-29T09:40:00",
-    "CC_anonymized": [
-      "[ENTITY_orgName_1]"
-    ],
-    "topic_anonymized": "OfficeSuite – zasady rezerwacji sal",
-    "content_anonymized": "Cześć,\nniepisane zasady:\n\n- spotkania 1:1 nie powinny zajmować największych sal,\n- rezerwacje \"na wszelki wypadek\" (i niewykorzystane) są bardzo źle widziane,\n- chcemy mieć raport: ile rezerwacji kończy się brakiem obecności uczestników.\n\nRyzyko: jeśli system nie będzie tego \"karał\", ludzie dalej będą nadużywać.\n\n[ENTITY_persName_1]",
+    "CC": null,
+    "topic": "",
+    "content": "",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "office@polstar.com",
       "[ENTITY_persName_1]": "Marcin",
-      "[ENTITY_orgName_1]": "Office Management <office@polstar.com"
+      "[ENTITY_EMAIL_1]": "office@polstar.com",
+      "[ENTITY_orgName_1]": "Office Management <office@polstar.com",
+      "[ENTITY_EMAIL_2]": "aleksandra.bielawska@officesuite.io",
+      "[ENTITY_persName_2]": "Aleksandra Bielawska",
+      "[ENTITY_EMAIL_3]": "marcin.gorny@polstar.com",
+      "[ENTITY_persName_3]": "Marcin Górny"
     }
   }
 ]

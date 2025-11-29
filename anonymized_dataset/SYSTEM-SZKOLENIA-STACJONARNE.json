@@ -1,39 +1,42 @@
 [
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
-    ],
+    "from": "",
+    "to": [],
     "date": "2025-02-11T08:50:00",
-    "CC_anonymized": [
-      "[ENTITY_orgName_1]"
-    ],
-    "topic_anonymized": "[ENTITY_persName_1] – zakres funkcji na start",
-    "content_anonymized": "Dzień dobry,\nw ramach wdrożenia [ENTITY_persName_3] ustaliliśmy:\n\n- moduł rejestracji uczestników (www + ręczne dopisywanie),\n- lista obecności generowana automatycznie (PDF),\n- oznaczanie statusów: zapisany / potwierdzony / uczestniczył / nieobecny,\n- generowanie faktur dla firm zgłaszających pracowników,\n- eksport danych do systemu księgowego.\n\nCzy w pierwszej fazie potrzebujecie również ankiet poszkoleniowych, czy zostawiamy to na etap 2?\n\nPozdrawiam,\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nImplementation Specialist | TrainFlow",
+    "CC": null,
+    "topic": "",
+    "content": "",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "biuro@akademiabiznesu.pl",
       "[ENTITY_persName_1]": "Marta Olszewska",
-      "[ENTITY_orgName_1]": "Biuro Szkoleń <biuro@akademiabiznesu.pl",
       "[ENTITY_persName_2]": "Marta",
-      "[ENTITY_persName_3]": "TrainFlow"
+      "[ENTITY_persName_3]": "TrainFlow",
+      "[ENTITY_persName_4]": "TrainFlow",
+      "[ENTITY_EMAIL_1]": "biuro@akademiabiznesu.pl",
+      "[ENTITY_orgName_1]": "Biuro Szkoleń <biuro@akademiabiznesu.pl>",
+      "[ENTITY_EMAIL_2]": "krzysztof.banas@akademiabiznesu.pl",
+      "[ENTITY_persName_5]": "Krzysztof Banaś",
+      "[ENTITY_EMAIL_3]": "marta.olszewska@trainflow.pl",
+      "[ENTITY_persName_6]": "Marta Olszewska"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
-    ],
+    "from": "",
+    "to": [],
     "date": "2025-02-11T09:25:00",
-    "CC_anonymized": [
-      "[ENTITY_orgName_1]"
-    ],
-    "topic_anonymized": "[ENTITY_persName_1] – zakres funkcji na start",
-    "content_anonymized": "Dzień dobry,\nankiety możemy przenieść na etap 2.\n\nNa start ważniejsze są:\n- poprawne rozliczenia (faktury),\n- listy obecności i raporty dla naszych trenerów.\n\nRyzyko: jeśli coś \"urwa się\" między listą obecności a fakturą, będziemy mieć reklamacje.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nDyrektor ds. [ENTITY_orgName_1]",
+    "CC": null,
+    "topic": "",
+    "content": "",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "biuro@akademiabiznesu.pl",
-      "[ENTITY_persName_1]": "Krzysztof Banaś",
       "[ENTITY_orgName_1]": "Szkoleń | Akademia Biznesu",
-      "[ENTITY_persName_2]": "Krzysztof"
+      "[ENTITY_persName_1]": "Krzysztof Banaś",
+      "[ENTITY_persName_2]": "Krzysztof",
+      "[ENTITY_persName_3]": "TrainFlow",
+      "[ENTITY_EMAIL_1]": "biuro@akademiabiznesu.pl",
+      "[ENTITY_orgName_2]": "Biuro Szkoleń <biuro@akademiabiznesu.pl>",
+      "[ENTITY_EMAIL_2]": "marta.olszewska@trainflow.pl",
+      "[ENTITY_persName_4]": "Marta Olszewska",
+      "[ENTITY_EMAIL_3]": "krzysztof.banas@akademiabiznesu.pl",
+      "[ENTITY_persName_5]": "Krzysztof Banaś"
     }
   }
 ]

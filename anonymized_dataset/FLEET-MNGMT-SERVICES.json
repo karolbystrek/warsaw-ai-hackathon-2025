@@ -1,52 +1,65 @@
 [
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_5] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_4] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-03-07T08:55:00",
-    "CC_anonymized": [
-      "Dział Serwisu Floty <[ENTITY_EMAIL_1]>"
+    "CC": [
+      "[ENTITY_orgName_1] <[ENTITY_EMAIL_1]>"
     ],
-    "topic_anonymized": "System floty – model przeglądów i alertów serwisowych",
-    "content_anonymized": "Cześć [ENTITY_persName_3],\nmusimy doprecyzować model obsługi serwisu w systemie:\n\nPropozycja:\n- dla każdego pojazdu trzymamy:\n  - datę ostatniego przeglądu,\n  - przebieg przy ostatnim przeglądzie,\n  - typ przeglądu (okresowy, gwarancyjny, dodatkowy),\n- alerty:\n  - zbliżający się przegląd po czasie (np. 30 dni przed terminem),\n  - zbliżający się przegląd po przebiegu (np. 2000 km przed przebiegiem granicznym).\n\nDo tego:\n- rejestr zleceń serwisowych (co było zrobione, kiedy, w jakim warsztacie),\n- możliwość dołączania faktur/scanów (PDF).\n\nCzy taki model odpowiada Waszym procesom?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nBusiness Analyst | FleetMind.io\nDział: Product & Delivery",
+    "topic": "System floty – model przeglądów i alertów serwisowych",
+    "content": "Cześć [ENTITY_persName_3],\nmusimy doprecyzować model obsługi serwisu w systemie:\n\nPropozycja:\n- dla każdego pojazdu trzymamy:\n  - datę ostatniego przeglądu,\n  - przebieg przy ostatnim przeglądzie,\n  - typ przeglądu (okresowy, gwarancyjny, dodatkowy),\n- alerty:\n  - zbliżający się przegląd po czasie (np. 30 dni przed terminem),\n  - zbliżający się przegląd po przebiegu (np. 2000 km przed przebiegiem granicznym).\n\nDo tego:\n- rejestr zleceń serwisowych (co było zrobione, kiedy, w jakim warsztacie),\n- możliwość dołączania faktur/scanów (PDF).\n\nCzy taki model odpowiada Waszym procesom?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nBusiness Analyst | FleetMind.io\nDział: Product & Delivery",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "serwis@poltranslog.pl",
       "[ENTITY_persName_1]": "Agata Kowal",
       "[ENTITY_persName_2]": "Agata",
-      "[ENTITY_persName_3]": "Joanno"
+      "[ENTITY_persName_3]": "Joanno",
+      "[ENTITY_EMAIL_1]": "serwis@poltranslog.pl",
+      "[ENTITY_orgName_1]": "Dział Serwisu Floty",
+      "[ENTITY_EMAIL_2]": "joanna.baran@poltranslog.pl",
+      "[ENTITY_persName_4]": "Joanna Baran",
+      "[ENTITY_EMAIL_3]": "agata.kowal@fleetmind.io",
+      "[ENTITY_persName_5]": "Agata Kowal"
     }
   },
   {
-    "from_anonymized": "Dział Serwisu Floty <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "Dział Serwisu Floty <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_2] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-03-07T09:40:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
     ],
-    "topic_anonymized": "System floty – model przeglądów i alertów serwisowych",
-    "content_anonymized": "Cześć,\nz perspektywy serwisu:\n\n- potrzebujemy jeszcze:\n  - klasyfikacji zleceń: opony, hamulce, silnik, blacharka itd.,\n  - informacji, czy zdarzenie wynikało z eksploatacji, czy z winy kierowcy (przydatne do polityki kosztów).\n\nAlerty:\n- fajnie, gdyby pojawiał się też alert przy \"dziwnych\" wzorcach – np. nagły skok zużycia paliwa (może wskazywać na nieszczelność / kradzież).\n\nSerwis Floty",
+    "topic": "System floty – model przeglądów i alertów serwisowych",
+    "content": "Cześć,\nz perspektywy serwisu:\n\n- potrzebujemy jeszcze:\n  - klasyfikacji zleceń: opony, hamulce, silnik, blacharka itd.,\n  - informacji, czy zdarzenie wynikało z eksploatacji, czy z winy kierowcy (przydatne do polityki kosztów).\n\nAlerty:\n- fajnie, gdyby pojawiał się też alert przy \"dziwnych\" wzorcach – np. nagły skok zużycia paliwa (może wskazywać na nieszczelność / kradzież).\n\nSerwis Floty",
     "anonymization_map": {
       "[ENTITY_EMAIL_1]": "joanna.baran@poltranslog.pl",
-      "[ENTITY_persName_1]": "Joanna Baran"
+      "[ENTITY_persName_1]": "Joanna Baran",
+      "[ENTITY_EMAIL_2]": "agata.kowal@fleetmind.io",
+      "[ENTITY_persName_2]": "Agata Kowal",
+      "[ENTITY_EMAIL_3]": "serwis@poltranslog.pl"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_3] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_2] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-03-07T10:05:00",
-    "CC_anonymized": [
-      "Dział Serwisu Floty <[ENTITY_EMAIL_1]>"
+    "CC": [
+      "[ENTITY_orgName_1] <[ENTITY_EMAIL_1]>"
     ],
-    "topic_anonymized": "System floty – model przeglądów i alertów serwisowych",
-    "content_anonymized": "Cześć,\nz mojej strony ważne jest jeszcze:\n\n- raport: \"które pojazdy generują najwyższe koszty serwisu\",\n- możliwość oznaczenia pojazdu jako \"kandydat do wymiany\" po przekroczeniu określonego progu kosztów.\n\nRyzyko: bez takiego widoku będziemy za późno wymieniać auta.\n\n[ENTITY_persName_1]",
+    "topic": "System floty – model przeglądów i alertów serwisowych",
+    "content": "Cześć,\nz mojej strony ważne jest jeszcze:\n\n- raport: \"które pojazdy generują najwyższe koszty serwisu\",\n- możliwość oznaczenia pojazdu jako \"kandydat do wymiany\" po przekroczeniu określonego progu kosztów.\n\nRyzyko: bez takiego widoku będziemy za późno wymieniać auta.\n\n[ENTITY_persName_1]",
     "anonymization_map": {
+      "[ENTITY_persName_1]": "Joanna",
       "[ENTITY_EMAIL_1]": "serwis@poltranslog.pl",
-      "[ENTITY_persName_1]": "Joanna"
+      "[ENTITY_orgName_1]": "Dział Serwisu Floty",
+      "[ENTITY_EMAIL_2]": "agata.kowal@fleetmind.io",
+      "[ENTITY_persName_2]": "Agata Kowal",
+      "[ENTITY_EMAIL_3]": "joanna.baran@poltranslog.pl",
+      "[ENTITY_persName_3]": "Joanna Baran"
     }
   }
 ]

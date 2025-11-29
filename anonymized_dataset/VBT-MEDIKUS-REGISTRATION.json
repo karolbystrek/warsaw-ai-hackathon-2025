@@ -1,54 +1,69 @@
 [
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_6] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_5] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-02-22T09:00:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "[ENTITY_persName_1] – rejestracja pacjentów (zakres MVP)",
-    "content_anonymized": "Dzień dobry,\npropozycja [ENTITY_persName_3] do rejestracji:\n\n- zakres:\n  - zapisy na wizyty do internisty i pediatry,\n  - odwoływanie wizyt,\n  - sprawdzenie terminu już umówionej wizyty.\n\n- zasady:\n  - pacjent podaje PESEL + nazwisko,\n  - voicebot proponuje najbliższe 3 wolne terminy i od razu rezerwuje wybrany.\n\nNa MVP zakładamy pełną samoobsługę w tych trzech scenariuszach.\n\nPozdrawiam,\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProject Manager | SZPILEX.ai\nDział: [ENTITY_orgName_1]",
+    "topic": "[ENTITY_persName_4] – rejestracja pacjentów (zakres MVP)",
+    "content": "Dzień dobry,\npropozycja [ENTITY_persName_3] do rejestracji:\n\n- zakres:\n  - zapisy na wizyty do internisty i pediatry,\n  - odwoływanie wizyt,\n  - sprawdzenie terminu już umówionej wizyty.\n\n- zasady:\n  - pacjent podaje PESEL + nazwisko,\n  - voicebot proponuje najbliższe 3 wolne terminy i od razu rezerwuje wybrany.\n\nNa MVP zakładamy pełną samoobsługę w tych trzech scenariuszach.\n\nPozdrawiam,\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProject Manager | SZPILEX.ai\nDział: [ENTITY_orgName_1]",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "rejestracja@przychodnia-medikus.pl",
-      "[ENTITY_persName_1]": "Karolina Sroka",
       "[ENTITY_orgName_1]": "Healthcare Automation",
+      "[ENTITY_persName_1]": "Karolina Sroka",
       "[ENTITY_persName_2]": "Karolina",
-      "[ENTITY_persName_3]": "voicebota"
+      "[ENTITY_persName_3]": "voicebota",
+      "[ENTITY_persName_4]": "Voicebot",
+      "[ENTITY_EMAIL_1]": "rejestracja@przychodnia-medikus.pl",
+      "[ENTITY_EMAIL_2]": "joanna.duda@przychodnia-medikus.pl",
+      "[ENTITY_persName_5]": "Joanna Duda",
+      "[ENTITY_EMAIL_3]": "karolina.sroka@szpilex.ai",
+      "[ENTITY_persName_6]": "Karolina Sroka"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_5] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_4] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-02-22T09:42:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "[ENTITY_persName_1] – rejestracja pacjentów (zakres MVP)",
-    "content_anonymized": "Dzień dobry,\nważna uwaga z rejestracji:\n\n- nie możemy pozwolić, żeby:\n  - voicebot umawiał wizyty \"na sztywno\" u konkretnych lekarzy bez kontroli,\n  - szczególnie przy pediatrze – rodzice często proszą o \"naszą panią doktor [ENTITY_persName_2].\n\nPropozycja:\n- internista – pełna samoobsługa (OK),\n- pediatra – voicebot zbiera preferencje, ale rezerwacja finalna po stronie rejestratorki.\n\n[ENTITY_persName_1]",
+    "topic": "[ENTITY_persName_3] – rejestracja pacjentów (zakres MVP)",
+    "content": "Dzień dobry,\nważna uwaga z rejestracji:\n\n- nie możemy pozwolić, żeby:\n  - voicebot umawiał wizyty \"na sztywno\" u konkretnych lekarzy bez kontroli,\n  - szczególnie przy pediatrze – rodzice często proszą o \"naszą panią doktor [ENTITY_persName_2].\n\nPropozycja:\n- internista – pełna samoobsługa (OK),\n- pediatra – voicebot zbiera preferencje, ale rezerwacja finalna po stronie rejestratorki.\n\n[ENTITY_persName_1]",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "rejestracja@przychodnia-medikus.pl",
       "[ENTITY_persName_1]": "Joanna",
-      "[ENTITY_persName_2]": "X\""
+      "[ENTITY_persName_2]": "X\"",
+      "[ENTITY_persName_3]": "Voicebot",
+      "[ENTITY_EMAIL_1]": "rejestracja@przychodnia-medikus.pl",
+      "[ENTITY_EMAIL_2]": "karolina.sroka@szpilex.ai",
+      "[ENTITY_persName_4]": "Karolina Sroka",
+      "[ENTITY_EMAIL_3]": "joanna.duda@przychodnia-medikus.pl",
+      "[ENTITY_persName_5]": "Joanna Duda"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_4] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_3] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-02-22T10:15:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "[ENTITY_persName_1] – rejestracja pacjentów (zakres MVP)",
-    "content_anonymized": "Rozumiem, dostosowujemy:\n\n- internista:\n  - pełna samoobsługa (wyszukiwanie + rezerwacja terminu),\n- pediatra:\n  - voicebot:\n    - zbiera dane pacjenta,\n    - pyta o preferowanego lekarza i zakres dni/godzin,\n  - rejestracja:\n    - dostaje \"draft\" zgłoszenia i dopiero wtedy potwierdza termin.\n\nCzyli cofamy część automatyzacji dla pediatry, zostawiając ludziom większą kontrolę.\n\n[ENTITY_persName_1]",
+    "topic": "[ENTITY_persName_2] – rejestracja pacjentów (zakres MVP)",
+    "content": "Rozumiem, dostosowujemy:\n\n- internista:\n  - pełna samoobsługa (wyszukiwanie + rezerwacja terminu),\n- pediatra:\n  - voicebot:\n    - zbiera dane pacjenta,\n    - pyta o preferowanego lekarza i zakres dni/godzin,\n  - rejestracja:\n    - dostaje \"draft\" zgłoszenia i dopiero wtedy potwierdza termin.\n\nCzyli cofamy część automatyzacji dla pediatry, zostawiając ludziom większą kontrolę.\n\n[ENTITY_persName_1]",
     "anonymization_map": {
+      "[ENTITY_persName_1]": "Karolina",
+      "[ENTITY_persName_2]": "Voicebot",
       "[ENTITY_EMAIL_1]": "rejestracja@przychodnia-medikus.pl",
-      "[ENTITY_persName_1]": "Karolina"
+      "[ENTITY_EMAIL_2]": "joanna.duda@przychodnia-medikus.pl",
+      "[ENTITY_persName_3]": "Joanna Duda",
+      "[ENTITY_EMAIL_3]": "karolina.sroka@szpilex.ai",
+      "[ENTITY_persName_4]": "Karolina Sroka"
     }
   }
 ]

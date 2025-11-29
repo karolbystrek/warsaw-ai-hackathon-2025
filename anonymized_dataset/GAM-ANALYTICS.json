@@ -1,53 +1,65 @@
 [
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_5] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_4] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-02-03T09:00:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "PlayMetrics – zakres eventów (MVP)",
-    "content_anonymized": "Cześć [ENTITY_persName_3],\npropozycja na start:\n\n- eventy:\n  - app_open,\n  - level_start / level_complete,\n  - purchase_initiated / purchase_completed,\n  - ad_impression,\n  - user_churn_risk (tagowany po stronie serwera).\n\n- sampling:\n  - 100% graczy, brak próbkowania (mamy wystarczający budżet na storage).\n\nCzy możemy tak to założyć?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Analytics Lead | PlayMetrics.io",
+    "topic": "PlayMetrics – zakres eventów (MVP)",
+    "content": "Cześć [ENTITY_persName_3],\npropozycja na start:\n\n- eventy:\n  - app_open,\n  - level_start / level_complete,\n  - purchase_initiated / purchase_completed,\n  - ad_impression,\n  - user_churn_risk (tagowany po stronie serwera).\n\n- sampling:\n  - 100% graczy, brak próbkowania (mamy wystarczający budżet na storage).\n\nCzy możemy tak to założyć?\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Analytics Lead | PlayMetrics.io",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "data@pixelcraft.studio",
       "[ENTITY_persName_1]": "Michał Boruta",
       "[ENTITY_persName_2]": "Michał",
-      "[ENTITY_persName_3]": "Tomek"
+      "[ENTITY_persName_3]": "Tomek",
+      "[ENTITY_EMAIL_1]": "data@pixelcraft.studio",
+      "[ENTITY_EMAIL_2]": "tomasz.rzepka@pixelcraft.studio",
+      "[ENTITY_persName_4]": "Tomasz Rzepka",
+      "[ENTITY_EMAIL_3]": "michal.boruta@playmetrics.io",
+      "[ENTITY_persName_5]": "Michał Boruta"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_4] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_3] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-02-03T09:37:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "PlayMetrics – zakres eventów (MVP)",
-    "content_anonymized": "Cześć,\nzakres eventów jest OK, ale:\n\n- po rozmowie z naszym [ENTITY_persName_2]:\n  - przy 100% ruchu w piku możemy przebić budżet logów,\n  - szczególnie jeśli dojdą kolejne eventy w późniejszych wersjach.\n\nPropozycja:\n- pełne logowanie dla:\n  - purchase_*,\n  - level_*,\n- sampling 20–30% dla app_open i ad_impression.\n\n[ENTITY_persName_1]",
+    "topic": "PlayMetrics – zakres eventów (MVP)",
+    "content": "Cześć,\nzakres eventów jest OK, ale:\n\n- po rozmowie z naszym [ENTITY_persName_2]:\n  - przy 100% ruchu w piku możemy przebić budżet logów,\n  - szczególnie jeśli dojdą kolejne eventy w późniejszych wersjach.\n\nPropozycja:\n- pełne logowanie dla:\n  - purchase_*,\n  - level_*,\n- sampling 20–30% dla app_open i ad_impression.\n\n[ENTITY_persName_1]",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "data@pixelcraft.studio",
       "[ENTITY_persName_1]": "Tomek",
-      "[ENTITY_persName_2]": "DevOpsem"
+      "[ENTITY_persName_2]": "DevOpsem",
+      "[ENTITY_EMAIL_1]": "data@pixelcraft.studio",
+      "[ENTITY_EMAIL_2]": "michal.boruta@playmetrics.io",
+      "[ENTITY_persName_3]": "Michał Boruta",
+      "[ENTITY_EMAIL_3]": "tomasz.rzepka@pixelcraft.studio",
+      "[ENTITY_persName_4]": "Tomasz Rzepka"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_3] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_2] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-02-03T10:10:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "PlayMetrics – zakres eventów (MVP)",
-    "content_anonymized": "OK, to korygujemy:\n\n- 100%:\n  - purchase_*,\n  - level_*,\n- 30%:\n  - app_open, ad_impression,\n- opcja:\n  - na potrzeby badań A/B możemy na określony czas podnosić sampling do 100% (feature flag).\n\nW praktyce cofamy się z ambitnego \"wszystko 100%\", ale z zachowaniem pełnej jakości danych tam, gdzie to najbardziej boli (monetyzacja, progresja).\n\n[ENTITY_persName_1]",
+    "topic": "PlayMetrics – zakres eventów (MVP)",
+    "content": "OK, to korygujemy:\n\n- 100%:\n  - purchase_*,\n  - level_*,\n- 30%:\n  - app_open, ad_impression,\n- opcja:\n  - na potrzeby badań A/B możemy na określony czas podnosić sampling do 100% (feature flag).\n\nW praktyce cofamy się z ambitnego \"wszystko 100%\", ale z zachowaniem pełnej jakości danych tam, gdzie to najbardziej boli (monetyzacja, progresja).\n\n[ENTITY_persName_1]",
     "anonymization_map": {
+      "[ENTITY_persName_1]": "Michał",
       "[ENTITY_EMAIL_1]": "data@pixelcraft.studio",
-      "[ENTITY_persName_1]": "Michał"
+      "[ENTITY_EMAIL_2]": "tomasz.rzepka@pixelcraft.studio",
+      "[ENTITY_persName_2]": "Tomasz Rzepka",
+      "[ENTITY_EMAIL_3]": "michal.boruta@playmetrics.io",
+      "[ENTITY_persName_3]": "Michał Boruta"
     }
   }
 ]

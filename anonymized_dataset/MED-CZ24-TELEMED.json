@@ -1,19 +1,23 @@
 [
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "dr [ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_4] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "dr [ENTITY_persName_3] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-02-14T08:55:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "MediLine – zakres wizyt telemedycznych (MVP)",
-    "content_anonymized": "Dzień dobry,\npropozycja na MVP:\n\n- typy wizyt:\n  - konsultacje kontrolne (internista),\n  - przedłużenie recepty,\n  - omówienie wyników badań,\n  - pierwszorazowe konsultacje dietetyczne.\n\n- proces:\n  - rejestracja online,\n  - płatność online,\n  - automatyczne wystawienie e-recepty / e-skierowania po zakończeniu wizyty (na podstawie notatki lekarza).\n\nCzy na tym etapie możemy założyć automatyzację recept/skierowań?\n\nPozdrawiam,\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Manager | MediLine.cloud",
+    "topic": "MediLine – zakres wizyt telemedycznych (MVP)",
+    "content": "Dzień dobry,\npropozycja na MVP:\n\n- typy wizyt:\n  - konsultacje kontrolne (internista),\n  - przedłużenie recepty,\n  - omówienie wyników badań,\n  - pierwszorazowe konsultacje dietetyczne.\n\n- proces:\n  - rejestracja online,\n  - płatność online,\n  - automatyczne wystawienie e-recepty / e-skierowania po zakończeniu wizyty (na podstawie notatki lekarza).\n\nCzy na tym etapie możemy założyć automatyzację recept/skierowań?\n\nPozdrawiam,\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Manager | MediLine.cloud",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "rejestracja@centrum-zdrowia24.pl",
       "[ENTITY_persName_1]": "Adam Łojek",
-      "[ENTITY_persName_2]": "Adam"
+      "[ENTITY_persName_2]": "Adam",
+      "[ENTITY_EMAIL_1]": "rejestracja@centrum-zdrowia24.pl",
+      "[ENTITY_EMAIL_2]": "anna.ptak@centrum-zdrowia24.pl",
+      "[ENTITY_persName_3]": "Anna Ptak",
+      "[ENTITY_EMAIL_3]": "adam.lojek@mediline.cloud",
+      "[ENTITY_persName_4]": "Adam Łojek"
     }
   }
 ]

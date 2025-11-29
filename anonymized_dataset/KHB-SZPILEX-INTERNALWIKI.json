@@ -1,51 +1,58 @@
 [
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
+    "from": "[ENTITY_persName_3] <[ENTITY_EMAIL_2]>",
+    "to": [
       "[ENTITY_EMAIL_1]"
     ],
     "date": "2025-03-06T09:00:00",
-    "CC_anonymized": null,
-    "topic_anonymized": "KnowledgeHub – struktura przestrzeni i uprawnienia (draft)",
-    "content_anonymized": "Cześć,\npropozycja struktury:\n\n- przestrzenie:\n  - ENG,\n  - PRODUCT,\n  - SALES,\n  - CS,\n  - HR,\n  - FINANCE.\n\n- domyślne zasady:\n  - każdy ma dostęp \"read\" do wszystkich przestrzeni,\n  - edycja tylko w ramach własnego działu.\n\nChcemy ułatwić cross-funkcyjną współpracę, stąd szeroki dostęp.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nInternal Tools Lead | SZPILEX.ai",
+    "CC": null,
+    "topic": "KnowledgeHub – struktura przestrzeni i uprawnienia (draft)",
+    "content": "Cześć,\npropozycja struktury:\n\n- przestrzenie:\n  - ENG,\n  - PRODUCT,\n  - SALES,\n  - CS,\n  - HR,\n  - FINANCE.\n\n- domyślne zasady:\n  - każdy ma dostęp \"read\" do wszystkich przestrzeni,\n  - edycja tylko w ramach własnego działu.\n\nChcemy ułatwić cross-funkcyjną współpracę, stąd szeroki dostęp.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nInternal Tools Lead | SZPILEX.ai",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "leadership@szpilex.ai",
       "[ENTITY_persName_1]": "Piotr Rudnicki",
-      "[ENTITY_persName_2]": "Piotr"
+      "[ENTITY_persName_2]": "Piotr",
+      "[ENTITY_EMAIL_1]": "leadership@szpilex.ai",
+      "[ENTITY_EMAIL_2]": "piotr.rudnicki@szpilex.ai",
+      "[ENTITY_persName_3]": "Piotr Rudnicki"
     }
   },
   {
-    "from_anonymized": "CFO SZPILEX.ai <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "CFO SZPILEX.ai <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-03-06T09:35:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "KnowledgeHub – struktura przestrzeni i uprawnienia (draft)",
-    "content_anonymized": "Cześć,\nogólnie kierunek mi się podoba, ale:\n\n- FINANCE:\n  - nie może być \"read for all\",\n  - część dokumentów (budżety, prognozy) jest wrażliwa.\n\nProponuję:\n- FINANCE:\n  - domyślnie tylko dla zespołu finansów + zarządu,\n  - reszta firmy widzi tylko kilka \"publicznych\" stron (np. polityka rozliczeń delegacji).\n\n[ENTITY_orgName_1]",
+    "topic": "KnowledgeHub – struktura przestrzeni i uprawnienia (draft)",
+    "content": "Cześć,\nogólnie kierunek mi się podoba, ale:\n\n- FINANCE:\n  - nie może być \"read for all\",\n  - część dokumentów (budżety, prognozy) jest wrażliwa.\n\nProponuję:\n- FINANCE:\n  - domyślnie tylko dla zespołu finansów + zarządu,\n  - reszta firmy widzi tylko kilka \"publicznych\" stron (np. polityka rozliczeń delegacji).\n\n[ENTITY_orgName_1]",
     "anonymization_map": {
+      "[ENTITY_orgName_1]": "CFO",
       "[ENTITY_EMAIL_1]": "leadership@szpilex.ai",
+      "[ENTITY_EMAIL_2]": "piotr.rudnicki@szpilex.ai",
       "[ENTITY_persName_1]": "Piotr Rudnicki",
-      "[ENTITY_orgName_1]": "CFO"
+      "[ENTITY_EMAIL_3]": "cfo@szpilex.ai"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "CFO SZPILEX.ai <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_2] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "CFO SZPILEX.ai <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-03-06T10:05:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "KnowledgeHub – struktura przestrzeni i uprawnienia (draft)",
-    "content_anonymized": "Zgoda, doprecyzowuję:\n\n- ENG/PRODUCT/SALES/CS/HR:\n  - \"read for all\" jak w pierwotnej propozycji,\n- FINANCE:\n  - dwie strefy:\n    - FINANCE-PUBLIC (polityki, instrukcje) – dostęp dla wszystkich,\n    - FINANCE-[ENTITY_orgName_1] (budżety, prognozy) – tylko finanse + zarząd.\n\nCzyli zawężamy \"pełną\" transparentność tylko tam, gdzie faktycznie nie ma ryzyka.\n\n[ENTITY_persName_1]",
+    "topic": "KnowledgeHub – struktura przestrzeni i uprawnienia (draft)",
+    "content": "Zgoda, doprecyzowuję:\n\n- ENG/PRODUCT/SALES/CS/HR:\n  - \"read for all\" jak w pierwotnej propozycji,\n- FINANCE:\n  - dwie strefy:\n    - FINANCE-PUBLIC (polityki, instrukcje) – dostęp dla wszystkich,\n    - FINANCE-[ENTITY_orgName_1] (budżety, prognozy) – tylko finanse + zarząd.\n\nCzyli zawężamy \"pełną\" transparentność tylko tam, gdzie faktycznie nie ma ryzyka.\n\n[ENTITY_persName_1]",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "leadership@szpilex.ai",
       "[ENTITY_persName_1]": "Piotr",
-      "[ENTITY_orgName_1]": "PRIVATE"
+      "[ENTITY_orgName_1]": "PRIVATE",
+      "[ENTITY_EMAIL_1]": "leadership@szpilex.ai",
+      "[ENTITY_EMAIL_2]": "cfo@szpilex.ai",
+      "[ENTITY_EMAIL_3]": "piotr.rudnicki@szpilex.ai",
+      "[ENTITY_persName_2]": "Piotr Rudnicki"
     }
   }
 ]

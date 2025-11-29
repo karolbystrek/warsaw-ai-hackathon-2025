@@ -1,51 +1,63 @@
 [
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "dr hab. [ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_4] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "dr hab. [ENTITY_persName_3] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-03-04T09:05:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "CampusLearn – zapisy na kursy i limity miejsc (MVP)",
-    "content_anonymized": "Dzień dobry,\npropozycja logiki zapisów w CampusLearn:\n\n- student może:\n  - zapisać się na kurs, jeśli są wolne miejsca,\n  - zapisać się na listę rezerwową, jeśli limit jest osiągnięty.\n\n- limity:\n  - 30 osób na ćwiczenia,\n  - 120 osób na wykład (bez listy rezerwowej – kto pierwszy, ten lepszy).\n\n- przepisywanie:\n  - system automatycznie przepisuje osoby z listy rezerwowej na kurs zwolniony przez innych (wg kolejności zgłoszeń).\n\nCzy możemy traktować to jako punkt wyjścia?\n\nPozdrawiam,\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Manager | CampusLearn.io\nDział: Higher Ed Solutions",
+    "topic": "CampusLearn – zapisy na kursy i limity miejsc (MVP)",
+    "content": "Dzień dobry,\npropozycja logiki zapisów w CampusLearn:\n\n- student może:\n  - zapisać się na kurs, jeśli są wolne miejsca,\n  - zapisać się na listę rezerwową, jeśli limit jest osiągnięty.\n\n- limity:\n  - 30 osób na ćwiczenia,\n  - 120 osób na wykład (bez listy rezerwowej – kto pierwszy, ten lepszy).\n\n- przepisywanie:\n  - system automatycznie przepisuje osoby z listy rezerwowej na kurs zwolniony przez innych (wg kolejności zgłoszeń).\n\nCzy możemy traktować to jako punkt wyjścia?\n\nPozdrawiam,\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Manager | CampusLearn.io\nDział: Higher Ed Solutions",
     "anonymization_map": {
-      "[ENTITY_EMAIL_1]": "dziekanat@uniwersytet-alpha.edu",
       "[ENTITY_persName_1]": "Paweł Zięba",
-      "[ENTITY_persName_2]": "Paweł"
+      "[ENTITY_persName_2]": "Paweł",
+      "[ENTITY_EMAIL_1]": "dziekanat@uniwersytet-alpha.edu",
+      "[ENTITY_EMAIL_2]": "marta.chmiel@uniwersytet-alpha.edu",
+      "[ENTITY_persName_3]": "Marta Chmiel",
+      "[ENTITY_EMAIL_3]": "pawel.zieba@campuslearn.io",
+      "[ENTITY_persName_4]": "Paweł Zięba"
     }
   },
   {
-    "from_anonymized": "dr hab. [ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "dr hab. [ENTITY_persName_3] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_2] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-03-04T09:48:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "CampusLearn – zapisy na kursy i limity miejsc (MVP)",
-    "content_anonymized": "Dzień dobry,\ndziękuję za propozycję.\n\nZgłaszam dwie uwagi:\n- wykład:\n  - mimo wszystko chcielibyśmy mieć miękki limit (np. 150 miejsc),\n  - z doświadczenia wiemy, że przy braku limitu na egzaminie pojawia się znacznie więcej osób niż w semestrze.\n\n- automatyczne przepisywanie:\n  - proszę o możliwość wyłączenia tej funkcji na poziomie przedmiotu,\n  - niekiedy prowadzący wolą o tym decydować ręcznie (np. przy kursach specjalistycznych).\n\n[ENTITY_persName_1]",
+    "topic": "CampusLearn – zapisy na kursy i limity miejsc (MVP)",
+    "content": "Dzień dobry,\ndziękuję za propozycję.\n\nZgłaszam dwie uwagi:\n- wykład:\n  - mimo wszystko chcielibyśmy mieć miękki limit (np. 150 miejsc),\n  - z doświadczenia wiemy, że przy braku limitu na egzaminie pojawia się znacznie więcej osób niż w semestrze.\n\n- automatyczne przepisywanie:\n  - proszę o możliwość wyłączenia tej funkcji na poziomie przedmiotu,\n  - niekiedy prowadzący wolą o tym decydować ręcznie (np. przy kursach specjalistycznych).\n\n[ENTITY_persName_1]",
     "anonymization_map": {
+      "[ENTITY_persName_1]": "Marta Chmiel",
       "[ENTITY_EMAIL_1]": "dziekanat@uniwersytet-alpha.edu",
-      "[ENTITY_persName_1]": "Marta Chmiel"
+      "[ENTITY_EMAIL_2]": "pawel.zieba@campuslearn.io",
+      "[ENTITY_persName_2]": "Paweł Zięba",
+      "[ENTITY_EMAIL_3]": "marta.chmiel@uniwersytet-alpha.edu",
+      "[ENTITY_persName_3]": "Marta Chmiel"
     }
   },
   {
-    "from_anonymized": "[ENTITY_persName_1] <[ENTITY_EMAIL_1]>",
-    "to_anonymized": [
-      "dr hab. [ENTITY_persName_1] <[ENTITY_EMAIL_1]>"
+    "from": "[ENTITY_persName_3] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "dr hab. [ENTITY_persName_2] <[ENTITY_EMAIL_2]>"
     ],
     "date": "2025-03-04T10:22:00",
-    "CC_anonymized": [
+    "CC": [
       "[ENTITY_EMAIL_1]"
     ],
-    "topic_anonymized": "CampusLearn – zapisy na kursy i limity miejsc (MVP)",
-    "content_anonymized": "Dziękuję, doprecyzowuję:\n\n- limity:\n  - ćwiczenia: twardy limit 30,\n  - wykład: domyślny limit 120, z możliwością zwiększenia do 150 przez dziekanat.\n\n- lista rezerwowa:\n  - automatyczne przepisywanie można wyłączyć per przedmiot,\n  - wówczas prowadzący dostaje tylko listę oczekujących.\n\nCzyli zamiast \"sztywnego\" braku limitu na wykładach wracamy do modelu z limitem, ale elastycznym.\n\n[ENTITY_persName_1]",
+    "topic": "CampusLearn – zapisy na kursy i limity miejsc (MVP)",
+    "content": "Dziękuję, doprecyzowuję:\n\n- limity:\n  - ćwiczenia: twardy limit 30,\n  - wykład: domyślny limit 120, z możliwością zwiększenia do 150 przez dziekanat.\n\n- lista rezerwowa:\n  - automatyczne przepisywanie można wyłączyć per przedmiot,\n  - wówczas prowadzący dostaje tylko listę oczekujących.\n\nCzyli zamiast \"sztywnego\" braku limitu na wykładach wracamy do modelu z limitem, ale elastycznym.\n\n[ENTITY_persName_1]",
     "anonymization_map": {
+      "[ENTITY_persName_1]": "Paweł",
       "[ENTITY_EMAIL_1]": "dziekanat@uniwersytet-alpha.edu",
-      "[ENTITY_persName_1]": "Paweł"
+      "[ENTITY_EMAIL_2]": "marta.chmiel@uniwersytet-alpha.edu",
+      "[ENTITY_persName_2]": "Marta Chmiel",
+      "[ENTITY_EMAIL_3]": "pawel.zieba@campuslearn.io",
+      "[ENTITY_persName_3]": "Paweł Zięba"
     }
   }
 ]
