@@ -1,0 +1,31 @@
+{
+  "source_file": "RAG-LOGISTYKA-MAGAZYN.json",
+  "metadata": {
+    "summary": "Dyskusja dotyczy zakresu dokumentów magazynowych do indeksowania w systemie RAG dla operacji magazynowych.",
+    "client_name": "SZPILEX.ai",
+    "project_name": "RAG Logistics",
+    "category": "Wymagania",
+    "participants": [
+      "Michał Rataj",
+      "Agnieszka Sokołowska",
+      "Krzysztof Baran"
+    ],
+    "is_new_project": true,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Nie indeksować cenników usług logistycznych, indywidualnych SLA oraz raportów z audytów BHP.",
+        "by": "Agnieszka Sokołowska",
+        "date": "2025-02-14T09:52:00"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Indeksowanie instrukcji przyjęcia towaru, procedur kompletacji i pakowania, zasad inwentaryzacji, instrukcji BHP, schematów oznaczeń stref, instrukcji obsługi wózków widłowych, zasad pracy w strefach wysokiego składowania, procedur 'peak season'."
+    ]
+  },
+  "original_data": {
+    "subject": "RAG Logistyka – zakres dokumentów magazynowych",
+    "context": "[Michał Rataj - 2025-02-14T09:00:00]: Cześć,\ndla RAG-a wspierającego operacje magazynowe proponuję indeksować:\n- instrukcje przyjęcia towaru (Inbound),\n- procedury kompletacji i pakowania (Picking/Packing),\n- zasady inwentaryzacji,\n- instrukcje BHP na magazynie,\n- schematy oznaczeń stref (A/B/C, strefy chłodnicze, ADR itd.).\n\nCzy są jakieś dokumenty, których nie powinniśmy indeksować (np. specyficzne umowy z operatorami, cenniki)?\n\nMichał\n\n--\nMichał Rataj\nSolution Architect – Logistics | SZPILEX.ai\n\n[Agnieszka Sokołowska - 2025-02-14T09:52:00]: Cześć,\nnie indeksujcie:\n- cenników usług logistycznych,\n- indywidualnych SLA dla kluczowych klientów,\n- raportów z audytów BHP.\n\nNatomiast ważne, żeby w indeksie były:\n- instrukcje obsługi wózków widłowych,\n- zasady pracy w strefach wysokiego składowania,\n- procedury przy \"peak season\" (Q4).\n\nRAG ma pomagać brygadzistom i pracownikom zmianowym w szybkim znalezieniu odpowiedzi na konkretne sytuacje operacyjne.\n\nAgnieszka\n\n[Krzysztof Baran - 2025-02-14T10:30:00]: Dodałbym:\n- mapy magazynu z oznaczeniem stref,\n- template'y check-list przed rozpoczęciem zmiany,\n- procedury postępowania przy awarii skanera/kolektora danych.\n\nRyzyko: jeśli RAG poda starą wersję procedury, możemy mieć problem przy kontroli. Musimy zadbać o aktualność i wersjonowanie.\n\nKrzysztof\n\n"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "source_file": "GNT-GRANTS.json",
+  "metadata": {
+    "summary": "Opracowano propozycję MVP dla systemu GrantFlow do automatycznego scoringu wniosków grantowych z zastrzeżeniem, aby system jedynie wspierał, a nie zastępował decyzje ludzkie.",
+    "client_name": "GrantFlow.org",
+    "project_name": "GrantFlow Scoring System",
+    "category": "Produkty i Usługi",
+    "participants": [
+      "Marta Celińska",
+      "Jan Kurek",
+      "Anna Błońska"
+    ],
+    "is_new_project": true,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Aktualizacja założeń scoringu, aby służył jedynie do sortowania i wspierania komisji bez automatycznego odrzucania wniosków.",
+        "by": "Marta Celińska",
+        "date": "2025-03-05T11:10:00"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Scoring jako pomoc przy priorytetyzacji bez automatycznych odrzuceń.",
+      "Transparentność wyników scoringu z możliwością wyjaśnienia niskich wyników."
+    ]
+  },
+  "original_data": {
+    "subject": "GrantFlow – automatyczny scoring wniosków (propozycja MVP)",
+    "context": "[Marta Celińska - 2025-03-05T09:10:00]: Cześć Jan,\nwstępna propozycja:\n\n1. Kryteria automatycznego scoringu:\n   - zgodność z obszarami programowymi (0–30 pkt),\n   - budżet w ramach limitów (0–20 pkt),\n   - doświadczenie organizacji (0–20 pkt),\n   - wpływ społeczny opisany we wniosku (0–30 pkt – analiza tekstu).\n\n2. Wykorzystanie:\n   - system sortuje wnioski wg wyniku,\n   - wnioski poniżej 40/100 trafiają od razu do puli \"do odrzucenia\".\n\nZdaję sobie sprawę, że to dość agresywne cięcie, ale przy 2 000+ wniosków rocznie może uratować sporo czasu.\n\nDaj znać, czy taka automatyzacja jest dla Was akceptowalna.\n\nMarta\n\n--\nMarta Celińska\nProduct Manager | GrantFlow.org\nDział: Non-profit Solutions\n\n[Jan Kurek - 2025-03-05T10:02:00]: Cześć,\nautomatyzacja – tak, ale:\n\n- nie możemy mieć sytuacji, że algorytm \"wyrzuca\" wnioski bez ludzkiego wglądu,\n- część małych organizacji gorzej \"sprzedaje się\" w tekście, a robi świetną robotę lokalnie.\n\nChciałbym:\n- scoring jako pomoc przy priorytetyzacji,\n- ale zero automatycznych odrzuceń.\n\nJan\n\n--\nJan Kurek\nKoordynator Programów Grantowych\nFundacja Otwarte Dłonie\n\n[Anna Błońska - 2025-03-05T10:25:00]: Dodam:\n- z perspektywy transparentności ważne jest, żeby:\n  - dało się wyjaśnić, czemu dany wniosek ma niski wynik,\n  - członkowie komisji widzieli, które kryteria \"zaniżyły\" punkty.\n\nProszę, żeby scoring był jawny i łatwy do wytłumaczenia.\n\nAnna\n\n--\nAnna Błońska\nCzłonkini Komisji Grantowej\nFundacja Otwarte Dłonie\n\n[Marta Celińska - 2025-03-05T11:10:00]: Dzięki za szybki feedback.\n\nAktualizuję założenia:\n- scoring:\n  - służy TYLKO do sortowania i podpowiedzi,\n  - żaden wniosek nie jest automatycznie odrzucany,\n- UI:\n  - dla każdego wniosku pokazujemy rozbicie na kryteria (ile punktów za co),\n  - zawsze widoczny jest komunikat \"Decyzja należy do komisji, scoring ma charakter pomocniczy\".\n\nCzyli wracamy do mniej \"ostrej\" wersji, ale z zachowaniem korzyści z automatyki.\n\nMarta\n\n"
+  }
+}

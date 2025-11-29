@@ -1,0 +1,31 @@
+{
+  "source_file": "RAGDOC-ALPHACLOUD-SECURITY-REVIEW-CZ2.json",
+  "metadata": {
+    "summary": "Omówienie wymagań bezpieczeństwa dla RAG Docs przed wdrożeniem Confluence, z uwzględnieniem redakcji PII, audytu i pilotażowych ograniczeń dla przestrzeni.",
+    "client_name": "AlphaCloud",
+    "project_name": "RAG Docs",
+    "category": "Wymagania",
+    "participants": [
+      "Katarzyna Pawlak"
+    ],
+    "is_new_project": false,
+    "deadlines": [],
+    "decisions": [],
+    "tasks": [
+      {
+        "task": "Generate weekly report with space_key and number of documents",
+        "owner": null,
+        "due": null,
+        "status": null
+      }
+    ],
+    "client_requirements": [
+      "Central deny-list on the platform side",
+      "Automatic report detailing what is indexed (space → number of documents/words)"
+    ]
+  },
+  "original_data": {
+    "subject": "RAG Docs – wymagania security przed włączeniem Confluence",
+    "context": "[Katarzyna Pawlak - 2025-04-18T11:05:00]: Cześć,\n\nstan na dziś:\n\n1) Redaction:\n   - mamy post-processing PII na wyjściu (maskowanie maili, domen, nazw własnych),\n   - dodatkowo:\n     - pipeline ingestion dla Confluence ma krok “pre-index redaction”:\n       - regex na domeny klientów,\n       - heurystyki na logi (wzorce typu “ERROR at ...”),\n   - NIE usuwamy jeszcze całych paragrafów, tylko maskujemy fragmenty.\n\n2) Scope:\n   - mamy pole SourceType (DOCS / ZENDESK / CONFLUENCE),\n   - dodatkowo w metadata:\n     - space_key, space_name,\n   - w configu klienta możemy zdefiniować listę:\n     - allowed_space_keys + optional deny_list (np. HR, LEGAL).\n\n3) Audyt:\n   - w rag_query_log dopiszemy:\n     - kolumnę top_k_sources JSONB,\n     - np. [\"CONFLUENCE:ENG_GUIDES\", \"DOCS:PUBLIC\"].\n\nTo, czego brakuje:\n- centralnej deny-list po stronie platformy (obecnie config jest na poziomie klienta),\n- automatycznego raportu “co dokładnie indeksujemy” (space → liczba dokumentów / słów).\n\nPropozycja:\n- dla pilota z Confluence:\n  - ograniczamy się do 2–3 “bezpiecznych” przestrzeni (np. “Customer Guides – Anonimized”),\n  - co tydzień generujemy raport z listą space_key + liczba dokumentów.\n\nJeśli taki setup jest do zaakceptowania jako krok pośredni,\nmożemy ruszyć z PoC i zebrać realne dane przed szerszym roll-outem.\n\nKasia\n\n--\nKatarzyna Pawlak\nProgram Manager | SZPILEX.ai\n\n"
+  }
+}

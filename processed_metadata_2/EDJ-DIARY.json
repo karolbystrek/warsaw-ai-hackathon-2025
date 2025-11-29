@@ -1,0 +1,36 @@
+{
+  "source_file": "EDJ-DIARY.json",
+  "metadata": {
+    "summary": "Ustalono zakres funkcji MVP dla systemu EdClass z uwzględnieniem roboczych i opublikowanych statusów ocen i uwag.",
+    "client_name": "EdClass.pl",
+    "project_name": "EdClass Development",
+    "category": "Wymagania",
+    "participants": [
+      "Monika Góra",
+      "dyrektor@lo-kopernik.edu.pl"
+    ],
+    "is_new_project": true,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Oceny i uwagi będą miały dwa statusy: robocza i opublikowana, co oznacza, że rodzice zobaczą tylko te opublikowane.",
+        "by": "Monika Góra",
+        "date": "2025-02-01"
+      },
+      {
+        "decision": "Domyślne dodawanie ocen i uwag jako robocze z możliwością decyzji o publikacji przez nauczyciela.",
+        "by": "Monika Góra",
+        "date": "2025-02-01"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Transparentność ocen i uwag dla rodziców z możliwością roboczego dodawania przez nauczycieli",
+      "Implementacja statusów robocza/opublikowana dla ocen i uwag"
+    ]
+  },
+  "original_data": {
+    "subject": "EdClass – zakres funkcji na start",
+    "context": "[Monika Góra - 2025-02-01T09:05:00]: Dzień dobry,\npropozycja zakresu MVP:\n\n- moduły:\n  - wpisywanie ocen (wagi, średnie),\n  - frekwencja (obecność/nieobecność/spóźnienie),\n  - uwagi pozytywne i negatywne,\n  - dostęp rodziców do podglądu wszystkiego w czasie rzeczywistym.\n\nDodatkowo:\n- prosty moduł wiadomości nauczyciel–rodzic.\n\nCzy możemy założyć pełną transparentność ocen/uwag dla rodziców od razu po wpisaniu?\n\nMonika\n\n--\nMonika Góra\nProduct Manager | EdClass.pl\n\n[dyrektor@lo-kopernik.edu.pl - 2025-02-01T09:48:00]: Dzień dobry,\nogólnie zgoda, ale:\n\n- część nauczycieli sygnalizuje, że:\n  - chciałaby mieć możliwość \"roboczego\" wpisania oceny, zanim pokaże ją uczniowi/rodzicowi,\n  - podobnie z uwagami – czasem wymagają konsultacji z wychowawcą.\n\nPropozycja:\n- status oceny/uwagi: robocza / opublikowana,\n- rodzice widzą tylko opublikowane.\n\nDyrektor\n\n[Monika Góra - 2025-02-01T10:20:00]: Dobrze, czyli:\n\n- MVP:\n  - oceny i uwagi z dwoma statusami (robocza/opublikowana),\n  - rodzice widzą tylko opublikowane,\n- domyślne zachowanie:\n  - ocena dodana jako robocza, nauczyciel decyduje o publikacji.\n\nCzyli cofamy się z pełnej \"real-time\" transparentności, ale dajemy nauczycielom bufor bezpieczeństwa.\n\nMonika\n\n"
+  }
+}

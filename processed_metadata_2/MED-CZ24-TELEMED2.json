@@ -1,0 +1,30 @@
+{
+  "source_file": "MED-CZ24-TELEMED2.json",
+  "metadata": {
+    "summary": "Omawiano zakres automatyzacji wystawiania e-recept i e-skierowań w projekcie MediLine Telemedyczny MVP.",
+    "client_name": "MediLine.cloud",
+    "project_name": "MediLine Telemedyczny MVP",
+    "category": "Wymagania",
+    "participants": [
+      "dr Anna Ptak",
+      "Adam Łojek"
+    ],
+    "is_new_project": false,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Nie automatyzować wystawiania recept na bazie notatek, lekarze muszą zatwierdzić ręcznie.",
+        "by": "dr Anna Ptak",
+        "date": "2025-02-14T09:30:00"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Pozostawić generowanie e-recepty/e-skierowania jako akcję po stronie lekarza (przycisk)."
+    ]
+  },
+  "original_data": {
+    "subject": "MediLine – zakres wizyt telemedycznych (MVP)",
+    "context": "[dr Anna Ptak - 2025-02-14T09:30:00]: Dzień dobry,\nco do typów wizyt – zgoda.\n\nNatomiast:\n- nie chcemy automatycznego wystawiania recept na bazie samych notatek,\n- lekarze i tak muszą to świadomie kliknąć.\n\nProszę:\n- zostawić generowanie e-recepty/e-skierowania jako akcję po stronie lekarza (przycisk),\n- dopiero wtedy dane trafiają do P1.\n\nAnna Ptak\n\n[Adam Łojek - 2025-02-14T10:05:00]: Rozumiem, cofamy więc automatyzację o jeden krok:\n\n- system:\n  - podpowiada lekarzowi dane pacjenta i historię leków,\n  - proponuje szkic recepty na podstawie szablonu wizyty,\n- lekarz:\n  - musi ręcznie zatwierdzić wystawienie (lub poprawić).\n\nW praktyce:\n- wracamy do bardziej \"manualnego\" modelu,\n- ale nadal skracamy czas wypisywania dokumentów.\n\nAdam\n\n"
+  }
+}

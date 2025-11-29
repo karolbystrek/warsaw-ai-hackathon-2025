@@ -1,0 +1,26 @@
+{
+  "source_file": "BIEG-CHARYTATYWNY.json",
+  "metadata": {
+    "summary": "Organizacja firmowej drużyny na bieg charytatywny dla dzieci z domów dziecka.",
+    "client_name": "Internal",
+    "project_name": "Internal Events",
+    "category": "Charity & CSR",
+    "participants": [
+      "CSR Committee SZPILEX.ai"
+    ],
+    "is_new_project": false,
+    "deadlines": [
+      {
+        "date": "2025-04-25",
+        "description": "Deadline for registrations to participate in the charity run."
+      }
+    ],
+    "decisions": [],
+    "tasks": [],
+    "client_requirements": []
+  },
+  "original_data": {
+    "subject": "Bez tematu",
+    "context": "[CSR Committee SZPILEX.ai - 2025-04-06T13:40:00]: Cześć,\n\nzbieramy zapisy do firmowej drużyny na:\n\nBieg Charytatywny “IT Run for Kids”\nData: 2025-05-11 (niedziela)\nDystans: 5 km (bieg) + 5 km (marsz nordic walking)\nMiejsce: Warszawa, okolice PGE Narodowego\n\nCel:\n- wsparcie fundacji finansującej zajęcia z programowania dla dzieci z domów dziecka.\n\nSzczegóły:\n- opłatę startową pokrywa firma,\n- uczestnicy dostaną:\n  - koszulkę techniczną z logo SZPILEX.ai,\n  - pakiet startowy od organizatorów.\n\nZapisy:\n- do 2025-04-25,\n- formularz w intranecie → kafelek “IT Run for Kids”.\n\nZapraszamy zarówno biegaczy, jak i osoby, które po prostu chcą przejść dystans spacerem :)\n\nCSR Committee\nSZPILEX.ai\n\n"
+  }
+}

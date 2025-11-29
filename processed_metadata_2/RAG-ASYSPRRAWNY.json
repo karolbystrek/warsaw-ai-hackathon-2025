@@ -1,0 +1,32 @@
+{
+  "source_file": "RAG-ASYSPRRAWNY.json",
+  "metadata": {
+    "summary": "Dyskusja na temat zakresu dokumentów i encji do ekstrakcji dla wewnętrznego asystenta RAG w dziale prawnym SZPILEX.ai.",
+    "client_name": "SZPILEX.ai",
+    "project_name": "RAG Legal",
+    "category": "Wymagania",
+    "participants": [
+      "Anna Nowicka",
+      "Magdalena Kowalska"
+    ],
+    "is_new_project": true,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Indeksować tylko wzory umów, zatwierdzone playbooki negocjacyjne i checklisty legal, nie podpisane umowy klientów.",
+        "by": "Magdalena Kowalska",
+        "date": "2025-02-15T11:03:00"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Indeksować wzory umów ramowych, NDA (PL/EN), standardowe klauzule RODO, instrukcje do DPIA.",
+      "Stworzyć propozycję encji do ekstrakcji: PartyName, Jurisdiction, LiabilityCap, SLA_Level, DataCategory, DPA_Required, TerminationNoticePeriod, AutoRenewal, GoverningLaw.",
+      "Dodanie tagów oznaczających poziom ryzyka klauzul: standard / red_flag / negotiable."
+    ]
+  },
+  "original_data": {
+    "subject": "RAG Legal – zakres dokumentów",
+    "context": "[Anna Nowicka - 2025-02-15T09:40:00]: Cześć,\ntworzymy wewnętrznego asystenta RAG dla działu prawnego. Zakres:\n- wzory umów ramowych z klientami,\n- NDA (PL/EN),\n- standardowe klauzule RODO,\n- instrukcje do DPIA.\n\nCzy możemy indeksować również podpisane umowy klientów, czy ograniczamy się do wzorów?\n\nAnna\n\n--\nAnna Nowicka\nProduct Manager – Legal Tech | SZPILEX.ai\n\n[Magdalena Kowalska - 2025-02-15T11:03:00]: Aniu,\nna start indeksujmy tylko:\n- wzory umów,\n- zatwierdzone \"playbooki negocjacyjne\",\n- checklisty legal.\n\nPodpisane umowy klientów NIE (ryzyko poufności + złożoność). RAG ma pomagać w:\n- podsuwaniu propozycji klauzul,\n- wskazywaniu standardu vs propozycji klienta.\n\nMagda\n\n--\nMagdalena Kowalska\nSenior Legal Counsel | SZPILEX.ai\n\n[Anna Nowicka - 2025-02-15T13:22:00]: Cześć,\npropozycja encji do ekstrakcji:\n- PartyName, Jurisdiction, LiabilityCap, SLA_Level,\n- DataCategory (zwykłe / wrażliwe),\n- DPA_Required (true/false).\n\nTe encje będziemy wykorzystywać do szybkiego porównywania wzorca z propozycją klienta. Czy coś jeszcze jest dla Was krytyczne?\n\nAnna\n\n[Magdalena Kowalska - 2025-02-15T14:55:00]: Dodałabym:\n- TerminationNoticePeriod,\n- AutoRenewal (yes/no),\n- GoverningLaw.\n\nZ punktu widzenia ryzyka ważne jest też oznaczanie klauzul jako: standard / czerwone flagi / do negocjacji – nawet prostym tagiem.\n\nMagda\n\n--\nMagdalena Kowalska\nSenior Legal Counsel | SZPILEX.ai\n\n[Anna Nowicka - 2025-02-16T09:10:00]: Podsumowanie:\n- zakres: wzory umów, playbooki negocjacyjne, checklisty, bez podpisanych umów,\n- encje: PartyName, Jurisdiction, LiabilityCap, SLA_Level, DataCategory, DPA_Required, TerminationNoticePeriod, AutoRenewal, GoverningLaw,\n- dodatkowe tagi: clause_risk_level (standard / red_flag / negotiable).\n\nRyzyko: błędne oznaczenie klauzuli → konieczny manualny przegląd na etapie pilota.\n\nAnna\n\n"
+  }
+}

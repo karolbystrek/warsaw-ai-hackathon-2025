@@ -1,0 +1,33 @@
+{
+  "source_file": "CBT-RETURNS.json",
+  "metadata": {
+    "summary": "Dyskusja dotycząca inicjatywy MVP dla chatbota obsługującego zwroty, z uwzględnieniem kategorii produktów.",
+    "client_name": "SZPILEX.ai",
+    "project_name": "Chatbot Automatyzacja Zwrotów",
+    "category": "Projekty Klienckie",
+    "participants": [
+      "Kamila Olesiuk",
+      "Marek Szatan"
+    ],
+    "is_new_project": true,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Doprecyzowanie MVP dla chatbota, obejmujące automatyczną akceptację zwrotów dla kategorii standardowych z wykluczeniem higieny, butów premium i kolekcji kapsułowych.",
+        "by": "Kamila Olesiuk",
+        "date": "2025-03-02T10:25:00"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Chatbot ma przyjmować zgłoszenia zwrotu i automatycznie je akceptować, jeśli mieści się w 30 dniach od dostawy i produkt nie jest z kategorii 'higiena'.",
+      "Automatyczne generowanie etykiety nadawczej.",
+      "Reklamacje przekierowywane do agenta.",
+      "Ręczne zatwierdzanie zwrotów dla butów premium i kolekcji kapsułowych, przynajmniej na początku projektu."
+    ]
+  },
+  "original_data": {
+    "subject": "Chatbot – automatyczna obsługa zwrotów (MVP)",
+    "context": "[Kamila Olesiuk - 2025-03-02T09:08:00]: Cześć Marku,\npierwsza wersja założeń:\n\n- chatbot ma:\n  - przyjmować zgłoszenia zwrotu,\n  - automatycznie je akceptować, jeśli:\n    - mieści się w 30 dniach od dostawy,\n    - produkt nie jest z kategorii \"higiena\",\n  - generować etykietę nadawczą.\n\n- reklamacje:\n  - przekierowujemy do agenta (MVP).\n\nDzięki temu powinniśmy zdjąć z zespołu większość prostych zwrotów.\n\nKamila\n\n--\nKamila Olesiuk\nConversational CX Lead | SZPILEX.ai\n\n[Marek Szatan - 2025-03-02T09:50:00]: Cześć,\nco do zwrotów – super, ale:\n\n- mamy kilka \"trudniejszych\" kategorii:\n  - buty premium,\n  - kolekcje kapsułowe w krótkim dropie,\n- tam chcemy:\n  - ręcznie zatwierdzać zwrot (przynajmniej na początku),\n  - zwłaszcza w okresie tuż po premierze.\n\nCzyli:\n- automatyczna akceptacja tak, ale nie dla wszystkich kategorii.\n\nMarek\n\n[Kamila Olesiuk - 2025-03-02T10:25:00]: OK, doprecyzowuję MVP:\n\n- automatyczna akceptacja:\n  - tylko dla kategorii \"standardowych\",\n  - z wykluczeniem: higiena, buty premium, kolekcje kapsułowe.\n\n- pozostałe:\n  - chatbot zbiera dane i tworzy zgłoszenie,\n  - decyzja po stronie agenta.\n\nCzyli cofamy zakres \"pełnej automatyzacji\" i zostajemy przy częściowym modelu, bezpieczniejszym na start.\n\nKamila\n\n"
+  }
+}

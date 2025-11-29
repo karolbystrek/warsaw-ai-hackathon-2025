@@ -1,0 +1,33 @@
+{
+  "source_file": "REMINDER.json",
+  "metadata": {
+    "summary": "Przypomnienie o uzupełnieniu timesheetów przed zamknięciem rozliczeń projektów w SZPILEX.ai.",
+    "client_name": "SZPILEX.ai",
+    "project_name": "Internal Operations",
+    "category": "Finanse",
+    "participants": [
+      "Controlling & Finance"
+    ],
+    "is_new_project": false,
+    "deadlines": [
+      {
+        "date": "2025-04-30",
+        "description": "Uzupełnienie timesheetów do godz. 12:00"
+      }
+    ],
+    "decisions": [],
+    "tasks": [
+      {
+        "task": "Uzupełnienie timesheetów dla projektów (TelGO, AlphaCloud, inicjatywy wewnętrzne)",
+        "owner": null,
+        "due": "2025-04-30T12:00:00",
+        "status": null
+      }
+    ],
+    "client_requirements": []
+  },
+  "original_data": {
+    "subject": "Bez tematu",
+    "context": "[Controlling & Finance SZPILEX.ai - 2025-04-28T08:00:00]: Cześć,\n\nzbliża się koniec miesiąca,\na tym samym zamknięcie rozliczeń projektów.\n\nProsimy o:\n- uzupełnienie timesheetów (godziny per projekt, m.in. TelGO, AlphaCloud, inicjatywy wewnętrzne),\n- najpóźniej do: 2025-04-30, godz. 12:00.\n\nSystem:\n- standardowo przez portal “Tempo Timesheets” (link w intranecie),\n- pamiętajcie o poprawnym przypisaniu kategorii:\n  - BILLABLE / NON-BILLABLE / INTERNAL.\n\nBrak uzupełnionych timesheetów = opóźnienia w raportach dla zarządu i klientów ;)\n\nZ góry dzięki za ogarnięcie!\nControlling & Finance\n\n"
+  }
+}

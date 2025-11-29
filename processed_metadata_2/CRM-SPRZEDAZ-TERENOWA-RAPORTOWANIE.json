@@ -1,0 +1,26 @@
+{
+  "source_file": "CRM-SPRZEDAZ-TERENOWA-RAPORTOWANIE.json",
+  "metadata": {
+    "summary": "Dyskusja na temat raportów i KPI dla CRM sprzedaży terenowej.",
+    "client_name": "FieldCRM.io",
+    "project_name": "CRM Reporting",
+    "category": "Wymagania",
+    "participants": [
+      "Dorota Maj",
+      "Marta Frączak"
+    ],
+    "is_new_project": true,
+    "deadlines": [],
+    "decisions": [],
+    "tasks": [],
+    "client_requirements": [
+      "podział sprzedaży wg linii produktowych",
+      "wskaźnik cross-sell",
+      "zestawienie wizyt, po których nie powstała żadna szansa"
+    ]
+  },
+  "original_data": {
+    "subject": "CRM terenowy – raporty i wskaźniki",
+    "context": "[Dorota Maj - 2025-03-10T09:05:00]: Cześć,\nprzygotowujemy zakres raportów w CRM dla sprzedaży terenowej.\n\nPropozycje KPI:\n- liczba wizyt / tydzień / handlowiec,\n- konwersja lead → oferta → wygrana,\n- średnia wartość szansy,\n- liczba \"uśpionych\" klientów (brak wizyty > 90 dni).\n\nRaporty:\n- widok dla handlowca (jego liczby),\n- widok dla RSM (zestawienie zespołu),\n- widok dla zarządu (agregaty regionów).\n\nCzy potrzebujecie jeszcze innych perspektyw (np. produktowych)?\n\nDorota\n\n--\nDorota Maj\nProduct Manager | FieldCRM.io\n\n[Marta Frączak - 2025-03-10T09:47:00]: Cześć,\nz mojej strony brakuje:\n\n- podziału sprzedaży wg linii produktowych,\n- wskaźnika \"cross-sell\" (ile produktów sprzedajemy jednemu klientowi),\n- zestawienia wizyt, po których nie powstała żadna szansa.\n\nTo ostatnie jest ważne, żeby zidentyfikować \"wizyty grzecznościowe\" bez efektu.\n\nMarta\n\n"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "source_file": "WMS-CROSSLOG.json",
+  "metadata": {
+    "summary": "Omawiane są założenia dla LogiSoft WMS dotyczące magazynu cross-dock, uwzględniając opcję lokalizacji buforowych dla przesyłek zatrzymanych.",
+    "client_name": "LogiSoft.io",
+    "project_name": "LogiSoft WMS Cross-dock MVP",
+    "category": "Wymagania",
+    "participants": [
+      "Łukasz Rosiak",
+      "Ewelina Kruk"
+    ],
+    "is_new_project": true,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Włączamy opcję 'buffer locations' dla przesyłek zatrzymanych powyżej 24h z osobnym SLA (72h).",
+        "by": "Łukasz Rosiak",
+        "date": "2025-01-29T10:05:00"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Potrzebujemy modelu lokalizacji 'tymczasowych' dla towarów zatrzymanych na 48-72h."
+    ]
+  },
+  "original_data": {
+    "subject": "LogiSoft WMS – założenia dla magazynu cross-dock (MVP)",
+    "context": "[Łukasz Rosiak - 2025-01-29T08:55:00]: Cześć Ewelina,\nzałożenia bazowe:\n\n- magazyn cross-dock:\n  - brak klasycznego składowania na lokacjach,\n  - towar wchodzi, jest sortowany i wychodzi w ciągu 24 h.\n\n- w systemie:\n  - tylko strefy przyjęcia i wysyłki,\n  - statusy przesyłek: ARRIVED, SORTING, LOADED, DEPARTED.\n\nChcemy uniknąć nadmiernej komplikacji lokalizacjami.\n\nŁukasz\n\n--\nŁukasz Rosiak\nProduct Owner | LogiSoft.io\n\n[Ewelina Kruk - 2025-01-29T09:30:00]: To: Łukasz Rosiak <lukasz.rosiak@logisoft.io>\nDW: operacje@speedlogistics.pl\nTemat: LogiSoft WMS – założenia dla magazynu cross-dock (MVP)\n\nCześć,\nw 95% przypadków to prawda,\nale:\n\n- mamy klientów \"project cargo\", gdzie:\n  - towar bywa zatrzymany na 48–72 h (np. czekamy na dokumenty),\n  - musimy wiedzieć gdzie dokładnie stoi.\n\nCzyli:\n- potrzebujemy prostego modelu lokalizacji \"tymczasowych\".\n\nEwelina\n\n[Łukasz Rosiak - 2025-01-29T10:05:00]: Rozumiem, to robimy tak:\n\n- standard:\n  - dalej zakładamy brak składowania, tylko strefy in/out,\n- wyjątek:\n  - włączamy opcję \"buffer locations\" (np. BUFF-01…BUFF-20) dla przesyłek zatrzymanych >24 h,\n  - towar na bufferze ma osobny SLA (72 h).\n\nCzyli nie budujemy pełnego WMS-a lokalizacyjnego, ale dodajemy cienką warstwę dla przypadków specjalnych.\n\nŁukasz\n\n"
+  }
+}

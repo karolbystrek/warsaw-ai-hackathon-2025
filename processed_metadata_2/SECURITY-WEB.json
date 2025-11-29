@@ -1,0 +1,26 @@
+{
+  "source_file": "SECURITY-WEB.json",
+  "metadata": {
+    "summary": "Zespół CloudSec Events organizuje bezpłatną konferencję online Cloud Security Day 2025 dotyczącą bezpieczeństwa w chmurze.",
+    "client_name": "Internal",
+    "project_name": "Knowledge Sharing",
+    "category": "Szkolenia/Eventy",
+    "participants": [
+      "Zespół CloudSec Events"
+    ],
+    "is_new_project": false,
+    "deadlines": [
+      {
+        "date": "2025-05-07",
+        "description": "Cloud Security Day 2025"
+      }
+    ],
+    "decisions": [],
+    "tasks": [],
+    "client_requirements": []
+  },
+  "original_data": {
+    "subject": "Bez tematu",
+    "context": "[CloudSec Events - 2025-04-01T07:45:00]: Szanowni Państwo,\n\nzapraszamy na bezpłatne wydarzenie online:\n\nCloud Security Day 2025\nData: 2025-05-07\nForma: konferencja online (stream + Q&A)\n\nW programie m.in.:\n- zarządzanie tożsamością i dostępem w środowiskach multi-cloud,\n- praktyczne podejścia do data residency w UE,\n- casy z wdrożeń security dla rozwiązań AI (w tym LLM & RAG),\n- panel dyskusyjny z przedstawicielami dostawców chmury.\n\nUdział:\n- bezpłatny, wymagana wcześniejsza rejestracja,\n- możliwość otrzymania certyfikatu uczestnictwa.\n\nZachęcamy do zgłoszenia zespołów security / compliance / architektury.\n\nZ poważaniem,\nZespół CloudSec Events\n\n"
+  }
+}

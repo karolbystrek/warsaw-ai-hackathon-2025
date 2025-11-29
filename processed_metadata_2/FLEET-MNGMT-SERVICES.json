@@ -1,0 +1,31 @@
+{
+  "source_file": "FLEET-MNGMT-SERVICES.json",
+  "metadata": {
+    "summary": "Omówienie modelu przeglądów i alertów serwisowych dla systemu floty oraz dodatkowych wymagań serwisowych.",
+    "client_name": "FleetMind.io",
+    "project_name": "Fleet Management Driver Scoring",
+    "category": "Wymagania",
+    "participants": [
+      "Agata Kowal",
+      "Joanna Baran",
+      "Dział Serwisu Floty"
+    ],
+    "is_new_project": false,
+    "deadlines": [],
+    "decisions": [],
+    "tasks": [],
+    "client_requirements": [
+      "Trzymanie dat ostatnich przeglądów dla pojazdów, przebiegu, typu przeglądu.",
+      "Alerty na zbliżający się przegląd (czasowy i przebiegowy).",
+      "Rejestr zleceń serwisowych z możliwością dołączania faktur/scanów.",
+      "Klasyfikacja zleceń serwisowych i informacja o przyczynie zdarzenia.",
+      "Alerty na nagłe wzorce, np. skok zużycia paliwa.",
+      "Raport pojazdów generujących najwyższe koszty serwisu.",
+      "Oznaczenie pojazdu jako \"kandydat do wymiany\" po przekroczeniu progu kosztów."
+    ]
+  },
+  "original_data": {
+    "subject": "System floty – model przeglądów i alertów serwisowych",
+    "context": "[Agata Kowal - 2025-03-07T08:55:00]: Cześć Joanno,\nmusimy doprecyzować model obsługi serwisu w systemie:\n\nPropozycja:\n- dla każdego pojazdu trzymamy:\n  - datę ostatniego przeglądu,\n  - przebieg przy ostatnim przeglądzie,\n  - typ przeglądu (okresowy, gwarancyjny, dodatkowy),\n- alerty:\n  - zbliżający się przegląd po czasie (np. 30 dni przed terminem),\n  - zbliżający się przegląd po przebiegu (np. 2000 km przed przebiegiem granicznym).\n\nDo tego:\n- rejestr zleceń serwisowych (co było zrobione, kiedy, w jakim warsztacie),\n- możliwość dołączania faktur/scanów (PDF).\n\nCzy taki model odpowiada Waszym procesom?\n\nAgata\n\n--\nAgata Kowal\nBusiness Analyst | FleetMind.io\nDział: Product & Delivery\n\n[Dział Serwisu Floty - 2025-03-07T09:40:00]: Cześć,\nz perspektywy serwisu:\n\n- potrzebujemy jeszcze:\n  - klasyfikacji zleceń: opony, hamulce, silnik, blacharka itd.,\n  - informacji, czy zdarzenie wynikało z eksploatacji, czy z winy kierowcy (przydatne do polityki kosztów).\n\nAlerty:\n- fajnie, gdyby pojawiał się też alert przy \"dziwnych\" wzorcach – np. nagły skok zużycia paliwa (może wskazywać na nieszczelność / kradzież).\n\nSerwis Floty\n\n[Joanna Baran - 2025-03-07T10:05:00]: Cześć,\nz mojej strony ważne jest jeszcze:\n\n- raport: \"które pojazdy generują najwyższe koszty serwisu\",\n- możliwość oznaczenia pojazdu jako \"kandydat do wymiany\" po przekroczeniu określonego progu kosztów.\n\nRyzyko: bez takiego widoku będziemy za późno wymieniać auta.\n\nJoanna\n\n"
+  }
+}

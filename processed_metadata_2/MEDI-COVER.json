@@ -1,0 +1,45 @@
+{
+  "source_file": "MEDI-COVER.json",
+  "metadata": {
+    "summary": "Aktualizacja pakietu medycznego w SZPILEX.ai obejmująca nowe opcje i wymagania dla pracowników.",
+    "client_name": "SZPILEX.ai",
+    "project_name": "Internal Operations",
+    "category": "HR",
+    "participants": [
+      "HR SZPILEX.ai"
+    ],
+    "is_new_project": false,
+    "deadlines": [
+      {
+        "date": "2025-04-20",
+        "description": "Zaloguj się do portalu benefitowego, wybierz pakiet, dodaj dane osób do objęcia opieką."
+      }
+    ],
+    "decisions": [],
+    "tasks": [
+      {
+        "task": "Zaloguj się do portalu benefitowego.",
+        "owner": null,
+        "due": "2025-04-20",
+        "status": null
+      },
+      {
+        "task": "Wybierz odpowiedni pakiet.",
+        "owner": null,
+        "due": "2025-04-20",
+        "status": null
+      },
+      {
+        "task": "Dodaj dane osób do objęcia opieką.",
+        "owner": null,
+        "due": "2025-04-20",
+        "status": null
+      }
+    ],
+    "client_requirements": []
+  },
+  "original_data": {
+    "subject": "Bez tematu",
+    "context": "[HR SZPILEX.ai - 2025-04-02T11:20:00]: Cześć,\n\nod maja 2025 wchodzi w życie aktualizacja naszego pakietu medycznego.\n\nNowości:\n- możliwość dodania partnera/partnerki oraz dzieci do pakietu w preferencyjnej cenie,\n- dodatkowy pakiet “Medycyna podróży” (szczepienia, konsultacje przed wyjazdami),\n- 3 bezpłatne konsultacje online rocznie z psychologiem/psychoterapeutą.\n\nCo trzeba zrobić:\n- do 2025-04-20:\n  - zaloguj się do portalu benefitowego,\n  - wybierz odpowiedni pakiet,\n  - dodaj dane osób, które chcesz objąć opieką.\n\nSzczegółowy opis pakietów znajdziesz w intranecie (kafelek “Benefity 2025”).\n\nW razie pytań – pisać na hr@szpilex.ai.\n\nHR\nSZPILEX.ai\n\n"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "source_file": "VBT-BA-NLU-001.json",
+  "metadata": {
+    "summary": "Opracowanie i anonimizacja danych treningowych do NLU dla voicebota SZPILEX.ai.",
+    "client_name": "SZPILEX.ai",
+    "project_name": "Voicebot MVP",
+    "category": "Data Processing",
+    "participants": [
+      "Jakub Serafin",
+      "Olga Kępa",
+      "Piotr Malinowski",
+      "Marta Sudoł"
+    ],
+    "is_new_project": false,
+    "deadlines": [
+      {
+        "date": "2025-03-20",
+        "description": "Przygotowanie POC dla pipeline'u anonimizacji"
+      }
+    ],
+    "decisions": [
+      {
+        "decision": "Zgoda na dostęp do S3: bank-raw-calls-2024 z ograniczeniami.",
+        "by": "Piotr Malinowski",
+        "date": "2025-03-05T13:37:00"
+      },
+      {
+        "decision": "Spełnienie wymogów regulacyjnych przy danych używanych do trenowania NLU.",
+        "by": "Marta Sudoł",
+        "date": "2025-03-05T15:10:00"
+      }
+    ],
+    "tasks": [
+      {
+        "task": "Zaproponować pipeline anonimizacji i ocenić ryzyka.",
+        "owner": "Olga Kępa",
+        "due": null,
+        "status": null
+      },
+      {
+        "task": "Przygotowanie POC do 20 marca.",
+        "owner": "Olga Kępa",
+        "due": "2025-03-20",
+        "status": null
+      },
+      {
+        "task": "Sprawdzenie, czy ograniczenia spełniają wymogi regulacyjne.",
+        "owner": "Marta Sudoł",
+        "due": null,
+        "status": null
+      },
+      {
+        "task": "Dokument “Data Processing Agreement – NLU Voicebot” i wpisanie projektu do rejestru procesów danych osobowych (ID: DPO-2025-014).",
+        "owner": "Marta Sudoł",
+        "due": null,
+        "status": null
+      }
+    ],
+    "client_requirements": [
+      "Pełna anonimizacja danych osobowych (imię, nazwisko, PESEL, numer karty, numer telefonu)."
+    ]
+  },
+  "original_data": {
+    "subject": "Dane treningowe do NLU – źródła i anonimizacja",
+    "context": "[Jakub Serafin - 2025-03-05T09:02:00]: Cześć,\npotrzebujemy podejścia do danych treningowych dla NLU voicebota:\n- źródło: nagrania z infolinii z ostatnich 12 miesięcy,\n- docelowo ok. 50k transkrypcji,\n- wymagania: pełna anonimizacja danych osobowych (imię, nazwisko, PESEL, numer karty, numer telefonu).\n\nOlga – zaproponujesz pipeline anonimizacji + ryzyka?\n\nJakub\n\n--\nJakub Serafin\nData Science Lead | SZPILEX.ai\n\n[Olga Kępa - 2025-03-05T11:21:00]: Hej,\npropozycja:\n- ETL w Databricks,\n- transkrypcja przez Azure Cognitive Services (pl-PL),\n- anonimizacja rule-based + model NER uczony na wewnętrznych danych.\n\nRyzyka:\n1. Jakość transkrypcji w hałasie – WER może przekraczać 20%.\n2. Niepełna anonimizacja – konieczny manualny sampling 1% danych.\n\nZadania:\n- przygotuję POC do 20 marca,\n- potrzebuję dostępu do S3: bank-raw-calls-2024.\n\nOlga\n\n--\nOlga Kępa\nML Engineer | SZPILEX.ai\n\n[Piotr Malinowski - 2025-03-05T13:37:00]: Olgo,\nzgoda na dostęp do S3: bank-raw-calls-2024, ale:\n- dostęp tylko z whitelista IP,\n- brak możliwości eksportu danych poza VPC,\n- proszę o rejestr użytkowników z dostępem + logi w CloudTrail.\n\nMarta – potwierdź, że to spełnia wymogi regulacyjne.\n\nPiotr\n\n--\nPiotr Malinowski\nTribe Lead – Bankowość Detaliczna | Bank Alfa\n\n[Marta Sudoł - 2025-03-05T15:10:00]: Potwierdzam, że przy powyższych ograniczeniach i pełnej anonimizacji dane mogą być użyte do trenowania NLU.\nProszę tylko o:\n- dokument “Data Processing Agreement – NLU Voicebot”,\n- wpisanie projektu do rejestru procesów danych osobowych (ID: DPO-2025-014).\n\nMarta\n\n--\nMarta Sudoł\nData Protection Officer | Bank Alfa\n\n[Jakub Serafin - 2025-03-06T10:03:00]: Cześć,\npodsumowanie nitki:\n- Pipeline: Databricks + Azure Cognitive Services + wewnętrzny NER.\n- Dane: ~50k transkrypcji z 12 miesięcy, po pełnej anonimizacji.\n- Id procesu w rejestrze: DPO-2025-014.\n- Kluczowe ryzyka: jakość transkrykcji (hałas), niepełna anonimizacja → sampling 1%.\n\nZamykam temat na tym etapie.\n\nJakub\n\n--\nJakub Serafin\nData Science Lead | SZPILEX.ai\n\n"
+  }
+}

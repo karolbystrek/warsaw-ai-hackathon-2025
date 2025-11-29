@@ -1,0 +1,23 @@
+{
+  "source_file": "VBT-SLA-OSS_1.json",
+  "metadata": {
+    "summary": "Zmiana limitów na endpointzie /lineTest FAST dla TelGO ze względu na rosnące obciążenie infrastruktury.",
+    "client_name": "TelGO",
+    "project_name": "Voicebot",
+    "category": "Wymagania",
+    "participants": [
+      "OSS Team TelGO"
+    ],
+    "is_new_project": false,
+    "deadlines": [],
+    "decisions": [],
+    "tasks": [],
+    "client_requirements": [
+      "Zmiana limitu na /api/v1/lineTest?mode=FAST do 20 req/min per tenant"
+    ]
+  },
+  "original_data": {
+    "subject": "Voicebot TelGO – update limitów na /lineTest FAST",
+    "context": "[OSS Team TelGO - 2025-05-03T07:45:00]: Cześć,\n\ninformacyjnie:\n\nOd dzisiaj (2025-05-03) wprowadziliśmy zmianę limitów na endpoint:\n- /api/v1/lineTest?mode=FAST\n\nNowy limit:\n- 20 req/min per tenant (zamiast 60),\n- powód:\n  - rosnące obciążenie infrastruktury OSS,\n  - incydenty z przeciążeniem w godzinach szczytu.\n\nZmiana jest globalna,\ndotyczy zarówno voicebota, jak i panelu agentów.\n\nOSS Team\n\n"
+  }
+}

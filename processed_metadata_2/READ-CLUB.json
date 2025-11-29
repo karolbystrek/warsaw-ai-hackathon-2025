@@ -1,0 +1,26 @@
+{
+  "source_file": "READ-CLUB.json",
+  "metadata": {
+    "summary": "Organizacja kolejnej edycji firmowego klubu książki 'Klub książki produktowo-tech' z książką 'Inspired' Marty Cagan.",
+    "client_name": "Internal",
+    "project_name": "Knowledge Sharing",
+    "category": "Szkolenia",
+    "participants": [
+      "Anna Wysocka"
+    ],
+    "is_new_project": false,
+    "deadlines": [
+      {
+        "date": "2025-04-30",
+        "description": "Pierwsze spotkanie klubu książki"
+      }
+    ],
+    "decisions": [],
+    "tasks": [],
+    "client_requirements": []
+  },
+  "original_data": {
+    "subject": "Bez tematu",
+    "context": "[Anna Wysocka - 2025-04-11T16:10:00]: Cześć,\n\nrusza kolejna edycja naszego firmowego “Klubu książki produktowo-tech”.\n\nKsiążka na Q2:\n- “Inspired” – Marty Cagan (wersja PL/EN, zależnie co kto ma pod ręką).\n\nFormat:\n- spotkanie raz w miesiącu (Teams),\n- omawiamy 2–3 rozdziały,\n- patrzymy na nasze projekty (RAG, voicebot, monitoring ML)\n  przez pryzmat tego, co autor pisze o discovery/delivery.\n\nPierwsze spotkanie:\n- 2025-04-30, godz. 17:00–18:00.\n\nNie ma formalnych zapisów,\nale jeśli chcesz być na liście do zaproszeń w kalendarzu,\nodpisz “ja” na tego maila.\n\nAnna\n\n"
+  }
+}

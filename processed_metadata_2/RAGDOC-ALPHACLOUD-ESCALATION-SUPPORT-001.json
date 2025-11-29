@@ -1,0 +1,30 @@
+{
+  "source_file": "RAGDOC-ALPHACLOUD-ESCALATION-SUPPORT-001.json",
+  "metadata": {
+    "summary": "Diskusja dotycząca problemów z błędnymi odpowiedziami systemu RAG Docs i przestarzałymi dokumentami w indeksie.",
+    "client_name": "AlphaCloud",
+    "project_name": "RAG Docs",
+    "category": "Wymagania",
+    "participants": [
+      "Tomasz Urban",
+      "Kasia"
+    ],
+    "is_new_project": false,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Poprosić team leadów o traktowanie odpowiedzi RAG-a jako 'podpowiedzi', nie źródła prawdy, zwłaszcza w tematach BILLING/LIMITY.",
+        "by": "Tomasz Urban",
+        "date": "2025-04-03T09:18:00"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Ustalenie, czy problem z wersjonowaniem jest pojedynczym błędem czy systemowym problemem oraz jaki jest realny horyzont na poprawkę."
+    ]
+  },
+  "original_data": {
+    "subject": "[Eskalacja] RAG Docs – błędne odpowiedzi i stara dokumentacja",
+    "context": "[Tomasz Urban - 2025-04-03T09:18:00]: Cześć Kasiu,\n\nmuszę podbić temat RAG-a, bo od wczoraj mamy kilka zgłoszeń od supportu:\n\n1) Case #SUP-23109:\n   - pytanie agenta: “Czy klient na planie STANDARD ma dostęp do API /v3/billing/export?”\n   - RAG odpowiedział: “Tak, endpoint dostępny od planu STANDARD wzwyż”.\n   - Faktycznie: od stycznia endpoint jest tylko w ENTERPRISE (policy change).\n\n2) Case #SUP-23127:\n   - pytanie o limit projektów w v3,\n   - RAG zwrócił fragmenty dokumentacji z v2 (max 5 projektów), podczas gdy w v3 jest 20.\n\nWygląda na to, że:\n- albo indeks zawiera stare wersje dokumentów,\n- albo filtr po “version”/“valid_to” nie działa tak, jak zakładaliśmy.\n\nNa razie poprosiłem team leadów, żeby:\n- traktowali odpowiedzi RAG-a jako “podpowiedź”, a nie źródło prawdy,\n- w szczególności w tematach BILLING / LIMITY.\n\nCzy możesz dać znać:\n- czy to jest pojedynczy bug, czy raczej systemowy problem z wersjonowaniem?\n- oraz jaki widzisz realny horyzont na poprawkę?\n\nJeśli trzeba, podeślę konkretne query_id z rag_query_log.\n\nPozdrawiam,\nTomek\n\n--\nTomasz Urban\nHead of Customer Support | AlphaCloud\n\n"
+  }
+}

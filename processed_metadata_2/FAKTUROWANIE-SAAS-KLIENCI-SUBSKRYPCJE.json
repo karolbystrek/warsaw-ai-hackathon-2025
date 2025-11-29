@@ -1,0 +1,26 @@
+{
+  "source_file": "FAKTUROWANIE-SAAS-KLIENCI-SUBSKRYPCJE.json",
+  "metadata": {
+    "summary": "Dyskusja na temat modelu subskrypcji i rozliczeń w projekcie Billstream, obejmująca typy planów, szczegóły rozliczeń oraz specjalne przypadki jak okresy próbne i rabaty.",
+    "client_name": "Unknown",
+    "project_name": "Billstream",
+    "category": "Finanse",
+    "participants": [
+      "Iwona Rutkowska",
+      "Monika Zając"
+    ],
+    "is_new_project": false,
+    "deadlines": [],
+    "decisions": [],
+    "tasks": [],
+    "client_requirements": [
+      "14-dniowy okres próbny bez faktury",
+      "rabaty lojalnościowe po 12 miesiącach (np. -10%)",
+      "możliwość 'pauzy' subskrypcji na max 3 miesiące (bez opłat, ale też bez dostępu)"
+    ]
+  },
+  "original_data": {
+    "subject": "Billstream – model subskrypcji i rozliczenia cykliczne",
+    "context": "[Iwona Rutkowska - 2025-02-10T09:15:00]: Cześć Moniko,\npotrzebujemy doprecyzować model subskrypcji:\n\n- typy planów:\n  - Miesięczny (MRC),\n  - Roczny (z góry),\n  - Roczny (miesięczne raty).\n\n- rozliczenia:\n  - naliczanie cykliczne wg daty startu subskrypcji,\n  - proporcjonalne naliczanie przy upgrade/downgrade w trakcie okresu.\n\nCzy macie jakieś specyficzne przypadki, które musimy uwzględnić (np. okresy testowe, rabaty lojalnościowe)?\n\nIwona\n\n--\nIwona Rutkowska\nProduct Manager | Billstream\n\n[Monika Zając - 2025-02-10T09:58:00]: Cześć,\nspecjalne przypadki:\n\n- 14-dniowy okres próbny bez faktury (0 zł),\n- rabaty lojalnościowe po 12 miesiącach (np. -10%),\n- możliwość \"pauzy\" subskrypcji na max 3 miesiące (bez opłat, ale też bez dostępu).\n\nRyzyko: źle policzone rabaty → reklamacje i korekty.\n\nMonika\n\n"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "source_file": "ML-MON-SZPILEX-LATEREPLY-DATAPLATFORM.json",
+  "metadata": {
+    "summary": "Zamknięcie RFC dla projektu ML Monitoring MVP oraz plan wdrożenia z uwzględnieniem sugestii dotyczących retencji danych i filtrowania modeli.",
+    "client_name": "SZPILEX.ai",
+    "project_name": "ML Monitoring MVP",
+    "category": "Projekty",
+    "participants": [
+      "Szymon Ratajczak",
+      "Data Platform Team"
+    ],
+    "is_new_project": true,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Zamknięcie RFC ML-MON-PLATFORM-MVP-001.",
+        "by": "Szymon Ratajczak",
+        "date": "2025-03-20"
+      }
+    ],
+    "tasks": [
+      {
+        "task": "Dodać kolumnę status w model_registry i filtr w dashboardzie domyślnie tylko ACTIVE.",
+        "owner": "Szymon Ratajczak",
+        "due": null,
+        "status": "Planned"
+      }
+    ],
+    "client_requirements": [
+      "Dodanie pola 'status' (ACTIVE / DEPRECATED) w model_registry i filtrowanie w dashboardzie tylko dla ACTIVE modeli."
+    ]
+  },
+  "original_data": {
+    "subject": "[RFC] ML-MON-PLATFORM-MVP-001 – zamknięcie i plan wdrożenia",
+    "context": "[Szymon Ratajczak - 2025-03-20T14:00:00]: Cześć,\n\nzamykam RFC ML-MON-PLATFORM-MVP-001.\n\nFinalne ustalenia (krótko):\n- RAW eventy → S3:\n  - s3://ml-monitoring-raw/{model}/{yyyy}/{MM}/{dd}/events.parquet\n- AGGREGATES → PostgreSQL (schema: ml_monitoring):\n  - model_stats_daily,\n  - model_drift_events,\n  - w drugiej iteracji: model_feedback_daily.\n\nZałożyliśmy:\n- dzienne joby agregujące (Airflow),\n- retencja RAW:\n  - 180 dni,\n- retencja agregatów:\n  - 24 miesiące.\n\nJeśli ktoś ma istotne veto,\nto w praktyce jest ostatni moment, bo dev startuje od przyszłego sprintu.\n\nSzymon\n\n--\nSzymon Ratajczak\nProduct Manager – Data & ML | SZPILEX.ai\n\n[Data Platform Team - 2025-03-28T09:12:00]: To: Szymon Ratajczak <szymon.ratajczak@szpilex.ai>\nDW: ml-leads@szpilex.ai\nTemat: Re: [RFC] ML-MON-PLATFORM-MVP-001 – zamknięcie i plan wdrożenia\n\nCześć,\n\ndopiero teraz zauważyliśmy tę wiadomość (szczegóły RFC wpadły w nasz osobny kanał i przeleżały kilka dni).\nWidzę, że dev już ruszył, ale mimo wszystko dorzucamy komentarz:\n\n1) Retencja RAW 180 dni:\n   - przy obecnych wolumenach:\n     - IntentClassifier + RAG-Ranker + ChurnPredictor\n   - mówimy o ~20–25 TB / pół roku,\n   - to jest nadal OK, ale:\n     - wymagać będzie mocnej polityki lifecycle (S3 IA / Glacier).\n\n2) Retencja agregatów 24 miesiące:\n   - spoko z perspektywy storage,\n   - ale trzeba pamiętać, że:\n     - modele, które zdeprecjonujemy, będą “dyndać” w dashboardach.\n\nSugestia:\n- w model_registry dodać pole:\n  - “status” (ACTIVE / DEPRECATED),\n- a w dashboardzie:\n  - domyślnie filtrować tylko ACTIVE.\n\nNie blokujemy bieżącego developmentu,\nale warto to uwzględnić przy projektowaniu widoków.\n\nData Platform Team\n\n[Szymon Ratajczak - 2025-03-28T10:25:00]: Cześć,\n\ndzięki, że mimo wszystko wróciliście do tego RFC – lepiej późno niż bez feedbacku.\n\nAd 1) Retencja RAW:\n- lifecycle policy i tak planowaliśmy,\n- dociągniemy to tak:\n  - 30 dni – S3 Standard,\n  - 150 dni – S3 IA / Glacier (do dogadania z Wami).\n\nAd 2) DEPRECATED modele:\n- fajny punkt, nie miałem go w oryginalnym RFC,\n- dopiszemy:\n  - kolumnę status w model_registry,\n  - filtr w dashboardzie “domyślnie tylko ACTIVE”.\n\nDev już poszedł w ruch, ale te zmiany są kompatybilne wstecznie,\nwięc wciśniemy je w kolejne iteracje bez cofania prac.\n\nSzymon\n\n"
+  }
+}

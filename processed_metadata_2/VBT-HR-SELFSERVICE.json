@@ -1,0 +1,31 @@
+{
+  "source_file": "VBT-HR-SELFSERVICE.json",
+  "metadata": {
+    "summary": "Dyskusja o funkcjach self-service voicebota HR dla pracowników w projekcie SZPILEX.ai.",
+    "client_name": "SZPILEX.ai",
+    "project_name": "Voicebot HR Self-Service",
+    "category": "Wymagania",
+    "participants": [
+      "Katarzyna Pawlak",
+      "Joanna Lewandowska"
+    ],
+    "is_new_project": true,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Urlopy, nieobecności, benefity do uwzględnienia w MVP, brak podawania konkretnych kwot pensji przez telefon.",
+        "by": "Joanna Lewandowska",
+        "date": "2025-02-25T10:00:00"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Urlopy, nieobecności, benefity i informacja o pasku płacowym w MVP.",
+      "Brak funkcji zmiany numeru konta do wypłaty i udzielania zaświadczeń o zarobkach przez voicebota."
+    ]
+  },
+  "original_data": {
+    "subject": "Voicebot HR – zakres funkcji self-service",
+    "context": "[Katarzyna Pawlak - 2025-02-25T09:08:00]: Cześć,\nprojektujemy voicebota HR dla pracowników.\nNa start proponuję, aby obsługiwał:\n- sprawdzenie liczby dni urlopu,\n- zgłoszenie nieobecności (choroba, opieka nad dzieckiem),\n- podstawowe pytania o benefity (np. prywatna opieka medyczna),\n- dane o pensji wypłaconej w ostatnim miesiącu (kwota netto/brutto) – ew. w formie skrótu.\n\nIntegracje: system kadrowy \"PeopleCore\", moduł płacowy \"PayrollX\", wewnętrzny RAG HR.\n\nCzy są funkcje, które koniecznie powinny się znaleźć w pierwszej wersji, lub takie, których nie chcemy w voicebocie w ogóle?\n\nKasia\n\n--\nKatarzyna Pawlak\nProduct Owner – HR Solutions | SZPILEX.ai\n\n[Joanna Lewandowska - 2025-02-25T10:00:00]: Cześć,\nna MVP:\n- jak najbardziej urlopy, nieobecności, benefity,\n- pensja: tylko informacja o tym, że pasek płacowy jest dostępny w portalu, bez podawania konkretnej kwoty przez telefon (kwestie bezpieczeństwa).\n\nNie chcemy przez voicebota:\n- zmiany numeru konta do wypłaty,\n- udzielania zaświadczeń o zarobkach (to nadal przez HR).\n\nJoanna\n\n--\nJoanna Lewandowska\nHR Director | SZPILEX.ai\n\n"
+  }
+}

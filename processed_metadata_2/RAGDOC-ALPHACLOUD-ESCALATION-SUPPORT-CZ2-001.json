@@ -1,0 +1,58 @@
+{
+  "source_file": "RAGDOC-ALPHACLOUD-ESCALATION-SUPPORT-CZ2-001.json",
+  "metadata": {
+    "summary": "The discussion involves addressing issues with RAG Docs related to outdated responses and old documentation, with plans for hotfixes and reindexing.",
+    "client_name": "AlphaCloud",
+    "project_name": "RAG Docs",
+    "category": "Support",
+    "participants": [
+      "Katarzyna Pawlak",
+      "Tomek"
+    ],
+    "is_new_project": false,
+    "deadlines": [
+      {
+        "date": "2025-04-03",
+        "description": "Hotfix to exclude certain documents from the index"
+      }
+    ],
+    "decisions": [
+      {
+        "decision": "Proceed with hotfix to exclude outdated and version NULL documents; reindex billing files and improve quality testing.",
+        "by": "Katarzyna Pawlak",
+        "date": "2025-04-03"
+      }
+    ],
+    "tasks": [
+      {
+        "task": "Exclude documents with version NULL or valid_to < now() from index.",
+        "owner": null,
+        "due": "2025-04-03",
+        "status": null
+      },
+      {
+        "task": "Narrow RAG in support panel to exclude BILLING by default.",
+        "owner": null,
+        "due": "2025-04-03",
+        "status": null
+      },
+      {
+        "task": "Reindex BILLING files for v3 only and set valid_from/valid_to based on changelog.",
+        "owner": null,
+        "due": null,
+        "status": null
+      },
+      {
+        "task": "Run regression test with billing questions and report precision@3.",
+        "owner": null,
+        "due": null,
+        "status": null
+      }
+    ],
+    "client_requirements": []
+  },
+  "original_data": {
+    "subject": "[Eskalacja] RAG Docs – błędne odpowiedzi i stara dokumentacja",
+    "context": "[Katarzyna Pawlak - 2025-04-03T11:02:00]: Cześć Tomku,\n\nprzejechaliśmy logi rag_query_log po Twoich przykładach i mamy pierwsze wnioski:\n\n- w obu case’ach RAG korzystał z dokumentów zaimportowanych PRZED wprowadzeniem pola valid_from/valid_to,\n- część starych plików billingowych ma version=NULL,\n  - przez to filtr “bierz tylko v3” w praktyce nie wykluczał ich z wyników.\n\nPlan po naszej stronie:\n\n1) Hotfix (dzisiaj):\n   - wykluczamy z indeksu dokumenty, gdzie:\n     - version IS NULL OR valid_to < now(),\n   - zawężamy RAG-a w panelu supportowym:\n     - domyślnie wyłączamy sekcję BILLING (trzeba ją kliknięciem “rozwinąć”).\n\n2) Reindeksacja BILLING:\n   - pełny reimport plików billingowych tylko dla v3,\n   - wymuszenie ustawienia valid_from/valid_to na podstawie Waszego changelog’a.\n\n3) Jakość:\n   - po reindeksacji odpalimy test regression:\n     - zestaw ~100 pytań billingowych z oznaczoną prawdą,\n     - policzymy precision@3 i wyślemy raport.\n\nDo czasu zakończenia reindeksacji rekomenduję:\n- komunikat wewnętrzny: “W obszarze BILLING RAG jest w fazie korekty – w razie wątpliwości opierajcie się na docs.alphacloud.com”.\n\nDam znać po zrobieniu hotfixa, kiedy będziemy gotowi z pełnym raportem.\n\nKasia\n\n--\nKatarzyna Pawlak\nProgram Manager | SZPILEX.ai\nDział: Product Delivery\n\n"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "source_file": "FLEET-MNGMT-GPS-MVP-3.json",
+  "metadata": {
+    "summary": "Dyskusja dotycząca zakresu i funkcji MVP dla systemu zarządzania flotą z telemetrią i GPS.",
+    "client_name": "Internal",
+    "project_name": "Fleet Management Driver Scoring",
+    "category": "Projekty",
+    "participants": [
+      "Karol Małecki"
+    ],
+    "is_new_project": false,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Zakres MVP obejmie lokalizację i podstawową telemetrię, widoki na mapie, listy pojazdów, flagi GPS, eksport CSV.",
+        "by": "Karol Małecki",
+        "date": "2025-03-05T11:30:00"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": []
+  },
+  "original_data": {
+    "subject": "System floty – potwierdzenie zakresu MVP (telemetria i GPS)",
+    "context": "[Karol Małecki - 2025-03-05T11:30:00]: Dzięki za doprecyzowanie.\n\nPodsumowanie decyzji dla MVP:\n- zakres: lokalizacja + podstawowa telemetria (prędkość, przebieg, czas pracy silnika, postój),\n- widoki: mapa, lista pojazdów, najbliższe pojazdy względem punktu na mapie,\n- flagi: GPS online/offline, ostatni kontakt, pojazdy ADR/chłodnie,\n- eksport: CSV z trasą i parametrami (prędkość, czasy postojów).\n\nRyzyka:\n- opóźnienia danych od TrackPro,\n- niepełne dane dla starszych trackerów.\n\nPrzechodzę z tym pod doprecyzowanie user stories.\n\nKarol\n\n"
+  }
+}

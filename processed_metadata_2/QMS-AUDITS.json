@@ -1,0 +1,31 @@
+{
+  "source_file": "QMS-AUDITS.json",
+  "metadata": {
+    "summary": "Dyskusja na temat ulepszania systemu audytów i obsługi niezgodności w projekcie QMetrix, uwzględniając rozróżnienie między uwagami a krytycznymi niezgodnościami.",
+    "client_name": "QMetrix.io",
+    "project_name": "QMetrix",
+    "category": "Wymagania",
+    "participants": [
+      "Robert Musiał",
+      "Katarzyna Duda"
+    ],
+    "is_new_project": true,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Wprowadzono podział pytań audytowych na normalne i krytyczne, z różnym traktowaniem niezaliczeń.",
+        "by": "Robert Musiał",
+        "date": "2025-01-28T10:05:00"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Rozróżnienie między uwagami a krytycznymi niezgodnościami w systemie audytów.",
+      "Tylko niektóre pytania w checkliście mają być oznaczone jako krytyczne."
+    ]
+  },
+  "original_data": {
+    "subject": "QMetrix – audyty jakości i obsługa niezgodności",
+    "context": "[Robert Musiał - 2025-01-28T08:55:00]: Cześć Kasiu,\nna start proponuję:\n\n- audyty:\n  - checklisty per linia produkcyjna,\n  - ocena \"zaliczone / niezaliczone\" na poziomie pytania.\n\n- niezgodności:\n  - każde \"niezaliczone\" pytanie automatycznie tworzy rekord niezgodności,\n  - wymagane jest przypisanie właściciela i terminu korekty.\n\nDzięki temu nic nam nie \"ucieknie\" z audytów.\n\nRobert\n\n--\nRobert Musiał\nQMS Product Lead | QMetrix.io\n\n[Katarzyna Duda - 2025-01-28T09:30:00]: Cześć,\nproblem jest taki, że:\n\n- część \"niezaliczeń\" to drobnostki (brak podpisu, źle odłożony formularz),\n- gdy z wszystkiego robimy niezgodność:\n  - system robi się przeładowany,\n  - ludzie przestają traktować zgłoszenia poważnie.\n\nProponuję:\n- rozróżnić: uwaga / niezgodność,\n- tylko część pytań w checkliście oznaczyć jako \"krytyczne\" (tam automatycznie tworzymy niezgodność).\n\nKasia\n\n--\nKatarzyna Duda\nKierownik Działu Jakości | MetalForm\n\n[Robert Musiał - 2025-01-28T10:05:00]: Jasne, zmieniamy założenia:\n\n- checklisty:\n  - pytania: normalne / krytyczne,\n- wynik audytu:\n  - niezaliczone pytanie normalne → uwaga,\n  - niezaliczone pytanie krytyczne → automatyczna niezgodność.\n\nDodatkowo:\n- w UI damy filtr: \"tylko niezgodności\", żeby nie mieszać ich z drobnymi uwagami.\n\nCzyli cofamy się z \"wszystko = niezgodność\" do bardziej realistycznego podziału.\n\nRobert\n\n"
+  }
+}

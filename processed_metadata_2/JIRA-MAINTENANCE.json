@@ -1,0 +1,33 @@
+{
+  "source_file": "JIRA-MAINTENANCE.json",
+  "metadata": {
+    "summary": "Planowana przerwa techniczna na upgrade JIRA i Confluence w SZPILEX.ai.",
+    "client_name": "Internal",
+    "project_name": "Internal Operations",
+    "category": "Maintenance",
+    "participants": [
+      "IT Operations SZPILEX.ai"
+    ],
+    "is_new_project": false,
+    "deadlines": [
+      {
+        "date": "2025-04-19",
+        "description": "Planowana przerwa techniczna"
+      }
+    ],
+    "decisions": [],
+    "tasks": [
+      {
+        "task": "Uwzględnienie przerwy technicznej w planowaniu sprintów i rolloutów",
+        "owner": null,
+        "due": "2025-04-19",
+        "status": null
+      }
+    ],
+    "client_requirements": []
+  },
+  "original_data": {
+    "subject": "Bez tematu",
+    "context": "[IT Operations SZPILEX.ai - 2025-04-13T18:05:00]: Cześć,\n\ninformujemy o planowanej przerwie technicznej:\n\nSystemy:\n- JIRA (projects: VOICEBOT, RAG-DOC-ALPHA, ML-MON-PLATFORM, itd.),\n- Confluence (wszystkie space’y).\n\nTermin:\n- 2025-04-19 (sobota), godz. 08:00–14:00 CET.\n\nCel:\n- upgrade do najnowszej wersji,\n- porządki w uprawnieniach i integracjach SSO.\n\nW czasie okna serwisowego:\n- nie będzie możliwości:\n  - edycji / tworzenia ticketów,\n  - edycji stron w Confluence,\n- systemy mogą być chwilowo całkowicie niedostępne.\n\nProsimy o uwzględnienie tego w planowaniu sprintów i rolloutów na ten weekend.\n\nPozdrawiamy,\nIT Operations\nSZPILEX.ai\n\n"
+  }
+}

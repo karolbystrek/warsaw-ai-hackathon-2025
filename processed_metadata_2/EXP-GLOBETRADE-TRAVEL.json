@@ -1,0 +1,34 @@
+{
+  "source_file": "EXP-GLOBETRADE-TRAVEL.json",
+  "metadata": {
+    "summary": "Discussing the scope and limitations of a pilot project for Expensely focusing on currency and regional coverage.",
+    "client_name": "Expensely.app",
+    "project_name": "Expensely Pilot Project",
+    "category": "Project Management",
+    "participants": [
+      "Natalia Cisek",
+      "Piotr Gacek",
+      "finanse@globetrade.eu"
+    ],
+    "is_new_project": true,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Expand currency scope to include USD and JPY, but limit pilot to specific regions and 50 users.",
+        "by": "Finanse GlobeTrade",
+        "date": "2025-03-01T10:10:00"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Travel expenses limited to European travels only, using EUR, PLN, GBP.",
+      "Currencies include EUR, PLN, GBP with NBP mid-rate from the previous day.",
+      "Accommodation limit is 120 EUR per night.",
+      "Diets according to internal table imported as a dictionary."
+    ]
+  },
+  "original_data": {
+    "subject": "Expensely – zakres pilota (limity i waluty)",
+    "context": "[Natalia Cisek - 2025-03-01T09:00:00]: Cześć Piotr,\nna pilota proponuję:\n\n- rozliczenia:\n  - tylko podróże europejskie,\n  - waluty: EUR, PLN, GBP,\n  - kursy – średni NBP z dnia poprzedniego.\n\n- limity:\n  - nocleg: 120 EUR / noc,\n  - diety: wg tabeli wewnętrznej (zaimportujemy jako słownik).\n\nCzy na tej podstawie możemy ruszać?\n\nNatalia\n\n--\nNatalia Cisek\nImplementation Lead | Expensely.app\n\n[Piotr Gacek - 2025-03-01T09:42:00]: Cześć,\nmusimy rozszerzyć:\n\n- część zespołów lata do USA i Azji,\n- jeśli system nie obsłuży USD i JPY na starcie, pilot będzie \"kaleki\".\n\nPropozycja:\n- waluty: EUR, PLN, GBP, USD, JPY,\n- kursy:\n  - EBC (EUR),\n  - NBP (pozostałe),\n  - cache do 24 h.\n\nPiotr\n\n[finanse@globetrade.eu - 2025-03-01T10:10:00]: Cześć,\nz naszej strony OK na rozszerzenie walut, ale:\n\n- pilota i tak proponujemy ograniczyć do:\n  - jednego regionu (Europa + US east),\n  - maks. 50 użytkowników.\n\nRyzyko: jeśli od razu wrzucimy cały świat, pilota nie ogarniemy.\n\nFinanse GlobeTrade\n\n[Natalia Cisek - 2025-03-01T10:45:00]: Podsumowanie:\n\n- funkcjonalnie:\n  - waluty: EUR, PLN, GBP, USD, JPY,\n  - kursy: EBC + NBP, cache 24 h,\n- pilotażowo:\n  - tylko wybrane regiony i 50 użytkowników.\n\nCzyli wracamy do \"węższego\" pilota, ale z pełną obsługą walut ważnych dla biznesu.\n\nNatalia\n\n"
+  }
+}

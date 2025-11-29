@@ -1,0 +1,37 @@
+{
+  "source_file": "ELEARNING-PLATFORM-MVP.json",
+  "metadata": {
+    "summary": "Dyskusja na temat metryk i feedbacku użytkowników dla platformy e-learningowej.",
+    "client_name": "Eduxo.ai",
+    "project_name": "EdClass Development",
+    "category": "Wymagania",
+    "participants": [
+      "Julia Niemiec",
+      "Sylwia Jankowska"
+    ],
+    "is_new_project": false,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Zdefiniowane metryki oceny kursów i strategia zarządzania feedbackiem.",
+        "by": "Eduxo.ai",
+        "date": "2025-02-21"
+      },
+      {
+        "decision": "Zdefiniowanie encji w systemie analityki dla oceny kursów.",
+        "by": "Julia Niemiec",
+        "date": "2025-02-21"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Wprowadzenie metryk oceny kursów: ocena 1-5, NPS, analiza ukończeń, quizów i czasu spędzonego.",
+      "Dodanie alertów dla kursów z niską oceną i ukończeniem.",
+      "Codzienny raport e-mail dotyczący kursów 'ryzykownych'."
+    ]
+  },
+  "original_data": {
+    "subject": "Platforma e-learning – ocena kursów i feedback od uczestników",
+    "context": "[Julia Niemiec - 2025-02-21T09:05:00]: Cześć,\nżeby platforma dobrze się \"uczyła\" na podstawie zachowań użytkowników, proponuję:\n\n- po każdym kursie:\n  - ocena w skali 1–5,\n  - krótkie pytanie otwarte \"Co było najbardziej wartościowe?\",\n  - pytanie NPS: \"Na ile prawdopodobne jest, że polecisz ten kurs współpracownikowi?\".\n\n- w panelu admina:\n  - lista kursów z najniższą średnią oceną,\n  - kursy z wysoką oglądalnością, ale niskim ukończeniem (drop-off).\n\nJakie metryki są dla Was najważniejsze przy ocenie jakości szkoleń?\n\nJulia\n\n--\nJulia Niemiec\nLearning Analytics Lead | Eduxo.ai\n\n[Sylwia Jankowska - 2025-02-21T09:52:00]: Cześć,\nzależy nam szczególnie na:\n\n- % ukończeń kursu (completion rate),\n- średnim wyniku z quizów,\n- czasie spędzonym w module (czy ktoś \"przeklikał\" czy faktycznie oglądał).\n\nDodatkowo:\n- chcemy mieć alert, jeśli jakiś kurs przez 3 miesiące ma średnią ocenę < 3,5.\n\nTo będzie sygnał, że trzeba go poprawić lub wycofać.\n\nSylwia\n\n--\nSylwia Jankowska\nTraining Program Manager | TrainingHub\n\n[Julia Niemiec - 2025-02-21T11:10:00]: OK,\nzdefiniujemy następujące encje w analityce:\n\n- CourseRating (średnia ocena, NPS),\n- CompletionRate (% użytkowników którzy ukończyli),\n- QuizScoreAvg,\n- DropOffPoint (najczęstszy moment przerwania kursu).\n\nDo tego:\n- codzienny raport e-mailem z listą kursów \"ryzykownych\" (średnia < 3,5, completion < 50%).\n\nRyzyko: zbyt wiele alertów → wprowadzimy progi, żeby nie spamować.\n\nJulia\n\n"
+  }
+}

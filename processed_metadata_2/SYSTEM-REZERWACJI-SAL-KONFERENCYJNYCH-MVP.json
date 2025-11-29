@@ -1,0 +1,27 @@
+{
+  "source_file": "SYSTEM-REZERWACJI-SAL-KONFERENCYJNYCH-MVP.json",
+  "metadata": {
+    "summary": "Dyskutowane są zasady rezerwacji sal w systemie OfficeSuite, w tym integracja z kalendarzami i reguły rezerwacji.",
+    "client_name": "OfficeSuite.io",
+    "project_name": "DeskFlow Model Rezerwacji Biurek",
+    "category": "Wymagania",
+    "participants": [
+      "Aleksandra Bielawska",
+      "Marcin Górny"
+    ],
+    "is_new_project": false,
+    "deadlines": [],
+    "decisions": [],
+    "tasks": [],
+    "client_requirements": [
+      "Integracja z Exchange/Outlook",
+      "Podział sal wg pojemności i wyposażenia",
+      "Zasady rezerwacji: max 2 h, brak blokowania całego dnia",
+      "Raportowanie: brak obecności uczestników"
+    ]
+  },
+  "original_data": {
+    "subject": "OfficeSuite – zasady rezerwacji sal",
+    "context": "[Aleksandra Bielawska - 2025-01-29T09:00:00]: Cześć Marcin,\nw ramach systemu rezerwacji sal ustaliliśmy wstępnie:\n\n- integracja z Exchange/Outlook (tworzenie eventów w kalendarzu),\n- podział sal wg pojemności i wyposażenia (TV, VC, tablica),\n- zasady:\n  - max 2 h jednorazowej rezerwacji dla pojedynczego użytkownika,\n  - brak możliwości blokowania całego dnia.\n\nCzy macie jeszcze jakieś \"niepisane\" reguły, które powinniśmy sformalizować w systemie?\n\nOla\n\n--\nAleksandra Bielawska\nProduct Manager | OfficeSuite.io\n\n[Marcin Górny - 2025-01-29T09:40:00]: Cześć,\nniepisane zasady:\n\n- spotkania 1:1 nie powinny zajmować największych sal,\n- rezerwacje \"na wszelki wypadek\" (i niewykorzystane) są bardzo źle widziane,\n- chcemy mieć raport: ile rezerwacji kończy się brakiem obecności uczestników.\n\nRyzyko: jeśli system nie będzie tego \"karał\", ludzie dalej będą nadużywać.\n\nMarcin\n\n"
+  }
+}

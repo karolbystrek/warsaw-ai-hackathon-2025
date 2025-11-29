@@ -1,0 +1,33 @@
+{
+  "source_file": "ON-BOARDING.json",
+  "metadata": {
+    "summary": "Przypomnienie o ukończeniu cyklicznego szkolenia BHP online dla SZPILEX.ai z terminem do 15 kwietnia 2025 roku.",
+    "client_name": "Internal",
+    "project_name": "Knowledge Sharing",
+    "category": "Szkolenia",
+    "participants": [
+      "Dział Administracji"
+    ],
+    "is_new_project": false,
+    "deadlines": [
+      {
+        "date": "2025-04-15",
+        "description": "Deadline na ukończenie szkolenia BHP – odświeżenie 2025"
+      }
+    ],
+    "decisions": [],
+    "tasks": [
+      {
+        "task": "Ukończenie szkolenia BHP – odświeżenie 2025 (e-learning)",
+        "owner": null,
+        "due": "2025-04-15",
+        "status": null
+      }
+    ],
+    "client_requirements": []
+  },
+  "original_data": {
+    "subject": "Bez tematu",
+    "context": "[Dział Administracji SZPILEX.ai - 2025-03-30T08:10:00]: Cześć,\n\nz systemu HR otrzymaliśmy informację,\nże nie masz jeszcze ukończonego cyklicznego szkolenia BHP online.\n\nSzczegóły:\n- szkolenie: BHP – odświeżenie 2025 (e-learning),\n- czas trwania: ok. 35–40 minut,\n- deadline: 2025-04-15.\n\nDostęp:\n- zaloguj się do platformy szkoleniowej (adres jak w poprzednich latach),\n- w zakładce “Moje szkolenia” znajdziesz moduł “BHP – odświeżenie 2025”.\n\nZ góry dziękujemy za ukończenie szkolenia w terminie.\nW razie problemów technicznych – prosimy o kontakt z IT Service Desk.\n\nPozdrawiamy,\nDział Administracji\nSZPILEX.ai\n\n"
+  }
+}

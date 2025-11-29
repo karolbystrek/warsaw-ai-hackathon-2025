@@ -37,6 +37,7 @@ build/
 ### macOS ###
 .DS_Store
 
+
 ### Python ###
 __pycache__/
 *.py[cod]
@@ -49,3 +50,12 @@ env/
 .coverage
 htmlcov/
 .pytest_cache/
+
+.venv/
+
+processed_metadata
+processed_metadata_1
+
+knowledge_base.json
+knowledge_base_1.json
+

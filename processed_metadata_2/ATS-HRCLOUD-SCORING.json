@@ -1,0 +1,40 @@
+{
+  "source_file": "ATS-HRCLOUD-SCORING.json",
+  "metadata": {
+    "summary": "Dyskusja na temat wprowadzenia modułu automatycznego scoringu w systemie ATS dla HRcloud, z uwzględnieniem potrzeb HR, prawnych i wymagania transparentności.",
+    "client_name": "HRcloud",
+    "project_name": "System ATS",
+    "category": "Wymagania",
+    "participants": [
+      "Ewelina Szymańska",
+      "Lidia Rogowska",
+      "Dział Prawny HRcloud",
+      "Marek Kołodziej",
+      "CFO HRcloud"
+    ],
+    "is_new_project": false,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Na MVP rezygnujemy z punktowego scoringu, pozostawiając match level i filtry.",
+        "by": "Marek Kołodziej",
+        "date": "2025-02-17"
+      },
+      {
+        "decision": "Dla ról masowych wprowadzamy scoring 0–100 z jasnymi kryteriami.",
+        "by": "Ewelina Szymańska",
+        "date": "2025-02-20"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Możliwość wyłączenia scoringu dla określonych rekrutacji.",
+      "Wgląd w czynniki wpływające na scoring.",
+      "Opcja procesu bez scoringu."
+    ]
+  },
+  "original_data": {
+    "subject": "ATS – automatyczny scoring kandydatów (propozycja zakresu)",
+    "context": "[Ewelina Szymańska - 2025-02-17T09:10:00]: Cześć Marku,\nzgodnie z obietnicą – wstępna propozycja modułu automatycznego scoringu:\n\n- scoring 0–100 oparty o:\n  - dopasowanie kompetencji do oferty (na podstawie CV i słów kluczowych),\n  - doświadczenie w latach,\n  - znajomość języków,\n- ATS:\n  - sortuje kandydatów wg wyniku,\n  - sugeruje \"shortlistę\" dla rekrutera.\n\nZakładamy, że scoring jest tylko REKOMENDACJĄ, a ostateczna decyzja należy do rekrutera.\n\nDaj znać, czy to jest kierunek, który Wam odpowiada.\n\nEwelina\n\n--\nEwelina Szymańska\nProduct Manager | SoftTalent.ai\n\n[Lidia Rogowska - 2025-02-17T10:02:00]: Cześć,\nz HR-owego punktu widzenia:\n- super, że scoring nam pomaga, ale:\n  - boimy się \"czarnej skrzynki\",\n  - jest ryzyko nieuświadomionych biasów (wiek, płeć, uczelnia).\n\nChciałabym:\n- możliwość wyłączenia scoringu dla określonych rekrutacji (np. programy stażowe),\n- wgląd w to, które czynniki miały największy wpływ na wynik (taki \"explainability light\").\n\nLidia\n\n--\nLidia Rogowska\nHR Business Partner | HRcloud\n\n[Dział Prawny HRcloud - 2025-02-17T11:15:00]: Dzień dobry,\nz perspektywy prawnej:\n\n- musimy bardzo uważać na:\n  - potencjalną dyskryminację algorytmiczną,\n  - obowiązek informowania kandydata o zautomatyzowanym profilowaniu (RODO).\n\nRekomendacja:\n- na start NIE wprowadzać automatycznego odrzucania kandydatów na podstawie scoringu,\n- scoring tylko jako wsparcie rekrutera,\n- ATS musi umożliwiać proces \"bez scoringu\" (np. pełna lista kandydatów w random order).\n\nDział Prawny\n\n[Marek Kołodziej - 2025-02-17T12:05:00]: Cześć,\nbiorąc pod uwagę powyższe:\n\n- na MVP rezygnujemy z \"twardego\" scoringu 0–100,\n- zostawmy:\n  - tagi dopasowania (np. \"wysokie / średnie / niskie\"),\n  - filtry kompetencji,\n  - opcjonalne sortowanie wg dopasowania, które rekruter może włączyć albo nie.\n\nMówiąc wprost: odchodzimy od automatycznego rankingu, bardziej w stronę \"asystenta wyszukiwania\".\n\nMarek\n\n--\nMarek Kołodziej\nHead of Recruitment | HRcloud\n\n[Ewelina Szymańska - 2025-02-17T13:20:00]: Cześć,\nOK, przebudowuję założenia:\n\n- MVP:\n  - brak punktowego scoringu,\n  - w zamian \"match level\" (low/medium/high) z prostym wyjaśnieniem (np. \"spełnia 3/4 wymaganych technologii\"),\n  - filtry + sortowanie według match level.\n\n- później (Etap 2):\n  - możemy wrócić do tematu scoringu, jeśli zobaczycie, że to Wam faktycznie pomaga.\n\nCzyli de facto cofamy się do bardziej \"wyjaśnialnego\" rozwiązania.\n\nEwelina\n\n[CFO HRcloud - 2025-02-20T09:40:00]: Cześć,\npo ostatnim przeglądzie KPI rekrutacyjnych:\n- liczba otwartych ról rośnie,\n- time-to-hire nam się wydłuża.\n\nZastanawiam się, czy rezygnacja z pełnego scoringu nie jest pójściem za bardzo \"w bezpieczną stronę\".\nChciałbym, żeby:\n\n- chociaż część ról (np. masowe rekrutacje do call center) mogła korzystać z mocniejszej automatyzacji.\n\nCzy da się:\n- w wybranych procesach jednak włączyć \"twardszy\" scoring, ale z bardzo prostą logiką i pełną transparentnością?\n\nCFO\n\n[Ewelina Szymańska - 2025-02-20T10:30:00]: Cześć,\nproponuję kompromis:\n\n- dla ról \"masowych\" (call center, junior backoffice):\n  - scoring 0–100, ALE:\n    - oparty tylko o jasne kryteria (np. \"tak/nie\" dla wymagań),\n    - rekruter nadal widzi wszystkich kandydatów, scoring tylko zmienia kolejność listy.\n\n- dla ról \"unikatowych\":\n  - zostajemy przy match level (low/medium/high).\n\nDodatkowo:\n- w UI pokażemy, co wpływa na wynik (np. \"brak wymaganej technologii X\").\n\nTo jest trochę powrót do pierwotnego pomysłu, ale w wąskim zakresie, z większą transparentnością.\n\nEwelina\n\n[Marek Kołodziej - 2025-02-20T11:15:00]: OK, ustalmy:\n\n- MVP:\n  - match level (low/medium/high) dla wszystkich ról,\n  - dodatkowo scoring 0–100 TYLKO dla ról masowych, z prostym, wyjaśnialnym algorytmem,\n- brak automatycznego odrzucania kandydatów,\n- pełna transparentność czynników scoringu w UI.\n\nCzyli:\n- koncept scoringu wraca częściowo (masówki),\n- dla reszty zostajemy przy \"bezpieczniejszym\" modelu.\n\nJeśli wszyscy są OK, możemy traktować to jako finalny zakres.\n\nMarek\n\n"
+  }
+}

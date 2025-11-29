@@ -1,0 +1,36 @@
+{
+  "source_file": "DFL-CITYDESK-DESKS.json",
+  "metadata": {
+    "summary": "Dyskutowano o założeniach dla modelu rezerwacji biurek w systemie DeskFlow, uwzględniając problem \"ghost bookings\" i opcję overbookingu.",
+    "client_name": "DeskFlow.io",
+    "project_name": "DeskFlow Model Rezerwacji Biurek",
+    "category": "Product Development",
+    "participants": [
+      "Marta Wilczyńska",
+      "Paweł Adamik",
+      "Joanna Mróz"
+    ],
+    "is_new_project": true,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Wprowadzić check-in w aplikacji lub przez QR, auto-cancel po 30 minutach i opcjonalne overbooking per strefa.",
+        "by": "Marta Wilczyńska",
+        "date": "2025-03-18"
+      },
+      {
+        "decision": "Brak overbookingu w MVP z możliwością późniejszego włączenia.",
+        "by": "Joanna Mróz",
+        "date": "2025-03-18"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Pracownicy mogą rezerwować biurko na cały dzień, maksymalnie 10 przyszłych rezerwacji na osobę bez overbookingu, dostępność stref: quiet zone, open space, phone booths widoczna dla wszystkich."
+    ]
+  },
+  "original_data": {
+    "subject": "DeskFlow – model rezerwacji biurek (wstępna propozycja)",
+    "context": "[Marta Wilczyńska - 2025-03-18T09:05:00]: Cześć Pawle,\nwstępnie zakładamy:\n\n1. Rezerwacje:\n   - pracownicy mogą rezerwować biurko na cały dzień,\n   - maks. 10 przyszłych rezerwacji na osobę,\n   - brak overbookingu – jeśli biurko zajęte, nie da się go zarezerwować.\n\n2. Strefy:\n   - quiet zone,\n   - open space,\n   - phone booths.\n\n3. Widoczność:\n   - każdy widzi tylko dostępność, nie nazwiska innych użytkowników.\n\nDaj znać, czy możemy od tego startować.\n\nMarta\n\n--\nMarta Wilczyńska\nProduct Manager | DeskFlow.io\nDział: Workplace SaaS\n\n[Paweł Adamik - 2025-03-18T09:44:00]: Cześć,\nto jest dobry punkt startu, ale:\n\n- w praktyce mamy problem z \"ghost bookings\":\n  - ktoś rezerwuje biurko i się nie pojawia,\n  - realnie biurko stoi puste.\n\nChcę:\n- opcję lekkiego overbookingu (np. 110% miejsc),\n- dodatkowo: auto-zwolnienie biurka, jeśli użytkownik się nie \"zameldował\" w ciągu 30 minut od rozpoczęcia rezerwacji.\n\nRyzyko: bez tego system nie poprawi realnej dostępności.\n\nPaweł\n\n--\nPaweł Adamik\nHead of Operations | CityDesk\n\n[Marta Wilczyńska - 2025-03-18T10:20:00]: OK, czyli zmieniamy założenia:\n\n- wprowadzamy:\n  - check-in w aplikacji lub przez QR na biurku,\n  - auto-cancel po 30 minutach bez check-inu,\n  - opcjonalne overbooking per strefa (np. 10% dla open space).\n\nNa MVP proponuję:\n- domyślnie overbooking wyłączony,\n- ale konfiguracja dostępna w panelu admina (możecie sami włączyć na wybranych piętrach).\n\nBrzmi sensownie?\n\nMarta\n\n[Joanna Mróz - 2025-03-18T11:05:00]: Hej,\nto jest kompromis, którego szukaliśmy:\n\n- na start:\n  - brak overbookingu (żeby najpierw przyzwyczaić ludzi),\n  - check-in + auto-cancel po 30 minutach,\n- po 2–3 miesiącach:\n  - włączymy overbooking tylko w open space, na poziomie 5–10%.\n\nW praktyce wracamy więc do \"braku overbookingu\" w MVP, ale już z mechanizmem, który później pozwoli to bezboleśnie rozszerzyć.\n\nJoanna\n\n--\nJoanna Mróz\nCommunity Manager | CityDesk\n\n"
+  }
+}
