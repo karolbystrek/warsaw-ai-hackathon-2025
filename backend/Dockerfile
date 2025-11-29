@@ -31,21 +31,21 @@ RUN apt-get install libpq-dev python3-dev gcc gettext -y
 RUN apt-get install g++ cmake libbz2-dev libxml2-dev -y
 RUN apt-get install pkg-config libxml2-dev libxmlsec1-dev libxmlsec1-openssl -y
 
-COPY ./backend/requirements.txt /code/requirements.txt
+COPY ./backend/requirements.txt /code/backend/requirements.txt
 
-RUN pip install --no-cache-dir --upgrade -r /code/requirements.txt
+RUN pip install --no-cache-dir --upgrade -r /code/backend/requirements.txt
 
 ENV CI_COMMIT_SHA=$CI_COMMIT_SHA
 ENV CI_COMMIT_SHORT_SHA=$CI_COMMIT_SHORT_SHA
 ENV BUILD_TIME=$BUILD_TIME
 
-COPY ./backend/app /code/app
-COPY ./backend/app /code/app
-COPY ./backend/app /code/static
-COPY ./backend/config /code/config
+COPY ./backend/app /code/backend/app
+COPY ./backend/app /code/backend/app
+COPY ./backend/app /code/backend/static
+COPY ./backend/config /code/backend/config
 
 EXPOSE 80
 
 HEALTHCHECK --interval=5m --timeout=2m --start-period=1m \
    CMD curl -f --retry 6 --max-time 5 --retry-delay 10 --retry-max-time 60 "http://127.0.0.1:80/healthcheck" || bash -c 'kill -s 15 1 && (sleep 30; kill -s 9 1)'
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0","--port", "80", "--log-config", "/code/config/log.yaml"]
+CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0","--port", "80", "--log-config", "/code/backend/config/log.yaml"]

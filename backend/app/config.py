@@ -1,12 +1,14 @@
 import os
 from enum import Enum
 
+import redis
 from pydantic.v1 import BaseSettings
 
 
 class Settings(BaseSettings):
     debug: bool = False
-    database_url: str = 'sqlite+aiosqlite:///test.db'
+    database_url: str = 'postgresql+psycopg://admin:admin@postgres_m2k:5432/m2k'
+    redis_conn: str = redis.from_url("redis://127.0.0.1:6379")
 
     class Config:
         env_file = ".env"

@@ -1,10 +1,7 @@
-
-
 import enum
 from datetime import datetime, date
 from typing import List, Optional
 
-from .mail import EmailMessage
 from sqlalchemy import (
     Boolean,
     Date,
@@ -25,7 +22,7 @@ from sqlalchemy.orm import (
     relationship,
 )
 
-from ..database import Base
+from backend.app.database import Base
 
 
 class EmailThread(Base):

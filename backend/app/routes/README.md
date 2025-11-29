@@ -1,26 +1,20 @@
 ## Emails
 get email by id
+mails/id
 get email by thread
-get email by categories
-get email by project
+mails/thread/id
 get email all
+mails
 
-upload all emails
+upload emails
+mails/upload
 
 ## Threads
 get thread by id
-get thread by category
-get thread by project
+threads/id
 get thread all
-
-## Categories
-get category by id
-get category by project
-get category all
-
-## Projects
-get project by id
-get project all
+threads
 
 ## Chat
 send message
+chat
