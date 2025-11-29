@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     cyfronet_api_key: str = os.getenv("CYFRONET_API_KEY", "")
     pinecone_api_key: str = os.getenv("PINECONE_API_KEY", "")
     pinecone_index_name: str = os.getenv("PINECONE_INDEX_NAME", "hackaton-rag")
-    processed_metadata_folder: str = os.getenv("PROCESSED_METADATA_FOLDER", "../processed_metadata")
+    # processed_metadata_folder removed - RAG now uses PostgreSQL database
 
     class Config:
         env_file = ".env"

@@ -1,16 +1,18 @@
 """Chat API endpoints - połączenie z frontendem"""
 from fastapi import APIRouter, HTTPException, Depends
 from typing import Union
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..schemas.chat import ChatRequest, ChatResponse, ChatErrorResponse, ThreadResponse
 from ..services.rag_service import RAGService
+from ..database import get_db
 
 router = APIRouter(prefix="/chat", tags=["chat"])
 
 
-def get_rag_service() -> RAGService:
-    """Dependency injection dla RAGService"""
-    return RAGService()
+def get_rag_service(db: AsyncSession = Depends(get_db)) -> RAGService:
+    """Dependency injection dla RAGService z database session"""
+    return RAGService(db_session=db)
 
 
 @router.post(
@@ -111,7 +113,7 @@ async def get_thread(
         ThreadResponse z metadanymi i treścią wątku
     """
     try:
-        thread_data = rag_service.get_thread(thread_id)
+        thread_data = await rag_service.get_thread(thread_id)
         
         if thread_data is None:
             raise HTTPException(

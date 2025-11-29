@@ -45,12 +45,15 @@ services:
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
       - REDIS_URL=redis://redis:6379
+      # Anonymization service - not implemented yet
+      # - ANONYMIZATION_SERVICE_URL=${ANONYMIZATION_SERVICE_URL:-http://anonymization:8001}
     depends_on:
       redis:
         condition: service_healthy
       db:
         condition: service_healthy
     command: [ "python", "backend/app/worker.py" ]
+    restart: unless-stopped
 
   backend_api:
     container_name: backend_api
@@ -67,9 +70,6 @@ services:
       - PINECONE_API_KEY=${PINECONE_API_KEY}
       - CYFRONET_API_KEY=${CYFRONET_API_KEY}
       - PINECONE_INDEX_NAME=${PINECONE_INDEX_NAME:-hackaton-rag}
-      - PROCESSED_METADATA_FOLDER=/code/processed_metadata
-    volumes:
-      - ./processed_metadata:/code/processed_metadata:ro
     depends_on:
       db:
         condition: service_healthy
@@ -79,6 +79,13 @@ services:
       - db
     ports:
       - 4000:80
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/healthcheck"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
   frontend:
     container_name: frontend
     hostname: frontend

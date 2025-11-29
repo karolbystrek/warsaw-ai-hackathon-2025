@@ -8,8 +8,11 @@ from typing import List, Dict, Optional
 from pydantic import BaseModel, Field, ValidationError
 from openai import OpenAI
 from pinecone import Pinecone
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..config import settings
+from ..models import EmailThread, EmailMessage
 
 
 class Citation(BaseModel):
@@ -26,7 +29,7 @@ class RAGResponse(BaseModel):
 
 
 class RAGService:
-    def __init__(self):
+    def __init__(self, db_session: Optional[AsyncSession] = None):
         # Klient do embeddings (OpenAI)
         self.client_embeddings = OpenAI(api_key=settings.openai_api_key)
         
@@ -41,7 +44,7 @@ class RAGService:
         self.index = pc.Index(settings.pinecone_index_name)
         
         self.namespace = "emails"
-        self.input_folder = settings.processed_metadata_folder
+        self.db_session = db_session  # Database session dla dostępu do wątków
 
     def get_embedding(self, text: str) -> List[float]:
         """Generuje embedding dla tekstu używając OpenAI"""
@@ -66,45 +69,89 @@ class RAGService:
         )
         return results['matches']
 
-    def fetch_full_content(self, matches: List[Dict]) -> tuple[str, Dict[str, str], List[str]]:
-        """Pobiera pełną treść dokumentów z dysku
+    async def fetch_full_content(self, matches: List[Dict]) -> tuple[str, Dict[str, str], List[str]]:
+        """Pobiera pełną treść dokumentów z bazy danych PostgreSQL
         
         Returns:
             tuple: (context_text, file_contents_map, thread_ids)
         """
+        if not self.db_session:
+            raise ValueError("Database session not provided to RAGService")
+        
         documents_str = []
         file_contents_map = {}
         thread_ids = []
         
         for match in matches:
-            filename = match['metadata'].get('s3_ref_id')
-            filepath = os.path.join(self.input_folder, filename)
+            # Pinecone metadata zawiera 's3_ref_id' - to odpowiednik thread_id
+            thread_identifier = match['metadata'].get('s3_ref_id', '')
             
-            # Ekstraktuj thread_id (nazwa pliku bez .json)
-            thread_id = filename.replace('.json', '') if filename.endswith('.json') else filename
-            thread_ids.append(thread_id)
+            # Usuń .json jeśli jest
+            thread_id_clean = thread_identifier.replace('.json', '')
             
             try:
-                with open(filepath, 'r', encoding='utf-8') as f:
-                    data = json.load(f)
+                # Pobierz thread z bazy danych po ID lub metadata_
+                stmt = select(EmailThread).where(
+                    (EmailThread.id == int(thread_id_clean)) if thread_id_clean.isdigit()
+                    else (EmailThread.metadata_.isnot(None))
+                )
+                result = await self.db_session.execute(stmt)
+                thread = result.scalar_one_or_none()
                 
-                meta = data['metadata']
-                orig = data['original_data']
-                full_context = orig.get('context', '')
+                if not thread:
+                    continue
                 
-                file_contents_map[filename] = full_context
+                # Pobierz wszystkie emaile z tego wątku
+                stmt_emails = select(EmailMessage).where(
+                    EmailMessage.thread_id == thread.id
+                ).order_by(EmailMessage.date)
+                
+                result_emails = await self.db_session.execute(stmt_emails)
+                emails = result_emails.scalars().all()
+                
+                if not emails:
+                    continue
+                
+                thread_ids.append(str(thread.id))
+                
+                # Zbuduj context z emaili
+                full_context = ""
+                for email in emails:
+                    email_context = f"""
+                    Od: {email.from_address}
+                    Do: {email.to_address}
+                    Data: {email.date}
+                    Temat: {email.topic}
+                    
+                    {email.content}
+                    
+                    ---
+                    """
+                    full_context += email_context
+                
+                file_contents_map[thread_identifier] = full_context
+                
+                # Metadata z identifiers jeśli są dostępne
+                project_name = ""
+                subject = emails[0].topic if emails else ""
+                
+                if thread.metadata_:
+                    # Jeśli metadata_ zawiera prawdziwe dane
+                    project_name = thread.metadata_.get('project_name', '')
+                    subject = thread.metadata_.get('subject', subject)
                 
                 doc_context = f"""
-                --- DOKUMENT ID: {filename} ---
-                PROJEKT: {meta.get('project_name')}
-                TEMAT: {orig.get('subject')}
+                --- DOKUMENT ID: {thread_identifier} (Thread #{thread.id}) ---
+                PROJEKT: {project_name}
+                TEMAT: {subject}
                 TREŚĆ:
                 {full_context}
                 -------------------------------
                 """
                 documents_str.append(doc_context)
                 
-            except FileNotFoundError:
+            except Exception as e:
+                print(f"Błąd pobierania wątku {thread_identifier}: {e}")
                 continue
         
         return "\n".join(documents_str), file_contents_map, thread_ids
@@ -177,7 +224,7 @@ class RAGService:
             return None
         
         # B. Hydrate
-        context_text, file_contents_map, thread_ids = self.fetch_full_content(matches)
+        context_text, file_contents_map, thread_ids = await self.fetch_full_content(matches)
         
         # C. Generate
         system_prompt = """
@@ -256,30 +303,92 @@ class RAGService:
             print(f"Błąd komunikacji z LLM: {e}")
             return None
 
-    def get_thread(self, thread_id: str) -> Optional[Dict]:
-        """Pobiera pełne dane wątku emailowego po thread_id
+    async def get_thread(self, thread_id: str) -> Optional[Dict]:
+        """Pobiera pełne dane wątku emailowego z bazy danych
         
         Args:
-            thread_id: ID wątku (nazwa pliku bez .json)
+            thread_id: ID wątku (integer lub string)
             
         Returns:
             Dict z danymi wątku lub None jeśli nie znaleziono
         """
-        # Dodaj .json jeśli nie ma
-        filename = thread_id if thread_id.endswith('.json') else f"{thread_id}.json"
-        filepath = os.path.join(self.input_folder, filename)
+        if not self.db_session:
+            raise ValueError("Database session not provided to RAGService")
         
         try:
-            with open(filepath, 'r', encoding='utf-8') as f:
-                data = json.load(f)
+            # Konwertuj thread_id na int jeśli to możliwe
+            thread_id_int = int(thread_id) if thread_id.isdigit() else None
             
-            # Dodaj thread_id do danych
-            data['thread_id'] = thread_id.replace('.json', '')
-            return data
+            if thread_id_int:
+                # Pobierz thread po ID
+                thread = await self.db_session.get(EmailThread, thread_id_int)
+            else:
+                # Szukaj w metadata_ (jeśli to placeholder jak <thread_001>)
+                stmt = select(EmailThread).where(
+                    EmailThread.metadata_.isnot(None)
+                )
+                result = await self.db_session.execute(stmt)
+                threads = result.scalars().all()
+                
+                # Znajdź thread który ma ten identyfikator
+                thread = None
+                for t in threads:
+                    if t.metadata_ and thread_id in t.metadata_:
+                        thread = t
+                        break
             
-        except FileNotFoundError:
-            print(f"Nie znaleziono wątku: {thread_id}")
-            return None
+            if not thread:
+                return None
+            
+            # Pobierz wszystkie emaile z wątku
+            stmt_emails = select(EmailMessage).where(
+                EmailMessage.thread_id == thread.id
+            ).order_by(EmailMessage.date)
+            
+            result_emails = await self.db_session.execute(stmt_emails)
+            emails = result_emails.scalars().all()
+            
+            # Zbuduj strukturę odpowiedzi
+            metadata = {
+                "thread_id": thread.id,
+                "started_at": str(thread.started_at) if thread.started_at else None,
+                "last_message_at": str(thread.last_message_at) if thread.last_message_at else None,
+            }
+            
+            # Dodaj identifiers jeśli są
+            if thread.metadata_:
+                metadata.update(thread.metadata_)
+            
+            # Pierwsza wiadomość jako podstawowe info
+            if emails:
+                first_email = emails[0]
+                metadata["subject"] = first_email.topic
+                metadata["from"] = first_email.from_address
+                metadata["to"] = first_email.to_address
+            
+            # Zbuduj pełny context
+            messages = []
+            for email in emails:
+                messages.append({
+                    "id": email.id,
+                    "from": email.from_address,
+                    "to": email.to_address,
+                    "cc": email.cc_addresses,
+                    "date": str(email.date) if email.date else None,
+                    "subject": email.topic,
+                    "content": email.content
+                })
+            
+            return {
+                "thread_id": str(thread.id),
+                "source_file": f"thread_{thread.id}.txt",
+                "metadata": metadata,
+                "original_data": {
+                    "messages": messages,
+                    "total_messages": len(messages)
+                }
+            }
+            
         except Exception as e:
-            print(f"Błąd wczytywania wątku {thread_id}: {e}")
+            print(f"Błąd pobierania wątku {thread_id}: {e}")
             return None

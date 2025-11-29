@@ -17,6 +17,7 @@ from ..schemas.email import Email, EmailMessageSchema
 from ..schemas.status import StatusSchema
 from ..utils.data_parser import parse_email_text
 from ..utils.task import process_emails
+from ..utils.text_anonymizer.core import anonymize
 
 router = APIRouter(
     prefix="/mails",
@@ -134,29 +135,37 @@ async def upload_emails(
 
         thread_ids.append(thread.id)
 
+        # Zapisz ORYGINALNE emaile do bazy (przed anonimizacją)
         for email in parsed_emails:
-            # Jeśli masz logikę thread_id — możesz ją dobrać tu.
-            # Na razie zakładamy, że thread_id = 1 albo tworzysz nowy.
-            # thread_id = await ensure_thread_exists(db)
-
+            # Konwertuj listy to/cc na stringi
+            to_list = email.to if isinstance(email.to, list) else ([email.to] if email.to else [])
+            to_val = ", ".join(to_list)
+            
+            cc_list = email.cc if isinstance(email.cc, list) else ([email.cc] if email.cc else [])
+            cc_val = ", ".join(cc_list)
+            
             new_email = EmailMessage(
                 thread_id=thread.id,
-                from_address=email.from_,
-                to_address=email.to,
-                cc_addresses=email.cc,
+                from_address=email.from_ or "",
+                to_address=to_val,
+                cc_addresses=cc_val,
                 date=email.date,
-                topic=email.topic,
-                content=email.content
+                topic=email.topic or "",
+                content=email.content or "",
+                processed=False  # Oznacz jako nieprzetworzone
             )
             saved_messages.append(new_email)
 
     try:
         db.add_all(saved_messages)
-        await db.flush()
-
+        await db.flush()  # Flush żeby dostać ID
+        
+        # Teraz możemy pobrać ID po flush
         email_ids = [email.id for email in saved_messages]
-        await db.commit()
+        
+        await db.commit()  # Commit do bazy
 
+        # Enqueue AFTER commit, żeby worker miał dane
         if email_ids:
             queue.enqueue(process_emails, email_ids)
             logger.info(f"Enqueued {len(email_ids)} emails for processing.")
