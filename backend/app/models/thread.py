@@ -25,7 +25,7 @@ from sqlalchemy.orm import (
 from backend.app.database import Base
 
 
-class SearchBy(str, Enum):
+class SearchBy(str, enum.Enum):
     PROJECTS = "projects"
     CLIENTS = "clients"
     DEADLINE = "deadlines"

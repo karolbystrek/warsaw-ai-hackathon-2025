@@ -30,15 +30,18 @@ async def get_threads(
 
     threads: list[ThreadMessageSchema] = []
     for thread_id, group in groupby(unfucked_emails, key=attrgetter("thread_id")):
+        thread = thread_map.get(thread_id)
+        identifiers = thread.identifiers or {}
+
         threads.append(
             ThreadMessageSchema(
                 thread_id=thread_id,
-                emails=[e for e in group],
-                project_name=thread_map[thread_id].project_name,
-                client_name=None,
-                category=None,
-                summary=None,
-                decisions=None
+                project_name=identifiers.get("project_name", None),
+                client_name=identifiers.get("client_name", None),
+                category=identifiers.get("category", None),
+                summary=identifiers.get("summary", None),
+                decisions=identifiers.get("decisions", None),
+                emails=[EmailMessageSchema.from_orm(e) for e in group]
             )
         )
     return threads
