@@ -40,5 +40,4 @@ class EmailMessage(Base):
     topic: Mapped[Optional[str]] = mapped_column(String(500))
     content: Mapped[Optional[str]] = mapped_column(Text)
 
-    identifier_key: Mapped[str | None] = mapped_column(nullable=True)  # TODO list
-    identifier_value: Mapped[str | None] = mapped_column(nullable=True)  # TODO list
+    identifiers: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
