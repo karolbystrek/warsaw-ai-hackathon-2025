@@ -193,9 +193,6 @@ async def upload_emails(
                 topic=email.topic or "",
                 content=email.content or "",
                 processed=False  # Oznacz jako nieprzetworzone
-                topic=email.topic or "",
-                content=email.content or "",
-                processed=False  # Oznacz jako nieprzetworzone
             )
             saved_messages.append(new_email)
 
