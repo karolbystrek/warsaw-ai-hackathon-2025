@@ -32,26 +32,24 @@ class ChatErrorResponse(BaseModel):
     error: str = Field(..., description="Opis błędu")
 
 
-class ThreadMetadata(BaseModel):
-    """Metadata wątku emailowego"""
-    summary: Optional[str] = None
-    client_name: Optional[str] = None
-    project_name: Optional[str] = None
-    category: Optional[str] = None
-    participants: List[str] = Field(default_factory=list)
-    is_new_project: bool = False
-
-
-class ThreadOriginalData(BaseModel):
-    """Oryginalne dane wątku"""
-    subject: str
-    context: str
+class EmailMessageResponse(BaseModel):
+    """Pojedyncza wiadomość w wątku"""
+    id: int
+    from_: Optional[str] = Field(None, alias="from")
+    to: Optional[str] = None
+    cc: Optional[str] = None
+    date: Optional[str] = None
+    subject: Optional[str] = None
+    content: Optional[str] = None
+    
+    class Config:
+        populate_by_name = True
 
 
 class ThreadResponse(BaseModel):
     """Response dla GET /threads/{thread_id}"""
-    thread_id: str = Field(..., description="ID wątku (nazwa pliku bez .json)")
+    thread_id: str = Field(..., description="ID wątku")
     source_file: str = Field(..., description="Nazwa pliku źródłowego")
-    metadata: ThreadMetadata
-    original_data: ThreadOriginalData
+    metadata: dict = Field(default_factory=dict, description="Metadata wątku (anonymization mappings + LLM data)")
+    original_data: dict = Field(default_factory=dict, description="Oryginalne dane wątku (messages)")
     success: bool = Field(True)
