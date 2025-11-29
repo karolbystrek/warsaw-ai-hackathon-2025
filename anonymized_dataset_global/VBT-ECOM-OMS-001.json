@@ -1,36 +1,36 @@
 [
   {
-    "from": "[ENTITY_persName_208] <[ENTITY_EMAIL_171]>",
+    "from": "[ENTITY_persName_207] <[ENTITY_EMAIL_169]>",
     "to": [
-      "[ENTITY_persName_210] <[ENTITY_EMAIL_170]>",
-      "[ENTITY_persName_209] <[ENTITY_EMAIL_169]>"
+      "[ENTITY_persName_208] <[ENTITY_EMAIL_170]>",
+      "[ENTITY_persName_209] <[ENTITY_EMAIL_171]>"
     ],
     "date": "2025-01-15T09:18:00",
     "CC": null,
-    "topic": "[ENTITY_persName_191] – integracja z [ENTITY_orgName_148]",
-    "content": "Cześć,\nw ramach [ENTITY_persName_28] do statusu zamówień potrzebujemy:\n- dostęp do Order Management System ([ENTITY_orgName_147]: “OmniOrder v3”),\n- endpoint umożliwiający wyszukiwanie po: numerze zamówienia, numerze telefonu, adresie e-mail,\n- statusy: NEW, PAID, PACKING, SHIPPED, DELIVERED, RETURNED.\n\nCzy macie już publiczne API, czy będziemy robić dedykowy adapter?\n\n[ENTITY_persName_42]\n\n--\n[ENTITY_persName_208]\nProduct Owner | SZPILEX.ai"
+    "topic": "[ENTITY_persName_189] – integracja z [ENTITY_orgName_138]",
+    "content": "Cześć,\nw ramach [ENTITY_persName_30] do statusu zamówień potrzebujemy:\n- dostęp do Order Management System ([ENTITY_orgName_139]: “OmniOrder v3”),\n- endpoint umożliwiający wyszukiwanie po: numerze zamówienia, numerze telefonu, adresie e-mail,\n- statusy: NEW, PAID, PACKING, SHIPPED, DELIVERED, RETURNED.\n\nCzy macie już publiczne API, czy będziemy robić dedykowy adapter?\n\n[ENTITY_persName_43]\n\n--\n[ENTITY_persName_207]\nProduct Owner | SZPILEX.ai"
   },
   {
-    "from": "[ENTITY_persName_210] <[ENTITY_EMAIL_170]>",
+    "from": "[ENTITY_persName_208] <[ENTITY_EMAIL_170]>",
     "to": [
-      "[ENTITY_persName_208] <[ENTITY_EMAIL_171]>"
+      "[ENTITY_persName_207] <[ENTITY_EMAIL_169]>"
     ],
     "date": "2025-01-15T10:41:00",
     "CC": [
-      "[ENTITY_persName_209] <[ENTITY_EMAIL_169]>"
+      "[ENTITY_persName_209] <[ENTITY_EMAIL_171]>"
     ],
-    "topic": "[ENTITY_persName_191] – integracja z [ENTITY_orgName_148]",
-    "content": "Hej,\nmamy API GET /orders/search, ale:\n- obsługuje tylko numer zamówienia,\n- brak filtrowania po telefonie/mailu,\n- ograniczenie 5 req/s per client.\n\nRyzyko: voicebot może generować większy ruch – trzeba przetestować. Proponuję na start cache’owanie statusów w [ENTITY_geogName_9] co 5 min.\n\n[ENTITY_persName_35]\n\n--\n[ENTITY_persName_210]\nHead of IT | eCom Client"
+    "topic": "[ENTITY_persName_189] – integracja z [ENTITY_orgName_138]",
+    "content": "Hej,\nmamy API GET /orders/search, ale:\n- obsługuje tylko numer zamówienia,\n- brak filtrowania po telefonie/mailu,\n- ograniczenie 5 req/s per client.\n\nRyzyko: voicebot może generować większy ruch – trzeba przetestować. Proponuję na start cache’owanie statusów w [ENTITY_geogName_9] co 5 min.\n\n[ENTITY_persName_35]\n\n--\n[ENTITY_persName_208]\nHead of IT | eCom Client"
   },
   {
-    "from": "[ENTITY_persName_208] <[ENTITY_EMAIL_171]>",
+    "from": "[ENTITY_persName_207] <[ENTITY_EMAIL_169]>",
     "to": [
-      "[ENTITY_persName_210] <[ENTITY_EMAIL_170]>",
-      "[ENTITY_persName_209] <[ENTITY_EMAIL_169]>"
+      "[ENTITY_persName_208] <[ENTITY_EMAIL_170]>",
+      "[ENTITY_persName_209] <[ENTITY_EMAIL_171]>"
     ],
     "date": "2025-01-15T13:09:00",
     "CC": null,
-    "topic": "[ENTITY_persName_191] – integracja z [ENTITY_orgName_148]",
-    "content": "Decyzje po callu:\n- na MVP używamy GET /orders/search po numerze zamówienia,\n- identyfikacja: klient podaje numer zamówienia + 2 ostatnie cyfry telefonu,\n- wprowadzamy [ENTITY_geogName_9] cache dla statusów [ENTITY_orgName_149] i DELIVERED.\n\nZadania:\n- [ENTITY_persName_35] – [ENTITY_orgName_137] z [ENTITY_geogName_9] + test obciążeniowy (do 500 req/min) do [ENTITY_date_13],\n- ja – aktualizacja [ENTITY_placeName_1].\n\n[ENTITY_persName_42]"
+    "topic": "[ENTITY_persName_189] – integracja z [ENTITY_orgName_138]",
+    "content": "Decyzje po callu:\n- na MVP używamy GET /orders/search po numerze zamówienia,\n- identyfikacja: klient podaje numer zamówienia + 2 ostatnie cyfry telefonu,\n- wprowadzamy [ENTITY_geogName_9] cache dla statusów [ENTITY_orgName_140] i DELIVERED.\n\nZadania:\n- [ENTITY_persName_35] – [ENTITY_orgName_129] z [ENTITY_geogName_9] + test obciążeniowy (do 500 req/min) do [ENTITY_date_13],\n- ja – aktualizacja [ENTITY_placeName_1].\n\n[ENTITY_persName_43]"
   }
 ]

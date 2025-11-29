@@ -1,10 +1,12 @@
 [
   {
-    "from": "",
-    "to": [],
+    "from": "[ENTITY_orgName_94]",
+    "to": [
+      "[ENTITY_persName_134] <[ENTITY_EMAIL_115]>"
+    ],
     "date": "2025-04-08T09:02:00",
     "CC": null,
     "topic": "",
-    "content": ""
+    "content": "Hi Katarzyna,\n\nwe’d like to invite you to our upcoming webinar:\n\nTitle: Practical RAG Patterns for Enterprises – Beyond the Demo\nDate: [ENTITY_date_1]-04-24, 17:00–18:30 CET\nFormat: live webinar (Zoom)\nSpeakers:\n- [ENTITY_persName_160] – Head of AI, DataNimbus\n- Priya Rao – [ENTITY_orgName_96], CloudSense\n\nYou’ll learn:\n- how other SaaS vendors structure their documentation for RAG,\n- common pitfalls with permissions, [ENTITY_orgName_95],\n- real-world latency / cost trade-offs on vector DB + LLM stacks,\n- a short live demo of production [ENTITY_orgName_60] setups.\n\nRegistration link was sent in a separate calendar invite,\nbut you can also sign up via our portal using your work e-mail address.\n\nWe hope to see you there!\n\nBest regards,\nAI Cloud Alliance Events Team"
   }
 ]

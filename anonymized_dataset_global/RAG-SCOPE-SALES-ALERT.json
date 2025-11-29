@@ -1,17 +1,17 @@
 [
   {
-    "from": "[ENTITY_persName_134] <[ENTITY_EMAIL_117]>",
+    "from": "[ENTITY_persName_134] <[ENTITY_EMAIL_115]>",
     "to": [
-      "[ENTITY_persName_102] <[ENTITY_EMAIL_83]>",
+      "[ENTITY_persName_102] <[ENTITY_EMAIL_82]>",
       "[ENTITY_persName_156] <[ENTITY_EMAIL_131]>"
     ],
     "date": "2025-05-05T11:10:00",
     "CC": [
-      "[ENTITY_EMAIL_115]",
+      "[ENTITY_EMAIL_117]",
       "[ENTITY_EMAIL_119]",
       "[ENTITY_EMAIL_116]"
     ],
     "topic": "Re: RAG Docs – rozjazd deklaracji sprzedaży ze scope’em MVP",
-    "content": "Cześć,\n\ndzięki za transparentność – lepiej, że to wyszło teraz niż po “magicznej” prezentacji live na produkcie.\n\nStan faktyczny:\n- nasze MVP + Etap 2 NIE zakładają:\n  - ticketów ani logów jako źródła,\n- architektura ingestion/indexu JEST przygotowana na dodawanie nowych SourceType,\n  - ale to nie znaczy, że mamy zrobiony:\n    - redaction pipeline,\n    - DPIA,\n    - model uprawnień.\n\nPropozycja (żeby minimalnie “uratować” narrację sprzedażową):\n\n1) Komunikacja do klienta ([ENTITY_persName_13] – po Waszej stronie):\n   - że:\n     - “docelowa wizja obejmuje także wiedzę z ticketów i logów”,\n     - ale wymaga to osobnego projektu security & privacy,\n     - realny horyzont: “po [ENTITY_date_1], w uzgodnieniu z działami prawnymi i bezpieczeństwa”.\n\n2) Roadmapa:\n   - w naszym wewnętrznym materiale:\n     - dodajemy osobny epik:\n       - “RAG on operational data (tickets/logs) – under feasibility study”,\n     - BEZ żadnych dat na razie.\n\n3) Technicznie:\n   - w ingestion pipeline:\n     - zostawiamy “hook” na SourceType=TICKETS/LOGS,\n     - ale nic nie implementujemy, dopóki nie będzie zielonego światła z [ENTITY_orgName_94]/[ENTITY_orgName_87].\n\nJeśli trzeba, mogę dołączyć do calla z klientem\ni wytłumaczyć, że przy RAG-u wolimy się trzymać z dala od “ciemnej strony PII”,\nzamiast obiecywać nierealne rzeczy.\n\n[ENTITY_persName_126]"
+    "content": "Cześć,\n\ndzięki za transparentność – lepiej, że to wyszło teraz niż po “magicznej” prezentacji live na produkcie.\n\nStan faktyczny:\n- nasze MVP + Etap 2 NIE zakładają:\n  - ticketów ani logów jako źródła,\n- architektura ingestion/indexu JEST przygotowana na dodawanie nowych SourceType,\n  - ale to nie znaczy, że mamy zrobiony:\n    - redaction pipeline,\n    - DPIA,\n    - model uprawnień.\n\nPropozycja (żeby minimalnie “uratować” narrację sprzedażową):\n\n1) Komunikacja do klienta ([ENTITY_persName_14] – po Waszej stronie):\n   - że:\n     - “docelowa wizja obejmuje także wiedzę z ticketów i logów”,\n     - ale wymaga to osobnego projektu security & privacy,\n     - realny horyzont: “po [ENTITY_date_1], w uzgodnieniu z działami prawnymi i bezpieczeństwa”.\n\n2) Roadmapa:\n   - w naszym wewnętrznym materiale:\n     - dodajemy osobny epik:\n       - “RAG on operational data (tickets/logs) – under feasibility study”,\n     - BEZ żadnych dat na razie.\n\n3) Technicznie:\n   - w ingestion pipeline:\n     - zostawiamy “hook” na SourceType=TICKETS/LOGS,\n     - ale nic nie implementujemy, dopóki nie będzie zielonego światła z [ENTITY_orgName_87]/[ENTITY_orgName_80].\n\nJeśli trzeba, mogę dołączyć do calla z klientem\ni wytłumaczyć, że przy RAG-u wolimy się trzymać z dala od “ciemnej strony PII”,\nzamiast obiecywać nierealne rzeczy.\n\n[ENTITY_persName_126]"
   }
 ]

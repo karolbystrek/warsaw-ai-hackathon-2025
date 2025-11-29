@@ -1,48 +1,48 @@
 [
   {
-    "from": "[ENTITY_persName_220] <[ENTITY_EMAIL_184]>",
+    "from": "[ENTITY_persName_219] <[ENTITY_EMAIL_182]>",
     "to": [
-      "[ENTITY_persName_223] <[ENTITY_EMAIL_183]>"
+      "[ENTITY_persName_220] <[ENTITY_EMAIL_183]>"
     ],
     "date": "2025-03-12T09:10:00",
     "CC": [
-      "[ENTITY_persName_222] <[ENTITY_EMAIL_182]>"
+      "[ENTITY_persName_221] <[ENTITY_EMAIL_184]>"
     ],
-    "topic": "[ENTITY_persName_191] – zgłaszanie szkód komunikacyjnych – zakres MVP",
-    "content": "Cześć,\npodsumowując dzisiejsze warsztaty:\n- voicebot ma obsługiwać zgłoszenia szkód komunikacyjnych z OC i [ENTITY_orgName_179],\n- kanał: połączenia przychodzące z głównej infolinii,\n- identyfikacja klienta: PESEL + numer polisy lub numer rejestracyjny pojazdu,\n- integracja z systemem SZKODY v4 (API do zakładania sprawy).\n\nNa MVP proponuję, aby voicebot:\n- zbierał podstawowe dane o zdarzeniu (data, miejsce, liczba uczestników),\n- tworzył szkic zgłoszenia w SZKODY v4 z statusem \"DO WERYFIKACJI\",\n- przekazywał klientowi numer sprawy i orientacyjny czas kontaktu opiekuna.\n\nCzy zakres jest dla Was akceptowalny, czy na starcie oczekujecie również obsługi dosyłania dokumentów/zdjęć?\n\n[ENTITY_persName_221]\n\n--\n[ENTITY_persName_220]\nProject Manager | SZPILEX.ai\nDział: Insurance Solutions"
+    "topic": "[ENTITY_persName_189] – zgłaszanie szkód komunikacyjnych – zakres MVP",
+    "content": "Cześć,\npodsumowując dzisiejsze warsztaty:\n- voicebot ma obsługiwać zgłoszenia szkód komunikacyjnych z OC i [ENTITY_orgName_166],\n- kanał: połączenia przychodzące z głównej infolinii,\n- identyfikacja klienta: PESEL + numer polisy lub numer rejestracyjny pojazdu,\n- integracja z systemem SZKODY v4 (API do zakładania sprawy).\n\nNa MVP proponuję, aby voicebot:\n- zbierał podstawowe dane o zdarzeniu (data, miejsce, liczba uczestników),\n- tworzył szkic zgłoszenia w SZKODY v4 z statusem \"DO WERYFIKACJI\",\n- przekazywał klientowi numer sprawy i orientacyjny czas kontaktu opiekuna.\n\nCzy zakres jest dla Was akceptowalny, czy na starcie oczekujecie również obsługi dosyłania dokumentów/zdjęć?\n\n[ENTITY_persName_222]\n\n--\n[ENTITY_persName_219]\nProject Manager | SZPILEX.ai\nDział: Insurance Solutions"
   },
   {
-    "from": "[ENTITY_persName_223] <[ENTITY_EMAIL_183]>",
+    "from": "[ENTITY_persName_220] <[ENTITY_EMAIL_183]>",
     "to": [
-      "[ENTITY_persName_220] <[ENTITY_EMAIL_184]>"
+      "[ENTITY_persName_219] <[ENTITY_EMAIL_182]>"
     ],
     "date": "2025-03-12T10:02:00",
     "CC": [
-      "[ENTITY_persName_222] <[ENTITY_EMAIL_182]>"
+      "[ENTITY_persName_221] <[ENTITY_EMAIL_184]>"
     ],
-    "topic": "[ENTITY_persName_191] – zgłaszanie szkód komunikacyjnych – zakres MVP",
-    "content": "Cześć [ENTITY_persName_224],\nna MVP wystarczy:\n- zebranie podstawowych danych,\n- założenie sprawy,\n- przekazanie numeru szkody i czasu kontaktu.\n\nDosyłanie dokumentów/zdjęć zróbmy w drugim etapie (integracja z portalem klienta).\nWażne: klient musi usłyszeć wyraźnie, że zgłoszenie jest \"wstępne\" i wymaga potwierdzenia przez konsultanta.\n\nRyzyko: jeśli voicebot obieca coś więcej (np. gwarancję wypłaty), będziemy mieli problem w reklamacji.\n\n[ENTITY_persName_201]\n\n--\n[ENTITY_persName_223]\nKierownik ds. [ENTITY_orgName_180]"
+    "topic": "[ENTITY_persName_189] – zgłaszanie szkód komunikacyjnych – zakres MVP",
+    "content": "Cześć [ENTITY_persName_223],\nna MVP wystarczy:\n- zebranie podstawowych danych,\n- założenie sprawy,\n- przekazanie numeru szkody i czasu kontaktu.\n\nDosyłanie dokumentów/zdjęć zróbmy w drugim etapie (integracja z portalem klienta).\nWażne: klient musi usłyszeć wyraźnie, że zgłoszenie jest \"wstępne\" i wymaga potwierdzenia przez konsultanta.\n\nRyzyko: jeśli voicebot obieca coś więcej (np. gwarancję wypłaty), będziemy mieli problem w reklamacji.\n\n[ENTITY_persName_201]\n\n--\n[ENTITY_persName_220]\nKierownik ds. [ENTITY_orgName_167]"
   },
   {
-    "from": "[ENTITY_persName_222] <[ENTITY_EMAIL_182]>",
+    "from": "[ENTITY_persName_221] <[ENTITY_EMAIL_184]>",
     "to": [
-      "[ENTITY_persName_220] <[ENTITY_EMAIL_184]>",
-      "[ENTITY_persName_223] <[ENTITY_EMAIL_183]>"
+      "[ENTITY_persName_219] <[ENTITY_EMAIL_182]>",
+      "[ENTITY_persName_220] <[ENTITY_EMAIL_183]>"
     ],
     "date": "2025-03-12T11:20:00",
     "CC": null,
-    "topic": "[ENTITY_persName_191] – zgłaszanie szkód komunikacyjnych – zakres MVP",
-    "content": "Dodam jeszcze:\n- potrzebujemy osobnych ścieżek dla \"sprawcy\" i \"poszkodowanego\",\n- voicebot powinien od razu wychwytywać frazy typu \"wypadek z rannymi\" i wtedy przekierowywać do priorytetowej kolejki.\n\nProszę, żebyście uwzględnili te scenariusze w projektowaniu intencji.\n\n[ENTITY_persName_42]\n\n--\n[ENTITY_persName_222]\nProduct Owner – [ENTITY_orgName_181]"
+    "topic": "[ENTITY_persName_189] – zgłaszanie szkód komunikacyjnych – zakres MVP",
+    "content": "Dodam jeszcze:\n- potrzebujemy osobnych ścieżek dla \"sprawcy\" i \"poszkodowanego\",\n- voicebot powinien od razu wychwytywać frazy typu \"wypadek z rannymi\" i wtedy przekierowywać do priorytetowej kolejki.\n\nProszę, żebyście uwzględnili te scenariusze w projektowaniu intencji.\n\n[ENTITY_persName_43]\n\n--\n[ENTITY_persName_221]\nProduct Owner – [ENTITY_orgName_168]"
   },
   {
-    "from": "[ENTITY_persName_220] <[ENTITY_EMAIL_184]>",
+    "from": "[ENTITY_persName_219] <[ENTITY_EMAIL_182]>",
     "to": [
-      "[ENTITY_persName_223] <[ENTITY_EMAIL_183]>",
-      "[ENTITY_persName_222] <[ENTITY_EMAIL_182]>"
+      "[ENTITY_persName_220] <[ENTITY_EMAIL_183]>",
+      "[ENTITY_persName_221] <[ENTITY_EMAIL_184]>"
     ],
     "date": "2025-03-12T12:55:00",
     "CC": null,
-    "topic": "[ENTITY_persName_191] – zgłaszanie szkód komunikacyjnych – zakres MVP",
-    "content": "Podsumowanie:\n- MVP: szkody OC/[ENTITY_orgName_179], zgłoszenia wstępne, bez dokumentów,\n- osobne ścieżki dla sprawcy/poszkodowanego,\n- intencja \"wypadek z rannymi\" → priorytetowa kolejka,\n- integracja z SZKODY v4 – tworzenie sprawy \"DO WERYFIKACJI\".\n\nZamykam tę nitkę i przechodzę z zespołem do projektowania dialogów.\n\n[ENTITY_persName_221]"
+    "topic": "[ENTITY_persName_189] – zgłaszanie szkód komunikacyjnych – zakres MVP",
+    "content": "Podsumowanie:\n- MVP: szkody OC/[ENTITY_orgName_166], zgłoszenia wstępne, bez dokumentów,\n- osobne ścieżki dla sprawcy/poszkodowanego,\n- intencja \"wypadek z rannymi\" → priorytetowa kolejka,\n- integracja z SZKODY v4 – tworzenie sprawy \"DO WERYFIKACJI\".\n\nZamykam tę nitkę i przechodzę z zespołem do projektowania dialogów.\n\n[ENTITY_persName_222]"
   }
 ]

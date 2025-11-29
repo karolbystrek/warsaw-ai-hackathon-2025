@@ -1,40 +1,40 @@
 [
   {
-    "from": "[ENTITY_persName_29] <[ENTITY_EMAIL_22]>",
+    "from": "[ENTITY_persName_28] <[ENTITY_EMAIL_21]>",
     "to": [
-      "[ENTITY_orgName_171]IL_21]>"
+      "Zespół CX TelGO <[ENTITY_EMAIL_22]>"
     ],
     "date": "2025-04-05T09:10:00",
     "CC": [
-      "[ENTITY_EMAIL_23]"
+      "[ENTITY_EMAIL_20]"
     ],
-    "topic": "[ENTITY_orgName_161] – prośba o finalne copy komunikatów (diagnostyka)",
-    "content": "Cześć,\n\npotrzebujemy od Was finalnych tekstów komunikatów:\n- ekran startowy (powitanie),\n- informacja o teście linii,\n- propozycja reboot’u,\n- komunikat o kolejce testów (gdy przekroczymy limity [ENTITY_orgName_22]).\n\nNa razie mamy robocze wersje z warsztatu,\nale zanim puścimy to na 100% ruchu,\nchciałbym mieć copy “po Waszej stronie” zatwierdzone.\n\nJeśli podrzucicie finalne brzmienie do środy ([ENTITY_date_1]-[ENTITY_date_15]-[ENTITY_date_14]),\nwciągniemy to do sprintu i pójdzie od razu na produkcję.\n\n[ENTITY_persName_56]\n\n--\n[ENTITY_persName_29]\nProduct Manager – Telco Automation | SZPILEX.ai"
+    "topic": "[ENTITY_orgName_153] – prośba o finalne copy komunikatów (diagnostyka)",
+    "content": "Cześć,\n\npotrzebujemy od Was finalnych tekstów komunikatów:\n- ekran startowy (powitanie),\n- informacja o teście linii,\n- propozycja reboot’u,\n- komunikat o kolejce testów (gdy przekroczymy limity [ENTITY_orgName_21]).\n\nNa razie mamy robocze wersje z warsztatu,\nale zanim puścimy to na 100% ruchu,\nchciałbym mieć copy “po Waszej stronie” zatwierdzone.\n\nJeśli podrzucicie finalne brzmienie do środy ([ENTITY_date_1]-[ENTITY_date_15]-[ENTITY_date_14]),\nwciągniemy to do sprintu i pójdzie od razu na produkcję.\n\n[ENTITY_persName_58]\n\n--\n[ENTITY_persName_28]\nProduct Manager – Telco Automation | SZPILEX.ai"
   },
   {
-    "from": "Zespół CX TelGO <[ENTITY_EMAIL_21]>",
+    "from": "Zespół CX TelGO <[ENTITY_EMAIL_22]>",
     "to": [
-      "[ENTITY_persName_29] <[ENTITY_EMAIL_22]>"
+      "[ENTITY_persName_28] <[ENTITY_EMAIL_21]>"
     ],
     "date": "2025-04-16T11:25:00",
     "CC": [
-      "[ENTITY_EMAIL_23]",
+      "[ENTITY_EMAIL_20]",
       "[ENTITY_EMAIL_179]"
     ],
-    "topic": "Re: [ENTITY_orgName_161] – prośba o finalne copy komunikatów (diagnostyka)",
-    "content": "Cześć [ENTITY_persName_56],\n\ndopiero teraz odkryliśmy, że ten mail utknął nam w folderze “Do akceptacji” – przepraszamy za obsuwę.\n\nZakładam, że już coś wdrożyliście (słyszeliśmy od agentów, że bot mówi “Sprawdzam parametry Twojej linii…”),\nale mimo wszystko podrzucamy nasze propozycje:\n\n1) Powitanie:\n   - “Cześć, tu automatyczny asystent [ENTITY_orgName_30]. Pomogę Ci sprawdzić, co dzieje się z Twoim internetem.”\n\n2) Test linii:\n   - zamiast:\n     - “Wykonuję test linii. To potrwa kilka sekund.”\n   - proponujemy:\n     - “Sprawdzam teraz jakość Twojego łącza. To może potrwać chwilkę, proszę zostań na linii.”\n\n3) Reboot:\n   - obecne (z nagrań):\n     - “Za chwilę zdalnie zrestartuję Twój router.”\n   - proponujemy:\n     - “Możemy zdalnie uruchomić ponownie Twój router. W tym czasie internet na chwilę przestanie działać. Czy się zgadzasz?”\n\n4) Kolejka testów:\n   - “Mamy w tej chwili kolejkę testów. Możemy przyjąć zgłoszenie awarii lub połączyć Cię z konsultantem.”\n\nRozumiemy, że część z tego wymaga przeorania promptów,\nale woleliśmy dosłać to późno niż wcale – bo obecne komunikaty są momentami zbyt techniczne.\n\nDaj znać:\n- co jest realne do wprowadzenia w najbliższych sprintach,\n- a co zostawimy na później.\n\nCX TelGO"
+    "topic": "Re: [ENTITY_orgName_153] – prośba o finalne copy komunikatów (diagnostyka)",
+    "content": "Cześć [ENTITY_persName_58],\n\ndopiero teraz odkryliśmy, że ten mail utknął nam w folderze “Do akceptacji” – przepraszamy za obsuwę.\n\nZakładam, że już coś wdrożyliście (słyszeliśmy od agentów, że bot mówi “Sprawdzam parametry Twojej linii…”),\nale mimo wszystko podrzucamy nasze propozycje:\n\n1) Powitanie:\n   - “Cześć, tu automatyczny asystent [ENTITY_orgName_28]. Pomogę Ci sprawdzić, co dzieje się z Twoim internetem.”\n\n2) Test linii:\n   - zamiast:\n     - “Wykonuję test linii. To potrwa kilka sekund.”\n   - proponujemy:\n     - “Sprawdzam teraz jakość Twojego łącza. To może potrwać chwilkę, proszę zostań na linii.”\n\n3) Reboot:\n   - obecne (z nagrań):\n     - “Za chwilę zdalnie zrestartuję Twój router.”\n   - proponujemy:\n     - “Możemy zdalnie uruchomić ponownie Twój router. W tym czasie internet na chwilę przestanie działać. Czy się zgadzasz?”\n\n4) Kolejka testów:\n   - “Mamy w tej chwili kolejkę testów. Możemy przyjąć zgłoszenie awarii lub połączyć Cię z konsultantem.”\n\nRozumiemy, że część z tego wymaga przeorania promptów,\nale woleliśmy dosłać to późno niż wcale – bo obecne komunikaty są momentami zbyt techniczne.\n\nDaj znać:\n- co jest realne do wprowadzenia w najbliższych sprintach,\n- a co zostawimy na później.\n\nCX TelGO"
   },
   {
-    "from": "[ENTITY_persName_29] <[ENTITY_EMAIL_22]>",
+    "from": "[ENTITY_persName_28] <[ENTITY_EMAIL_21]>",
     "to": [
-      "[ENTITY_orgName_171]IL_21]>"
+      "Zespół CX TelGO <[ENTITY_EMAIL_22]>"
     ],
     "date": "2025-04-16T13:02:00",
     "CC": [
-      "[ENTITY_EMAIL_23]",
+      "[ENTITY_EMAIL_20]",
       "[ENTITY_EMAIL_179]"
     ],
-    "topic": "Re: [ENTITY_orgName_161] – prośba o finalne copy komunikatów (diagnostyka)",
-    "content": "Cześć,\n\ndzięki za copy – faktycznie, czas odpowiedzi trochę nam się rozjechał z planem, ale nic straconego :)\n\nStan na dziś:\n- mamy na produkcji:\n  - robocze teksty z warsztatu,\n  - część z nich pokrywa się z Waszymi propozycjami, część jest mniej “ludzka”.\n\nPropozycja:\n1) Krótki termin (najbliższy sprint):\n   - wymienimy komunikaty:\n     - test linii,\n     - reboot routera,\n   - to są zmiany “1:1” w scenariuszu, bez wpływu na integracje.\n\n2) Kolejny sprint:\n   - przejedziemy całość promptów z Wami na callu\n   - i zrobimy cleanup językowy,\n   - plus mini A/B test na 10–20% ruchu (sprawdzimy, jak wpływa to na [ENTITY_orgName_36]).\n\nDla jasności:\n- nie cofniemy się do “zero” – bot już żyje na produkcji,\n- ale potraktujemy ten pakiet copy jako “v2 języka”.\n\nWrzucę Wasze propozycje do [ENTITY_persName_199] jako osobny task,\nżeby nikt więcej nie miał wymówki, że “mail się zakopał” ;)\n\n[ENTITY_persName_56]"
+    "topic": "Re: [ENTITY_orgName_153] – prośba o finalne copy komunikatów (diagnostyka)",
+    "content": "Cześć,\n\ndzięki za copy – faktycznie, czas odpowiedzi trochę nam się rozjechał z planem, ale nic straconego :)\n\nStan na dziś:\n- mamy na produkcji:\n  - robocze teksty z warsztatu,\n  - część z nich pokrywa się z Waszymi propozycjami, część jest mniej “ludzka”.\n\nPropozycja:\n1) Krótki termin (najbliższy sprint):\n   - wymienimy komunikaty:\n     - test linii,\n     - reboot routera,\n   - to są zmiany “1:1” w scenariuszu, bez wpływu na integracje.\n\n2) Kolejny sprint:\n   - przejedziemy całość promptów z Wami na callu\n   - i zrobimy cleanup językowy,\n   - plus mini A/B test na 10–20% ruchu (sprawdzimy, jak wpływa to na [ENTITY_orgName_34]).\n\nDla jasności:\n- nie cofniemy się do “zero” – bot już żyje na produkcji,\n- ale potraktujemy ten pakiet copy jako “v2 języka”.\n\nWrzucę Wasze propozycje do [ENTITY_persName_198] jako osobny task,\nżeby nikt więcej nie miał wymówki, że “mail się zakopał” ;)\n\n[ENTITY_persName_58]"
   }
 ]

@@ -1,54 +1,54 @@
 [
   {
-    "from": "[ENTITY_persName_127] <[ENTITY_EMAIL_109]>",
+    "from": "[ENTITY_persName_127] <[ENTITY_EMAIL_108]>",
     "to": [
-      "[ENTITY_EMAIL_108]"
+      "[ENTITY_EMAIL_109]"
     ],
     "date": "2025-02-15T09:40:00",
     "CC": null,
-    "topic": "[ENTITY_orgName_81] – zakres dokumentów",
-    "content": "Cześć,\ntworzymy wewnętrznego asystenta [ENTITY_orgName_65] dla działu prawnego. Zakres:\n- wzory umów ramowych z klientami,\n- NDA (PL/EN),\n- standardowe klauzule RODO,\n- instrukcje do [ENTITY_placeName_11].\n\nCzy możemy indeksować również podpisane umowy klientów, czy ograniczamy się do wzorów?\n\n[ENTITY_persName_85]\n\n--\n[ENTITY_persName_127]\nProduct Manager – [ENTITY_orgName_80]"
+    "topic": "[ENTITY_orgName_72] – zakres dokumentów",
+    "content": "Cześć,\ntworzymy wewnętrznego asystenta [ENTITY_orgName_60] dla działu prawnego. Zakres:\n- wzory umów ramowych z klientami,\n- NDA (PL/EN),\n- standardowe klauzule RODO,\n- instrukcje do [ENTITY_placeName_11].\n\nCzy możemy indeksować również podpisane umowy klientów, czy ograniczamy się do wzorów?\n\n[ENTITY_persName_85]\n\n--\n[ENTITY_persName_127]\nProduct Manager – [ENTITY_orgName_73]"
   },
   {
     "from": "[ENTITY_persName_128] <[ENTITY_EMAIL_110]>",
     "to": [
-      "[ENTITY_persName_127] <[ENTITY_EMAIL_109]>"
+      "[ENTITY_persName_127] <[ENTITY_EMAIL_108]>"
     ],
     "date": "2025-02-15T11:03:00",
     "CC": null,
-    "topic": "[ENTITY_orgName_81] – zakres dokumentów",
-    "content": "[ENTITY_persName_130],\nna start indeksujmy tylko:\n- wzory umów,\n- zatwierdzone \"playbooki negocjacyjne\",\n- checklisty legal.\n\nPodpisane umowy klientów NIE (ryzyko poufności + złożoność). [ENTITY_orgName_65] ma pomagać w:\n- podsuwaniu propozycji klauzul,\n- wskazywaniu standardu vs propozycji klienta.\n\n[ENTITY_persName_129]\n\n--\n[ENTITY_persName_128]\nSenior Legal Counsel | SZPILEX.ai"
+    "topic": "[ENTITY_orgName_72] – zakres dokumentów",
+    "content": "[ENTITY_persName_130],\nna start indeksujmy tylko:\n- wzory umów,\n- zatwierdzone \"playbooki negocjacyjne\",\n- checklisty legal.\n\nPodpisane umowy klientów NIE (ryzyko poufności + złożoność). [ENTITY_orgName_60] ma pomagać w:\n- podsuwaniu propozycji klauzul,\n- wskazywaniu standardu vs propozycji klienta.\n\n[ENTITY_persName_129]\n\n--\n[ENTITY_persName_128]\nSenior Legal Counsel | SZPILEX.ai"
   },
   {
-    "from": "[ENTITY_persName_127] <[ENTITY_EMAIL_109]>",
+    "from": "[ENTITY_persName_127] <[ENTITY_EMAIL_108]>",
     "to": [
       "[ENTITY_persName_128] <[ENTITY_EMAIL_110]>",
       "[ENTITY_EMAIL_111]"
     ],
     "date": "2025-02-15T13:22:00",
     "CC": null,
-    "topic": "[ENTITY_orgName_81] – zakres dokumentów",
-    "content": "Cześć,\npropozycja encji do ekstrakcji:\n- PartyName, [ENTITY_placeName_12], [ENTITY_orgName_83], SLA_Level,\n- DataCategory (zwykłe / wrażliwe),\n- [ENTITY_orgName_82] (true/false).\n\nTe encje będziemy wykorzystywać do szybkiego porównywania wzorca z propozycją klienta. Czy coś jeszcze jest dla Was krytyczne?\n\n[ENTITY_persName_85]"
+    "topic": "[ENTITY_orgName_72] – zakres dokumentów",
+    "content": "Cześć,\npropozycja encji do ekstrakcji:\n- PartyName, [ENTITY_placeName_12], [ENTITY_orgName_75], SLA_Level,\n- DataCategory (zwykłe / wrażliwe),\n- [ENTITY_orgName_74] (true/false).\n\nTe encje będziemy wykorzystywać do szybkiego porównywania wzorca z propozycją klienta. Czy coś jeszcze jest dla Was krytyczne?\n\n[ENTITY_persName_85]"
   },
   {
     "from": "[ENTITY_persName_128] <[ENTITY_EMAIL_110]>",
     "to": [
-      "[ENTITY_persName_127] <[ENTITY_EMAIL_109]>"
+      "[ENTITY_persName_127] <[ENTITY_EMAIL_108]>"
     ],
     "date": "2025-02-15T14:55:00",
     "CC": null,
-    "topic": "[ENTITY_orgName_81] – zakres dokumentów",
+    "topic": "[ENTITY_orgName_72] – zakres dokumentów",
     "content": "Dodałabym:\n- TerminationNoticePeriod,\n- AutoRenewal (yes/no),\n- GoverningLaw.\n\nZ punktu widzenia ryzyka ważne jest też oznaczanie klauzul jako: standard / czerwone flagi / do negocjacji – nawet prostym tagiem.\n\n[ENTITY_persName_129]\n\n--\n[ENTITY_persName_128]\nSenior Legal Counsel | SZPILEX.ai"
   },
   {
-    "from": "[ENTITY_persName_127] <[ENTITY_EMAIL_109]>",
+    "from": "[ENTITY_persName_127] <[ENTITY_EMAIL_108]>",
     "to": [
       "[ENTITY_persName_128] <[ENTITY_EMAIL_110]>",
       "[ENTITY_EMAIL_111]"
     ],
     "date": "2025-02-16T09:10:00",
     "CC": null,
-    "topic": "[ENTITY_orgName_81] – zakres dokumentów",
-    "content": "Podsumowanie:\n- zakres: wzory umów, playbooki negocjacyjne, checklisty, bez podpisanych umów,\n- encje: PartyName, [ENTITY_placeName_12], [ENTITY_orgName_83], SLA_Level, DataCategory, [ENTITY_orgName_82], [ENTITY_orgName_84], AutoRenewal, [ENTITY_persName_131],\n- dodatkowe tagi: clause_risk_level (standard / red_flag / negotiable).\n\nRyzyko: błędne oznaczenie klauzuli → konieczny manualny przegląd na etapie pilota.\n\n[ENTITY_persName_85]"
+    "topic": "[ENTITY_orgName_72] – zakres dokumentów",
+    "content": "Podsumowanie:\n- zakres: wzory umów, playbooki negocjacyjne, checklisty, bez podpisanych umów,\n- encje: PartyName, [ENTITY_placeName_12], [ENTITY_orgName_75], SLA_Level, DataCategory, [ENTITY_orgName_74], [ENTITY_orgName_76], AutoRenewal, [ENTITY_persName_131],\n- dodatkowe tagi: clause_risk_level (standard / red_flag / negotiable).\n\nRyzyko: błędne oznaczenie klauzuli → konieczny manualny przegląd na etapie pilota.\n\n[ENTITY_persName_85]"
   }
 ]

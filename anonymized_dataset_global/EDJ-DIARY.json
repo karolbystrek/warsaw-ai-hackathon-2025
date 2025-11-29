@@ -1,26 +1,38 @@
 [
   {
-    "from": "",
-    "to": [],
+    "from": "[ENTITY_persName_41]",
+    "to": [
+      "[ENTITY_EMAIL_31]"
+    ],
     "date": "2025-02-01T09:05:00",
-    "CC": null,
-    "topic": "",
-    "content": ""
+    "CC": [
+      "[ENTITY_EMAIL_32]"
+    ],
+    "topic": "EdClass – zakres funkcji na start",
+    "content": "Dzień dobry,\npropozycja zakresu MVP:\n\n- moduły:\n  - wpisywanie ocen (wagi, średnie),\n  - frekwencja (obecność/nieobecność/spóźnienie),\n  - uwagi pozytywne i negatywne,\n  - dostęp rodziców do podglądu wszystkiego w czasie rzeczywistym.\n\nDodatkowo:\n- prosty moduł wiadomości nauczyciel–rodzic.\n\nCzy możemy założyć pełną transparentność ocen/uwag dla rodziców od razu po wpisaniu?\n\n[ENTITY_persName_43]\n\n--\n[ENTITY_persName_42]Product Manager | [ENTITY_orgName_31]"
   },
   {
-    "from": "",
-    "to": [],
+    "from": "[ENTITY_EMAIL_31]",
+    "to": [
+      "[ENTITY_persName_41]"
+    ],
     "date": "2025-02-01T09:48:00",
-    "CC": null,
-    "topic": "",
-    "content": ""
+    "CC": [
+      "[ENTITY_EMAIL_32]"
+    ],
+    "topic": "EdClass – zakres funkcji na start",
+    "content": "Dzień dobry,\nogólnie zgoda, ale:\n\n- część nauczycieli sygnalizuje, że:\n  - chciałaby mieć możliwość \"roboczego\" wpisania oceny, zanim pokaże ją uczniowi/rodzicowi,\n  - podobnie z uwagami – czasem wymagają konsultacji z wychowawcą.\n\nPropozycja:\n- status oceny/uwagi: robocza / opublikowana,\n- rodzice widzą tylko opublikowane.\n\nDyrektor"
   },
   {
-    "from": "",
-    "to": [],
+    "from": "[ENTITY_persName_41]",
+    "to": [
+      "[ENTITY_EMAIL_31]"
+    ],
     "date": "2025-02-01T10:20:00",
-    "CC": null,
-    "topic": "",
-    "content": ""
+    "CC": [
+      "[ENTITY_EMAIL_32]"
+    ],
+    "topic": "EdClass – zakres funkcji na start",
+    "content": "Dobrze, czyli:\n\n- MVP:\n  - oceny i uwagi z dwoma statusami (robocza/opublikowana),\n  - rodzice widzą tylko opublikowane,\n- domyślne zachowanie:\n  - ocena dodana jako robocza, nauczyciel decyduje o publikacji.\n\nCzyli cofamy się z pełnej \"real-time\" transparentności, ale dajemy nauczycielom bufor bezpieczeństwa.\n\n[ENTITY_persName_43]"
   }
 ]

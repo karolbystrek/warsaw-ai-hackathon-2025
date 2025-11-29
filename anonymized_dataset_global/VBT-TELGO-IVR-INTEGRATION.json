@@ -1,29 +1,29 @@
 [
   {
-    "from": "Kierownik [ENTITY_orgName_169] <[ENTITY_EMAIL_178]>",
+    "from": "Kierownik [ENTITY_orgName_157] <[ENTITY_EMAIL_178]>",
     "to": [
-      "[ENTITY_persName_29] <[ENTITY_EMAIL_22]>"
+      "[ENTITY_persName_28] <[ENTITY_EMAIL_21]>"
     ],
     "date": "2025-04-08T14:10:00",
     "CC": [
-      "[ENTITY_EMAIL_23]",
-      "[ENTITY_EMAIL_21]"
+      "[ENTITY_EMAIL_20]",
+      "[ENTITY_EMAIL_22]"
     ],
-    "topic": "[ENTITY_orgName_161] – konflikt z obecnym IVR (kolejność pytań)",
-    "content": "Cześć [ENTITY_persName_56],\n\npo tygodniu wspólnego działania:\n- starego IVR + nowego voicebota,\nwyszły nam dwa problemy z punktu widzenia UX:\n\n1) Dublowanie się pytań:\n   - IVR już na wejściu pyta:\n     - “Czy dzwonisz w sprawie internetu stacjonarnego, telewizji czy innej usługi?”\n   - potem voicebot ponownie próbuje ustalić typ problemu,\n   - klienci odbierają to jako “przepytywanie od zera”.\n\n2) Kolejność:\n   - IVR zbiera numer klienta dopiero po kilku krokach,\n   - voicebot z kolei zakłada, że ma już [ENTITY_orgName_168] na starcie,\n   - w efekcie część rozmów kończy się timeoutem, bo klient nie rozumie, czemu ma podawać numer drugi raz.\n\nPytanie:\n- czy jesteśmy w stanie przerzucić część pytań z IVR-a “w górę” do [ENTITY_persName_28],\n  - tak żeby:\n    - voicebot od razu zbierał numer usługi,\n    - IVR robił tylko wstępną dystrybucję kanałów (sales vs support)?\n\nChętnie spotkamy się na krótką sesję, żeby przejść po aktualnych promptach.\n\nPozdrawiam,\nKierownik [ENTITY_orgName_167]"
+    "topic": "[ENTITY_orgName_153] – konflikt z obecnym IVR (kolejność pytań)",
+    "content": "Cześć [ENTITY_persName_58],\n\npo tygodniu wspólnego działania:\n- starego IVR + nowego voicebota,\nwyszły nam dwa problemy z punktu widzenia UX:\n\n1) Dublowanie się pytań:\n   - IVR już na wejściu pyta:\n     - “Czy dzwonisz w sprawie internetu stacjonarnego, telewizji czy innej usługi?”\n   - potem voicebot ponownie próbuje ustalić typ problemu,\n   - klienci odbierają to jako “przepytywanie od zera”.\n\n2) Kolejność:\n   - IVR zbiera numer klienta dopiero po kilku krokach,\n   - voicebot z kolei zakłada, że ma już [ENTITY_orgName_159] na starcie,\n   - w efekcie część rozmów kończy się timeoutem, bo klient nie rozumie, czemu ma podawać numer drugi raz.\n\nPytanie:\n- czy jesteśmy w stanie przerzucić część pytań z IVR-a “w górę” do [ENTITY_persName_30],\n  - tak żeby:\n    - voicebot od razu zbierał numer usługi,\n    - IVR robił tylko wstępną dystrybucję kanałów (sales vs support)?\n\nChętnie spotkamy się na krótką sesję, żeby przejść po aktualnych promptach.\n\nPozdrawiam,\nKierownik [ENTITY_orgName_158]"
   },
   {
-    "from": "[ENTITY_persName_29] <[ENTITY_EMAIL_22]>",
+    "from": "[ENTITY_persName_28] <[ENTITY_EMAIL_21]>",
     "to": [
-      "Kierownik [ENTITY_orgName_169] <[ENTITY_EMAIL_178]>"
+      "Kierownik [ENTITY_orgName_157] <[ENTITY_EMAIL_178]>"
     ],
     "date": "2025-04-08T16:02:00",
     "CC": [
-      "[ENTITY_EMAIL_23]",
-      "[ENTITY_EMAIL_21]",
+      "[ENTITY_EMAIL_20]",
+      "[ENTITY_EMAIL_22]",
       "[ENTITY_EMAIL_177]"
     ],
-    "topic": "[ENTITY_orgName_161] – konflikt z obecnym IVR (kolejność pytań)",
-    "content": "Cześć,\n\npełna zgoda – teraz mamy efekt “podwójnego formularza”.\n\nPropozycja zmiany architektury przepływu:\n\n1) IVR:\n   - zostawiamy:\n     - rozróżnienie SALES vs [ENTITY_orgName_170],\n   - usuwamy:\n     - szczegółowe pytania o produkt (internet/TV itd.),\n   - dla ścieżki [ENTITY_orgName_170]:\n     - od razu przejście do [ENTITY_persName_28].\n\n2) [ENTITY_persName_191]:\n   - pierwszy krok:\n     - zebranie numeru usługi / telefonu,\n     - weryfikacja SMS OTP,\n   - dopiero potem:\n     - NLU na “czy to problem z internetem stacjonarnym, Wi-Fi, czy czymś innym?”.\n\nTechnicznie:\n- po stronie platformy voicebotowej nic się nie zmienia,\n- po Waszej stronie trzeba:\n  - zredukować liczbę poziomów w drzewku IVR dla ścieżki [ENTITY_orgName_170],\n  - przekazywać nam tylko minimalny kontekst (np. “SUPPORT_TECH”).\n\nMogę przygotować propozycję nowego diagramu IVR + voicebot\ni przejść z Wami po tym na callu.\n\n[ENTITY_persName_56]\n\n--\n[ENTITY_persName_29]\nProduct Manager – Telco Automation | SZPILEX.ai"
+    "topic": "[ENTITY_orgName_153] – konflikt z obecnym IVR (kolejność pytań)",
+    "content": "Cześć,\n\npełna zgoda – teraz mamy efekt “podwójnego formularza”.\n\nPropozycja zmiany architektury przepływu:\n\n1) IVR:\n   - zostawiamy:\n     - rozróżnienie SALES vs [ENTITY_orgName_160],\n   - usuwamy:\n     - szczegółowe pytania o produkt (internet/TV itd.),\n   - dla ścieżki [ENTITY_orgName_160]:\n     - od razu przejście do [ENTITY_persName_30].\n\n2) [ENTITY_persName_189]:\n   - pierwszy krok:\n     - zebranie numeru usługi / telefonu,\n     - weryfikacja SMS OTP,\n   - dopiero potem:\n     - NLU na “czy to problem z internetem stacjonarnym, Wi-Fi, czy czymś innym?”.\n\nTechnicznie:\n- po stronie platformy voicebotowej nic się nie zmienia,\n- po Waszej stronie trzeba:\n  - zredukować liczbę poziomów w drzewku IVR dla ścieżki [ENTITY_orgName_160],\n  - przekazywać nam tylko minimalny kontekst (np. “SUPPORT_TECH”).\n\nMogę przygotować propozycję nowego diagramu IVR + voicebot\ni przejść z Wami po tym na callu.\n\n[ENTITY_persName_58]\n\n--\n[ENTITY_persName_28]\nProduct Manager – Telco Automation | SZPILEX.ai"
   }
 ]

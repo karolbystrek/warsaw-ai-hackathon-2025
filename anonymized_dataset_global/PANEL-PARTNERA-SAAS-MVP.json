@@ -1,26 +1,26 @@
 [
   {
-    "from": "[ENTITY_persName_109] <[ENTITY_EMAIL_90]>",
+    "from": "[ENTITY_persName_109] <[ENTITY_EMAIL_88]>",
     "to": [
-      "[ENTITY_persName_112] <[ENTITY_EMAIL_89]>"
+      "[ENTITY_persName_110] <[ENTITY_EMAIL_89]>"
     ],
     "date": "2025-03-02T09:05:00",
     "CC": [
-      "[ENTITY_EMAIL_88]"
+      "[ENTITY_EMAIL_90]"
     ],
     "topic": "CloudSync – zakres panelu partnera",
-    "content": "Cześć [ENTITY_persName_111],\nzgodnie z rozmową:\n\n1. Partner portal ma umożliwiać:\n   - rejestrację leadów (z informacją o kliencie i potencjalnym planie),\n   - podgląd statusu leada (open / in progress / closed-won / closed-lost),\n   - podgląd prowizji naliczonych i wypłaconych.\n\n2. Zasady:\n   - lead jest \"zarezerwowany\" dla partnera na 60 dni,\n   - po 60 dniach bez aktywności lead wraca do puli ogólnej.\n\nCzy taka logika pasuje do Waszego modelu partnerskiego?\n\n[ENTITY_persName_110]\n\n--\n[ENTITY_persName_109]\nChannel Program Manager | CloudSync"
+    "content": "Cześć [ENTITY_persName_112],\nzgodnie z rozmową:\n\n1. Partner portal ma umożliwiać:\n   - rejestrację leadów (z informacją o kliencie i potencjalnym planie),\n   - podgląd statusu leada (open / in progress / closed-won / closed-lost),\n   - podgląd prowizji naliczonych i wypłaconych.\n\n2. Zasady:\n   - lead jest \"zarezerwowany\" dla partnera na 60 dni,\n   - po 60 dniach bez aktywności lead wraca do puli ogólnej.\n\nCzy taka logika pasuje do Waszego modelu partnerskiego?\n\n[ENTITY_persName_111]\n\n--\n[ENTITY_persName_109]\nChannel Program Manager | CloudSync"
   },
   {
-    "from": "[ENTITY_persName_112] <[ENTITY_EMAIL_89]>",
+    "from": "[ENTITY_persName_110] <[ENTITY_EMAIL_89]>",
     "to": [
-      "[ENTITY_persName_109] <[ENTITY_EMAIL_90]>"
+      "[ENTITY_persName_109] <[ENTITY_EMAIL_88]>"
     ],
     "date": "2025-03-02T09:48:00",
     "CC": [
-      "[ENTITY_EMAIL_88]"
+      "[ENTITY_EMAIL_90]"
     ],
     "topic": "CloudSync – zakres panelu partnera",
-    "content": "Cześć,\ntak, ale doprecyzujmy:\n\n- chcemy możliwość przedłużenia rezerwacji leada (np. o kolejne 30 dni) na wniosek partnera,\n- dobrze byłoby widzieć przychód [ENTITY_orgName_76]/[ENTITY_orgName_75] z klienta, jeśli lead został wygrany.\n\nRyzyko: spory o to \"kto jest właścicielem klienta\" – panel ma to maksymalnie czytelnie pokazywać.\n\n[ENTITY_persName_111]\n\n--\n[ENTITY_persName_112]\nCEO | ResellerPro"
+    "content": "Cześć,\ntak, ale doprecyzujmy:\n\n- chcemy możliwość przedłużenia rezerwacji leada (np. o kolejne 30 dni) na wniosek partnera,\n- dobrze byłoby widzieć przychód [ENTITY_orgName_68]/[ENTITY_orgName_67] z klienta, jeśli lead został wygrany.\n\nRyzyko: spory o to \"kto jest właścicielem klienta\" – panel ma to maksymalnie czytelnie pokazywać.\n\n[ENTITY_persName_112]\n\n--\n[ENTITY_persName_110]\nCEO | ResellerPro"
   }
 ]

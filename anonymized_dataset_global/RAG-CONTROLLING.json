@@ -1,26 +1,26 @@
 [
   {
-    "from": "[ENTITY_persName_132] <[ENTITY_EMAIL_114]>",
+    "from": "[ENTITY_persName_132] <[ENTITY_EMAIL_112]>",
     "to": [
       "[ENTITY_persName_133] <[ENTITY_EMAIL_113]>"
     ],
     "date": "2025-03-01T09:20:00",
     "CC": [
-      "Dział Controllingu <[ENTITY_EMAIL_112]>"
+      "Dział Controllingu <[ENTITY_EMAIL_114]>"
     ],
-    "topic": "RAG Controlling – zakres raportów i danych",
-    "content": "Cześć,\ndla asystenta [ENTITY_orgName_65] dla controllingu chcemy udostępniać odpowiedzi na pytania typu:\n- \"jakie były koszty marketingu w Q4 [ENTITY_date_5] w regionie [ENTITY_geogName_7]?\",\n- \"które linie produktowe miały największy spadek marży w ostatnich 3 miesiącach?\",\n- \"jakie są główne założenia budżetu na [ENTITY_date_1] dla działu R&D?\".\n\nŹródła:\n- hurtownia danych (raporty agregowane),\n- pliki z budżetami działów,\n- opisowe prezentacje do budżetu zarządczego.\n\nCzy są obszary, których nie powinniśmy obejmować RAG-iem (np. wynagrodzenia zarządu, poufne dane M&A)?\n\n[ENTITY_persName_56]\n\n--\n[ENTITY_persName_132]\n[ENTITY_orgName_85] SZPILEX.ai"
+    "topic": "[ENTITY_orgName_77] – zakres raportów i danych",
+    "content": "Cześć,\ndla asystenta [ENTITY_orgName_60] dla controllingu chcemy udostępniać odpowiedzi na pytania typu:\n- \"jakie były koszty marketingu w Q4 [ENTITY_date_5] w regionie [ENTITY_geogName_7]?\",\n- \"które linie produktowe miały największy spadek marży w ostatnich 3 miesiącach?\",\n- \"jakie są główne założenia budżetu na [ENTITY_date_1] dla działu R&D?\".\n\nŹródła:\n- hurtownia danych (raporty agregowane),\n- pliki z budżetami działów,\n- opisowe prezentacje do budżetu zarządczego.\n\nCzy są obszary, których nie powinniśmy obejmować RAG-iem (np. wynagrodzenia zarządu, poufne dane M&A)?\n\n[ENTITY_persName_58]\n\n--\n[ENTITY_persName_132]\n[ENTITY_orgName_78] SZPILEX.ai"
   },
   {
     "from": "[ENTITY_persName_133] <[ENTITY_EMAIL_113]>",
     "to": [
-      "[ENTITY_persName_132] <[ENTITY_EMAIL_114]>"
+      "[ENTITY_persName_132] <[ENTITY_EMAIL_112]>"
     ],
     "date": "2025-03-01T10:12:00",
     "CC": [
-      "Dział Controllingu <[ENTITY_EMAIL_112]>"
+      "Dział Controllingu <[ENTITY_EMAIL_114]>"
     ],
-    "topic": "RAG Controlling – zakres raportów i danych",
-    "content": "Cześć,\nograniczenia:\n- nie indeksujcie szczegółowych list płac ani arkuszy z wynagrodzeniami zarządu,\n- dane M&A (potencjalne akwizycje) są out-of-scope,\n- [ENTITY_orgName_65] ma pracować na poziomie agregatów, nie pojedynczych faktur.\n\nChciałabym, żeby asystent:\n- pomagał w szybkim odpowiadaniu na pytania zarządu,\n- sugerował, który raport/arkusz warto otworzyć, gdy odpowiedź wymaga większego kontekstu.\n\n[ENTITY_persName_85]\n\n--\n[ENTITY_persName_133]\nHead of Controlling | FinControl"
+    "topic": "[ENTITY_orgName_77] – zakres raportów i danych",
+    "content": "Cześć,\nograniczenia:\n- nie indeksujcie szczegółowych list płac ani arkuszy z wynagrodzeniami zarządu,\n- dane M&A (potencjalne akwizycje) są out-of-scope,\n- [ENTITY_orgName_60] ma pracować na poziomie agregatów, nie pojedynczych faktur.\n\nChciałabym, żeby asystent:\n- pomagał w szybkim odpowiadaniu na pytania zarządu,\n- sugerował, który raport/arkusz warto otworzyć, gdy odpowiedź wymaga większego kontekstu.\n\n[ENTITY_persName_85]\n\n--\n[ENTITY_persName_133]\nHead of Controlling | FinControl"
   }
 ]

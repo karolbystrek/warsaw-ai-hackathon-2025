@@ -1,37 +1,37 @@
 [
   {
-    "from": "[ENTITY_persName_87] <[ENTITY_EMAIL_67]>",
+    "from": "[ENTITY_persName_87] <[ENTITY_EMAIL_65]>",
     "to": [
-      "[ENTITY_persName_89] <[ENTITY_EMAIL_66]>"
+      "[ENTITY_persName_88] <[ENTITY_EMAIL_66]>"
     ],
     "date": "2025-01-27T09:00:00",
     "CC": [
-      "Tech Leads <[ENTITY_EMAIL_65]>"
+      "Tech Leads <[ENTITY_EMAIL_67]>"
     ],
-    "topic": "[ENTITY_orgName_58] – konfiguracja tablic Kanban",
-    "content": "Cześć [ENTITY_persName_23],\nna podstawie warsztatów z zespołami [ENTITY_orgName_57] proponujemy defaultową tablicę:\n\n- Backlog\n- Selected for Development\n- In Progress\n- Code Review\n- Testing\n- Ready for Release\n- Done\n\nDodatkowo:\n- limity WIP na \"In Progress\" i \"Code Review\",\n- SLA na \"Code Review\" (max 2 dni).\n\nCzy takie ustawienia pasują do Waszych procesów, czy potrzebne są dodatkowe kolumny (np. \"Blocked\")?\n\n[ENTITY_persName_88]\n\n--\n[ENTITY_persName_87]\nProduct Manager | FlowBoard"
+    "topic": "[ENTITY_orgName_51] – konfiguracja tablic Kanban",
+    "content": "Cześć [ENTITY_persName_25],\nna podstawie warsztatów z zespołami [ENTITY_orgName_52] proponujemy defaultową tablicę:\n\n- Backlog\n- Selected for Development\n- In Progress\n- Code Review\n- Testing\n- Ready for Release\n- Done\n\nDodatkowo:\n- limity WIP na \"In Progress\" i \"Code Review\",\n- SLA na \"Code Review\" (max 2 dni).\n\nCzy takie ustawienia pasują do Waszych procesów, czy potrzebne są dodatkowe kolumny (np. \"Blocked\")?\n\n[ENTITY_persName_89]\n\n--\n[ENTITY_persName_87]\nProduct Manager | FlowBoard"
   },
   {
-    "from": "[ENTITY_persName_89] <[ENTITY_EMAIL_66]>",
+    "from": "[ENTITY_persName_88] <[ENTITY_EMAIL_66]>",
     "to": [
-      "[ENTITY_persName_87] <[ENTITY_EMAIL_67]>"
+      "[ENTITY_persName_87] <[ENTITY_EMAIL_65]>"
     ],
     "date": "2025-01-27T09:42:00",
     "CC": [
-      "Tech Leads <[ENTITY_EMAIL_65]>"
+      "Tech Leads <[ENTITY_EMAIL_67]>"
     ],
-    "topic": "[ENTITY_orgName_58] – konfiguracja tablic Kanban",
-    "content": "Cześć,\npotrzebujemy jednak kolumny \"Blocked\":\n- przydaje się przy zewnętrznych zależnościach (np. czekamy na klienta),\n- chcemy raportować ile pracy \"stoi\" za długo.\n\nLimity WIP – OK, ale chcemy, żeby dało się je konfigurować per zespół.\n\n[ENTITY_persName_23]\n\n--\n[ENTITY_persName_89]\nHead of Delivery | DevHouse"
+    "topic": "[ENTITY_orgName_51] – konfiguracja tablic Kanban",
+    "content": "Cześć,\npotrzebujemy jednak kolumny \"Blocked\":\n- przydaje się przy zewnętrznych zależnościach (np. czekamy na klienta),\n- chcemy raportować ile pracy \"stoi\" za długo.\n\nLimity WIP – OK, ale chcemy, żeby dało się je konfigurować per zespół.\n\n[ENTITY_persName_25]\n\n--\n[ENTITY_persName_88]\nHead of Delivery | DevHouse"
   },
   {
-    "from": "[ENTITY_persName_87] <[ENTITY_EMAIL_67]>",
+    "from": "[ENTITY_persName_87] <[ENTITY_EMAIL_65]>",
     "to": [
-      "[ENTITY_persName_89] <[ENTITY_EMAIL_66]>",
-      "Tech Leads <[ENTITY_EMAIL_65]>"
+      "[ENTITY_persName_88] <[ENTITY_EMAIL_66]>",
+      "Tech Leads <[ENTITY_EMAIL_67]>"
     ],
     "date": "2025-01-27T10:20:00",
     "CC": null,
-    "topic": "[ENTITY_orgName_58] – konfiguracja tablic Kanban",
-    "content": "Dzięki,\ndodamy:\n- kolumnę \"Blocked\",\n- konfigurację WIP per tablica/zespół,\n- raport \"czas w kolumnie\" (ile karta spędza w In Progress, [ENTITY_persName_90] itd.).\n\nRyzyko: przy zbyt wielu customizacjach tablice między zespołami staną się nieporównywalne – warto wypracować kilka standardów.\n\n[ENTITY_persName_88]"
+    "topic": "[ENTITY_orgName_51] – konfiguracja tablic Kanban",
+    "content": "Dzięki,\ndodamy:\n- kolumnę \"Blocked\",\n- konfigurację WIP per tablica/zespół,\n- raport \"czas w kolumnie\" (ile karta spędza w In Progress, [ENTITY_persName_90] itd.).\n\nRyzyko: przy zbyt wielu customizacjach tablice między zespołami staną się nieporównywalne – warto wypracować kilka standardów.\n\n[ENTITY_persName_89]"
   }
 ]

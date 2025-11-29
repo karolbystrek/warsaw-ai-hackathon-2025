@@ -1,10 +1,16 @@
 [
   {
-    "from": "",
-    "to": [],
+    "from": "[ENTITY_persName_134] <[ENTITY_EMAIL_115]>",
+    "to": [
+      "[ENTITY_orgName_81]"
+    ],
     "date": "2025-04-18T11:05:00",
-    "CC": null,
-    "topic": "",
-    "content": ""
+    "CC": [
+      "[ENTITY_EMAIL_119]",
+      "[ENTITY_EMAIL_82]",
+      "[ENTITY_EMAIL_116]"
+    ],
+    "topic": "RAG Docs – wymagania security przed włączeniem [ENTITY_placeName_6]",
+    "content": "Cześć,\n\nstan na dziś:\n\n1) Redaction:\n   - mamy post-processing [ENTITY_orgName_82] na wyjściu (maskowanie maili, domen, nazw własnych),\n   - dodatkowo:\n     - pipeline ingestion dla [ENTITY_placeName_6] ma krok “pre-index redaction”:\n       - regex na domeny klientów,\n       - heurystyki na logi (wzorce typu “ERROR at ...”),\n   - NIE usuwamy jeszcze całych paragrafów, tylko maskujemy fragmenty.\n\n2) Scope:\n   - mamy pole SourceType (DOCS / ZENDESK / CONFLUENCE),\n   - dodatkowo w metadata:\n     - space_key, [ENTITY_orgName_99],\n   - w configu klienta możemy zdefiniować listę:\n     - allowed_space_keys + optional deny_list (np. HR, LEGAL).\n\n3) Audyt:\n   - w rag_query_log dopiszemy:\n     - kolumnę top_k_sources [ENTITY_placeName_13],\n     - np. [\"CONFLUENCE:ENG_GUIDES\", \"DOCS:PUBLIC\"].\n\nTo, czego brakuje:\n- centralnej deny-list po stronie platformy (obecnie config jest na poziomie klienta),\n- automatycznego raportu “co dokładnie indeksujemy” (space → liczba dokumentów / słów).\n\nPropozycja:\n- dla pilota z [ENTITY_placeName_6]:\n  - ograniczamy się do 2–3 “bezpiecznych” przestrzeni (np. “Customer Guides – Anonimized”),\n  - co tydzień generujemy raport z listą space_key + liczba dokumentów.\n\nJeśli taki setup jest do zaakceptowania jako krok pośredni,\nmożemy ruszyć z [ENTITY_orgName_98] i zebrać realne dane przed szerszym roll-outem.\n\n[ENTITY_persName_126]\n\n--\n[ENTITY_persName_134]\nProgram Manager | SZPILEX.ai"
   }
 ]

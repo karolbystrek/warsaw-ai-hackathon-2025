@@ -1,75 +1,75 @@
 [
   {
-    "from": "[ENTITY_persName_189] <[ENTITY_EMAIL_161]>",
+    "from": "[ENTITY_persName_187] <[ENTITY_EMAIL_160]>",
     "to": [
-      "[ENTITY_persName_192] <[ENTITY_EMAIL_160]>"
+      "[ENTITY_persName_188] <[ENTITY_EMAIL_161]>"
     ],
     "date": "2025-03-03T09:15:00",
     "CC": null,
-    "topic": "[ENTITY_persName_191] – potwierdzenie zakresu MVP",
-    "content": "Cześć [ENTITY_persName_13],\npodsumowując nasze dzisiejsze spotkanie:\n1. MVP [ENTITY_persName_28] obejmuje obsługę 3 głównych intencji:\n   - sprawdzenie salda,\n   - historia transakcji z 30 dni,\n   - blokada karty.\n2. Integracje: Genesys Cloud, [ENTITY_orgName_128] API v2, system CRM [ENTITY_orgName_127].\n3. SLA rozpoznania mowy: 95% poprawnych intencji w [ENTITY_time_9]20.\n\nDaj proszę znać, czy powyższe możemy traktować jako finalny zakres MVP.\n\nPozdrawiam,\n[ENTITY_persName_190]\n\n--\n[ENTITY_persName_189]\nProject Manager | SZPILEX.ai\nDział: Banking & Conversational AI\nTel.: +48 600 111 222"
+    "topic": "[ENTITY_persName_189] – potwierdzenie zakresu MVP",
+    "content": "Cześć [ENTITY_persName_14],\npodsumowując nasze dzisiejsze spotkanie:\n1. MVP [ENTITY_persName_30] obejmuje obsługę 3 głównych intencji:\n   - sprawdzenie salda,\n   - historia transakcji z 30 dni,\n   - blokada karty.\n2. Integracje: Genesys Cloud, [ENTITY_orgName_120] API v2, system CRM [ENTITY_orgName_119].\n3. SLA rozpoznania mowy: 95% poprawnych intencji w [ENTITY_time_9]20.\n\nDaj proszę znać, czy powyższe możemy traktować jako finalny zakres MVP.\n\nPozdrawiam,\n[ENTITY_persName_190]\n\n--\n[ENTITY_persName_187]\nProject Manager | SZPILEX.ai\nDział: Banking & Conversational AI\nTel.: +48 600 111 222"
   },
   {
-    "from": "[ENTITY_persName_192] <[ENTITY_EMAIL_160]>",
+    "from": "[ENTITY_persName_188] <[ENTITY_EMAIL_161]>",
     "to": [
-      "[ENTITY_persName_189] <[ENTITY_EMAIL_161]>"
+      "[ENTITY_persName_187] <[ENTITY_EMAIL_160]>"
     ],
     "date": "2025-03-03T11:42:00",
     "CC": [
-      "[ENTITY_persName_195] <[ENTITY_EMAIL_163]>",
-      "[ENTITY_persName_194] <[ENTITY_EMAIL_162]>"
+      "[ENTITY_persName_191] <[ENTITY_EMAIL_162]>",
+      "[ENTITY_persName_192] <[ENTITY_EMAIL_163]>"
     ],
-    "topic": "[ENTITY_persName_191] – potwierdzenie zakresu MVP",
-    "content": "Cześć [ENTITY_persName_193],\nzatwierdzam zakres MVP z jednym zastrzeżeniem:\n- funkcja blokady karty musi uwzględniać dwustopniową autoryzację (IVR PIN + SMS OTP).\n\nRyzyko: jeśli SMS Gateway (nasz dostawca – TelSMS) nie będzie dostępny, proces blokady musi się automatycznie przekierować do konsultanta.\n\nProszę o dopisanie tego jako wymogu niefunkcjonalnego i ryzyka projektowego.\n\nPozdrawiam,\n[ENTITY_persName_13]\n\n--\n[ENTITY_persName_192]\nTribe Lead – Bankowość Detaliczna | [ENTITY_orgName_129].: +48 600 333 444"
+    "topic": "[ENTITY_persName_189] – potwierdzenie zakresu MVP",
+    "content": "Cześć [ENTITY_persName_193],\nzatwierdzam zakres MVP z jednym zastrzeżeniem:\n- funkcja blokady karty musi uwzględniać dwustopniową autoryzację (IVR PIN + SMS OTP).\n\nRyzyko: jeśli SMS Gateway (nasz dostawca – TelSMS) nie będzie dostępny, proces blokady musi się automatycznie przekierować do konsultanta.\n\nProszę o dopisanie tego jako wymogu niefunkcjonalnego i ryzyka projektowego.\n\nPozdrawiam,\n[ENTITY_persName_14]\n\n--\n[ENTITY_persName_188]\nTribe Lead – Bankowość Detaliczna | [ENTITY_orgName_121].: +48 600 333 444"
   },
   {
-    "from": "[ENTITY_persName_189] <[ENTITY_EMAIL_161]>",
+    "from": "[ENTITY_persName_187] <[ENTITY_EMAIL_160]>",
     "to": [
-      "[ENTITY_persName_195] <[ENTITY_EMAIL_163]>",
-      "[ENTITY_persName_194] <[ENTITY_EMAIL_162]>"
+      "[ENTITY_persName_191] <[ENTITY_EMAIL_162]>",
+      "[ENTITY_persName_192] <[ENTITY_EMAIL_163]>"
     ],
     "date": "2025-03-03T14:08:00",
     "CC": [
-      "[ENTITY_persName_192] <[ENTITY_EMAIL_160]>"
+      "[ENTITY_persName_188] <[ENTITY_EMAIL_161]>"
     ],
-    "topic": "[ENTITY_persName_191] – potwierdzenie zakresu MVP",
-    "content": "Cześć,\nwg ustaleń z [ENTITY_persName_196] dodajemy wymaganie:\n\n- blokada karty wymaga IVR PIN (4 cyfry) + SMS OTP (6 cyfr),\n- przy 3 nieudanych próbach SMS OTP – obowiązkowy transfer do konsultanta,\n- logujemy wszystkie próby w modułach “SecurityEvents” i “FraudMonitor”.\n\nZadania:\n1. [ENTITY_persName_126] – sprawdź, czy obecny [ENTITY_orgName_128] API v2 obsługuje logowanie tych zdarzeń.\n2. [ENTITY_persName_77] – potwierdź, czy to wystarczy z perspektywy [ENTITY_orgName_131] i RODO.\n\n[ENTITY_orgName_130]: piątek 15:00.\n\n[ENTITY_persName_190]\n\n--\n[ENTITY_persName_189]\nProject Manager | SZPILEX.ai"
+    "topic": "[ENTITY_persName_189] – potwierdzenie zakresu MVP",
+    "content": "Cześć,\nwg ustaleń z [ENTITY_persName_194] dodajemy wymaganie:\n\n- blokada karty wymaga IVR PIN (4 cyfry) + SMS OTP (6 cyfr),\n- przy 3 nieudanych próbach SMS OTP – obowiązkowy transfer do konsultanta,\n- logujemy wszystkie próby w modułach “SecurityEvents” i “FraudMonitor”.\n\nZadania:\n1. [ENTITY_persName_126] – sprawdź, czy obecny [ENTITY_orgName_120] API v2 obsługuje logowanie tych zdarzeń.\n2. [ENTITY_persName_78] – potwierdź, czy to wystarczy z perspektywy [ENTITY_orgName_123] i RODO.\n\n[ENTITY_orgName_122]: piątek 15:00.\n\n[ENTITY_persName_190]\n\n--\n[ENTITY_persName_187]\nProject Manager | SZPILEX.ai"
   },
   {
-    "from": "[ENTITY_persName_195] <[ENTITY_EMAIL_163]>",
+    "from": "[ENTITY_persName_191] <[ENTITY_EMAIL_162]>",
     "to": [
-      "[ENTITY_persName_189] <[ENTITY_EMAIL_161]>"
+      "[ENTITY_persName_187] <[ENTITY_EMAIL_160]>"
     ],
     "date": "2025-03-04T09:26:00",
     "CC": [
-      "[ENTITY_persName_192] <[ENTITY_EMAIL_160]>"
+      "[ENTITY_persName_188] <[ENTITY_EMAIL_161]>"
     ],
-    "topic": "[ENTITY_persName_191] – potwierdzenie zakresu MVP",
-    "content": "Hej,\nsprawdziłam: CoreBank API v2 ma endpoint /security/events. Możemy logować:\n- typ zdarzenia ([ENTITY_orgName_134]),\n- status (SUCCESS/FAILED/[ENTITY_orgName_133]),\n- kanał (VOICEBOT).\n\nRyzyko techniczne: limit 100 req/min na ten endpoint. Jeśli liczba połączeń w szczycie przekroczy ten limit, logowanie może się „rozjechać”. Proponuję dodać asynchroniczny buffer po stronie [ENTITY_persName_28] (np. [ENTITY_persName_197] topic: security-logs).\n\n[ENTITY_persName_161]\n\n--\n[ENTITY_persName_195]\nSenior Systems Analyst | [ENTITY_orgName_132]"
+    "topic": "[ENTITY_persName_189] – potwierdzenie zakresu MVP",
+    "content": "Hej,\nsprawdziłam: CoreBank API v2 ma endpoint /security/events. Możemy logować:\n- typ zdarzenia ([ENTITY_orgName_126]),\n- status (SUCCESS/FAILED/[ENTITY_orgName_125]),\n- kanał (VOICEBOT).\n\nRyzyko techniczne: limit 100 req/min na ten endpoint. Jeśli liczba połączeń w szczycie przekroczy ten limit, logowanie może się „rozjechać”. Proponuję dodać asynchroniczny buffer po stronie [ENTITY_persName_30] (np. [ENTITY_persName_196] topic: security-logs).\n\n[ENTITY_persName_195]\n\n--\n[ENTITY_persName_191]\nSenior Systems Analyst | [ENTITY_orgName_124]"
   },
   {
-    "from": "[ENTITY_persName_194] <[ENTITY_EMAIL_162]>",
+    "from": "[ENTITY_persName_192] <[ENTITY_EMAIL_163]>",
     "to": [
-      "[ENTITY_persName_189] <[ENTITY_EMAIL_161]>"
+      "[ENTITY_persName_187] <[ENTITY_EMAIL_160]>"
     ],
     "date": "2025-03-04T10:03:00",
     "CC": [
-      "[ENTITY_persName_192] <[ENTITY_EMAIL_160]>"
+      "[ENTITY_persName_188] <[ENTITY_EMAIL_161]>"
     ],
-    "topic": "[ENTITY_persName_191] – potwierdzenie zakresu MVP",
-    "content": "[ENTITY_persName_193],\nz perspektywy compliance:\n- zestaw danych jest OK pod warunkiem maskowania numeru telefonu w logach (tylko ostatnie 3 cyfry),\n- logi muszą być przechowywane max 5 lat,\n- potrzebujemy mechanizmu “right to be forgotten” powiązanego z identyfikatorem klienta.\n\nProszę, abyście uwzględnili to w projekcie architektury i backlogu.\n\n[ENTITY_persName_198]\n\n--\n[ENTITY_persName_194]\n[ENTITY_orgName_135]"
+    "topic": "[ENTITY_persName_189] – potwierdzenie zakresu MVP",
+    "content": "[ENTITY_persName_193],\nz perspektywy compliance:\n- zestaw danych jest OK pod warunkiem maskowania numeru telefonu w logach (tylko ostatnie 3 cyfry),\n- logi muszą być przechowywane max 5 lat,\n- potrzebujemy mechanizmu “right to be forgotten” powiązanego z identyfikatorem klienta.\n\nProszę, abyście uwzględnili to w projekcie architektury i backlogu.\n\n[ENTITY_persName_197]\n\n--\n[ENTITY_persName_192]\n[ENTITY_orgName_127]"
   },
   {
-    "from": "[ENTITY_persName_189] <[ENTITY_EMAIL_161]>",
+    "from": "[ENTITY_persName_187] <[ENTITY_EMAIL_160]>",
     "to": [
-      "[ENTITY_persName_192] <[ENTITY_EMAIL_160]>"
+      "[ENTITY_persName_188] <[ENTITY_EMAIL_161]>"
     ],
     "date": "2025-03-04T15:47:00",
     "CC": [
-      "[ENTITY_persName_195] <[ENTITY_EMAIL_163]>",
-      "[ENTITY_persName_194] <[ENTITY_EMAIL_162]>"
+      "[ENTITY_persName_191] <[ENTITY_EMAIL_162]>",
+      "[ENTITY_persName_192] <[ENTITY_EMAIL_163]>"
     ],
-    "topic": "[ENTITY_persName_191] – potwierdzenie zakresu MVP",
-    "content": "Cześć,\npodsumowuję decyzje dla MVP:\n- Zakres: 3 intencje (saldo, historia, blokada karty).\n- Autoryzacja przy blokadzie: IVR PIN + SMS OTP (dwa czynniki).\n- Logowanie zdarzeń: CoreBank API v2 + bufor w [ENTITY_persName_197]/security-logs.\n- Ryzyka:\n  - limit 100 req/min na /security/events,\n  - awaria SMS Gateway (TelSMS) → automatyczny transfer do konsultanta.\n\nZadania na sprint 3 dodane do [ENTITY_persName_199] (epik: VBT-MVP-Security).\n\n[ENTITY_persName_190]\n\n--\n[ENTITY_persName_189]\nProject Manager | SZPILEX.ai\nDział: Banking & Conversational AI"
+    "topic": "[ENTITY_persName_189] – potwierdzenie zakresu MVP",
+    "content": "Cześć,\npodsumowuję decyzje dla MVP:\n- Zakres: 3 intencje (saldo, historia, blokada karty).\n- Autoryzacja przy blokadzie: IVR PIN + SMS OTP (dwa czynniki).\n- Logowanie zdarzeń: CoreBank API v2 + bufor w [ENTITY_persName_196]/security-logs.\n- Ryzyka:\n  - limit 100 req/min na /security/events,\n  - awaria SMS Gateway (TelSMS) → automatyczny transfer do konsultanta.\n\nZadania na sprint 3 dodane do [ENTITY_persName_198] (epik: VBT-MVP-Security).\n\n[ENTITY_persName_190]\n\n--\n[ENTITY_persName_187]\nProject Manager | SZPILEX.ai\nDział: Banking & Conversational AI"
   }
 ]

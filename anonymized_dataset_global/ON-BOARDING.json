@@ -2,11 +2,11 @@
   {
     "from": "Dział Administracji SZPILEX.ai <[ENTITY_EMAIL_87]>",
     "to": [
-      "[ENTITY_persName_87] <[ENTITY_EMAIL_82]>"
+      "[ENTITY_persName_87] <[ENTITY_EMAIL_83]>"
     ],
     "date": "2025-03-30T08:10:00",
     "CC": null,
     "topic": "",
-    "content": "Cześć,\n\nz systemu HR otrzymaliśmy informację,\nże nie masz jeszcze ukończonego cyklicznego szkolenia BHP online.\n\nSzczegóły:\n- szkolenie: BHP – odświeżenie [ENTITY_date_1] (e-learning),\n- czas trwania: ok. 35–40 minut,\n- deadline: [ENTITY_date_1]-04-15.\n\nDostęp:\n- zaloguj się do platformy szkoleniowej (adres jak w poprzednich latach),\n- w zakładce “Moje szkolenia” znajdziesz moduł “BHP – odświeżenie 2025”.\n\nZ góry dziękujemy za ukończenie szkolenia w terminie.\nW razie problemów technicznych – prosimy o kontakt z IT [ENTITY_orgName_74].\n\nPozdrawiamy,\nDział Administracji\nSZPILEX.ai"
+    "content": "Cześć,\n\nz systemu HR otrzymaliśmy informację,\nże nie masz jeszcze ukończonego cyklicznego szkolenia BHP online.\n\nSzczegóły:\n- szkolenie: BHP – odświeżenie [ENTITY_date_1] (e-learning),\n- czas trwania: ok. 35–40 minut,\n- deadline: [ENTITY_date_1]-04-15.\n\nDostęp:\n- zaloguj się do platformy szkoleniowej (adres jak w poprzednich latach),\n- w zakładce “Moje szkolenia” znajdziesz moduł “BHP – odświeżenie 2025”.\n\nZ góry dziękujemy za ukończenie szkolenia w terminie.\nW razie problemów technicznych – prosimy o kontakt z IT [ENTITY_orgName_66].\n\nPozdrawiamy,\nDział Administracji\nSZPILEX.ai"
   }
 ]

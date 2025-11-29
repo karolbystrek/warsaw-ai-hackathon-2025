@@ -1,37 +1,37 @@
 [
   {
-    "from": "[ENTITY_persName_132] <[ENTITY_EMAIL_114]>",
+    "from": "[ENTITY_persName_132] <[ENTITY_EMAIL_112]>",
     "to": [
-      "[ENTITY_persName_155] <[ENTITY_EMAIL_130]>"
+      "[ENTITY_persName_153] <[ENTITY_EMAIL_129]>"
     ],
     "date": "2025-02-14T09:00:00",
     "CC": [
-      "[ENTITY_persName_154] <[ENTITY_EMAIL_129]>"
+      "[ENTITY_persName_154] <[ENTITY_EMAIL_130]>"
     ],
     "topic": "RAG Logistyka – zakres dokumentów magazynowych",
-    "content": "Cześć,\ndla [ENTITY_orgName_65]-a wspierającego operacje magazynowe proponuję indeksować:\n- instrukcje przyjęcia towaru (Inbound),\n- procedury kompletacji i pakowania ([ENTITY_persName_153]/Packing),\n- zasady inwentaryzacji,\n- instrukcje BHP na magazynie,\n- schematy oznaczeń stref (A/B/C, strefy chłodnicze, ADR itd.).\n\nCzy są jakieś dokumenty, których nie powinniśmy indeksować (np. specyficzne umowy z operatorami, cenniki)?\n\n[ENTITY_persName_56]\n\n--\n[ENTITY_persName_132]\nSolution Architect – [ENTITY_orgName_93] SZPILEX.ai"
+    "content": "Cześć,\ndla [ENTITY_orgName_60]-a wspierającego operacje magazynowe proponuję indeksować:\n- instrukcje przyjęcia towaru (Inbound),\n- procedury kompletacji i pakowania ([ENTITY_persName_155]/Packing),\n- zasady inwentaryzacji,\n- instrukcje BHP na magazynie,\n- schematy oznaczeń stref (A/B/C, strefy chłodnicze, ADR itd.).\n\nCzy są jakieś dokumenty, których nie powinniśmy indeksować (np. specyficzne umowy z operatorami, cenniki)?\n\n[ENTITY_persName_58]\n\n--\n[ENTITY_persName_132]\nSolution Architect – [ENTITY_orgName_86] SZPILEX.ai"
   },
   {
-    "from": "[ENTITY_persName_155] <[ENTITY_EMAIL_130]>",
+    "from": "[ENTITY_persName_153] <[ENTITY_EMAIL_129]>",
     "to": [
-      "[ENTITY_persName_132] <[ENTITY_EMAIL_114]>"
+      "[ENTITY_persName_132] <[ENTITY_EMAIL_112]>"
     ],
     "date": "2025-02-14T09:52:00",
     "CC": [
-      "[ENTITY_persName_154] <[ENTITY_EMAIL_129]>"
+      "[ENTITY_persName_154] <[ENTITY_EMAIL_130]>"
     ],
     "topic": "RAG Logistyka – zakres dokumentów magazynowych",
-    "content": "Cześć,\nnie indeksujcie:\n- cenników usług logistycznych,\n- indywidualnych [ENTITY_persName_3] dla kluczowych klientów,\n- raportów z audytów BHP.\n\nNatomiast ważne, żeby w indeksie były:\n- instrukcje obsługi wózków widłowych,\n- zasady pracy w strefach wysokiego składowania,\n- procedury przy \"peak season\" (Q4).\n\n[ENTITY_orgName_65] ma pomagać brygadzistom i pracownikom zmianowym w szybkim znalezieniu odpowiedzi na konkretne sytuacje operacyjne.\n\n[ENTITY_persName_27]"
+    "content": "Cześć,\nnie indeksujcie:\n- cenników usług logistycznych,\n- indywidualnych [ENTITY_persName_5] dla kluczowych klientów,\n- raportów z audytów BHP.\n\nNatomiast ważne, żeby w indeksie były:\n- instrukcje obsługi wózków widłowych,\n- zasady pracy w strefach wysokiego składowania,\n- procedury przy \"peak season\" (Q4).\n\n[ENTITY_orgName_60] ma pomagać brygadzistom i pracownikom zmianowym w szybkim znalezieniu odpowiedzi na konkretne sytuacje operacyjne.\n\n[ENTITY_persName_29]"
   },
   {
-    "from": "[ENTITY_persName_154] <[ENTITY_EMAIL_129]>",
+    "from": "[ENTITY_persName_154] <[ENTITY_EMAIL_130]>",
     "to": [
-      "[ENTITY_persName_132] <[ENTITY_EMAIL_114]>",
-      "[ENTITY_persName_155] <[ENTITY_EMAIL_130]>"
+      "[ENTITY_persName_132] <[ENTITY_EMAIL_112]>",
+      "[ENTITY_persName_153] <[ENTITY_EMAIL_129]>"
     ],
     "date": "2025-02-14T10:30:00",
     "CC": null,
     "topic": "RAG Logistyka – zakres dokumentów magazynowych",
-    "content": "Dodałbym:\n- mapy magazynu z oznaczeniem stref,\n- template'y check-list przed rozpoczęciem zmiany,\n- procedury postępowania przy awarii skanera/kolektora danych.\n\nRyzyko: jeśli [ENTITY_orgName_65] poda starą wersję procedury, możemy mieć problem przy kontroli. Musimy zadbać o aktualność i wersjonowanie.\n\n[ENTITY_persName_120]"
+    "content": "Dodałbym:\n- mapy magazynu z oznaczeniem stref,\n- template'y check-list przed rozpoczęciem zmiany,\n- procedury postępowania przy awarii skanera/kolektora danych.\n\nRyzyko: jeśli [ENTITY_orgName_60] poda starą wersję procedury, możemy mieć problem przy kontroli. Musimy zadbać o aktualność i wersjonowanie.\n\n[ENTITY_persName_121]"
   }
 ]

@@ -1,37 +1,37 @@
 [
   {
-    "from": "[ENTITY_persName_11] <[ENTITY_EMAIL_8]>",
+    "from": "[ENTITY_persName_11] <[ENTITY_EMAIL_6]>",
     "to": [
-      "[ENTITY_persName_14] <[ENTITY_EMAIL_7]>"
+      "[ENTITY_persName_12] <[ENTITY_EMAIL_7]>"
     ],
     "date": "2025-02-03T09:20:00",
     "CC": [
-      "[ENTITY_orgName_15] <[ENTITY_EMAIL_6]>"
+      "Zarząd [ENTITY_orgName_13] <[ENTITY_EMAIL_8]>"
     ],
     "topic": "BI Sprzedaż – zakres dashboardów",
-    "content": "Cześć [ENTITY_persName_13],\nw ramach projektu [ENTITY_orgName_14] dla [ENTITY_orgName_13] proponujemy:\n\n1. Dashboard \"Executive\":\n   - sprzedaż dzienna/tygodniowa/miesięczna,\n   - porównanie rok do roku,\n   - top 10 sklepów i bottom 10 sklepów.\n\n2. Dashboard \"Sklep\":\n   - sprzedaż per kategoria,\n   - liczba paragonów,\n   - średnia wartość koszyka.\n\n3. Źródła:\n   - POS (sprzedaż),\n   - system lojalnościowy,\n   - dane budżetowe (Excel).\n\nCzy są jeszcze jakieś wskaźniki \"must have\" dla zarządu?\n\n[ENTITY_persName_12]\n\n--\n[ENTITY_persName_11]\nBI Consultant | Datavista.io"
+    "content": "Cześć [ENTITY_persName_14],\nw ramach projektu [ENTITY_orgName_14] dla [ENTITY_orgName_13] proponujemy:\n\n1. Dashboard \"Executive\":\n   - sprzedaż dzienna/tygodniowa/miesięczna,\n   - porównanie rok do roku,\n   - top 10 sklepów i bottom 10 sklepów.\n\n2. Dashboard \"Sklep\":\n   - sprzedaż per kategoria,\n   - liczba paragonów,\n   - średnia wartość koszyka.\n\n3. Źródła:\n   - POS (sprzedaż),\n   - system lojalnościowy,\n   - dane budżetowe (Excel).\n\nCzy są jeszcze jakieś wskaźniki \"must have\" dla zarządu?\n\n[ENTITY_persName_13]\n\n--\n[ENTITY_persName_11]\nBI Consultant | Datavista.io"
   },
   {
-    "from": "[ENTITY_persName_14] <[ENTITY_EMAIL_7]>",
+    "from": "[ENTITY_persName_12] <[ENTITY_EMAIL_7]>",
     "to": [
-      "[ENTITY_persName_11] <[ENTITY_EMAIL_8]>"
+      "[ENTITY_persName_11] <[ENTITY_EMAIL_6]>"
     ],
     "date": "2025-02-03T10:05:00",
     "CC": [
-      "[ENTITY_orgName_15] <[ENTITY_EMAIL_6]>"
+      "Zarząd [ENTITY_orgName_13] <[ENTITY_EMAIL_8]>"
     ],
     "topic": "BI Sprzedaż – zakres dashboardów",
-    "content": "Cześć,\nzarząd mocno patrzy na:\n\n- marżę brutto per kategoria,\n- udział promocji w sprzedaży,\n- udział sprzedaży lojalnościowej vs \"ulicznej\".\n\nRyzyko: jeśli dashboard nie pokaże kontekstu (np. dużej kampanii marketingowej), liczby będą mylone z \"organicznymi\".\n\n[ENTITY_persName_13]\n\n--\n[ENTITY_persName_14]\n[ENTITY_orgName_16] [ENTITY_orgName_13]"
+    "content": "Cześć,\nzarząd mocno patrzy na:\n\n- marżę brutto per kategoria,\n- udział promocji w sprzedaży,\n- udział sprzedaży lojalnościowej vs \"ulicznej\".\n\nRyzyko: jeśli dashboard nie pokaże kontekstu (np. dużej kampanii marketingowej), liczby będą mylone z \"organicznymi\".\n\n[ENTITY_persName_14]\n\n--\n[ENTITY_persName_12]\n[ENTITY_orgName_15] [ENTITY_orgName_13]"
   },
   {
-    "from": "[ENTITY_persName_11] <[ENTITY_EMAIL_8]>",
+    "from": "[ENTITY_persName_11] <[ENTITY_EMAIL_6]>",
     "to": [
-      "[ENTITY_persName_14] <[ENTITY_EMAIL_7]>",
-      "[ENTITY_orgName_15] <[ENTITY_EMAIL_6]>"
+      "[ENTITY_persName_12] <[ENTITY_EMAIL_7]>",
+      "Zarząd [ENTITY_orgName_13] <[ENTITY_EMAIL_8]>"
     ],
     "date": "2025-02-03T11:30:00",
     "CC": null,
     "topic": "BI Sprzedaż – zakres dashboardów",
-    "content": "Dzięki,\ndodamy:\n- marżę per kategoria,\n- udział promocji,\n- rozbicie sprzedaży lojalnościowej.\n\nWprowadzimy też eventy marketingowe jako osobną warstwę (np. kampanie TV, gazetki) – żeby łatwiej interpretować piki sprzedaży.\n\n[ENTITY_persName_12]"
+    "content": "Dzięki,\ndodamy:\n- marżę per kategoria,\n- udział promocji,\n- rozbicie sprzedaży lojalnościowej.\n\nWprowadzimy też eventy marketingowe jako osobną warstwę (np. kampanie TV, gazetki) – żeby łatwiej interpretować piki sprzedaży.\n\n[ENTITY_persName_13]"
   }
 ]

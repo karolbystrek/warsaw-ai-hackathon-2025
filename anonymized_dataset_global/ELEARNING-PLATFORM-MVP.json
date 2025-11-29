@@ -1,37 +1,37 @@
 [
   {
-    "from": "[ENTITY_persName_46] <[ENTITY_EMAIL_35]>",
+    "from": "[ENTITY_persName_44] <[ENTITY_EMAIL_33]>",
     "to": [
       "[ENTITY_persName_45] <[ENTITY_EMAIL_34]>"
     ],
     "date": "2025-02-21T09:05:00",
     "CC": [
-      "[ENTITY_persName_44] <[ENTITY_EMAIL_33]>"
+      "[ENTITY_persName_46] <[ENTITY_EMAIL_35]>"
     ],
-    "topic": "[ENTITY_orgName_37] – ocena kursów i feedback od uczestników",
-    "content": "Cześć,\nżeby platforma dobrze się \"uczyła\" na podstawie zachowań użytkowników, proponuję:\n\n- po każdym kursie:\n  - ocena w skali 1–5,\n  - krótkie pytanie otwarte \"Co było najbardziej wartościowe?\",\n  - pytanie [ENTITY_orgName_36]: \"Na ile prawdopodobne jest, że polecisz ten kurs współpracownikowi?\".\n\n- w panelu admina:\n  - lista kursów z najniższą średnią oceną,\n  - kursy z wysoką oglądalnością, ale niskim ukończeniem (drop-off).\n\nJakie metryki są dla Was najważniejsze przy ocenie jakości szkoleń?\n\n[ENTITY_persName_38]\n\n--\n[ENTITY_persName_38] [ENTITY_placeName_4]\n[ENTITY_orgName_35]"
+    "topic": "[ENTITY_orgName_32] – ocena kursów i feedback od uczestników",
+    "content": "Cześć,\nżeby platforma dobrze się \"uczyła\" na podstawie zachowań użytkowników, proponuję:\n\n- po każdym kursie:\n  - ocena w skali 1–5,\n  - krótkie pytanie otwarte \"Co było najbardziej wartościowe?\",\n  - pytanie [ENTITY_orgName_34]: \"Na ile prawdopodobne jest, że polecisz ten kurs współpracownikowi?\".\n\n- w panelu admina:\n  - lista kursów z najniższą średnią oceną,\n  - kursy z wysoką oglądalnością, ale niskim ukończeniem (drop-off).\n\nJakie metryki są dla Was najważniejsze przy ocenie jakości szkoleń?\n\n[ENTITY_persName_40]\n\n--\n[ENTITY_persName_40] [ENTITY_placeName_4]\n[ENTITY_orgName_33]"
   },
   {
     "from": "[ENTITY_persName_45] <[ENTITY_EMAIL_34]>",
     "to": [
-      "[ENTITY_persName_38] [ENTITY_placeName_4] <[ENTITY_EMAIL_35]>"
+      "[ENTITY_persName_44] <[ENTITY_EMAIL_33]>"
     ],
     "date": "2025-02-21T09:52:00",
     "CC": [
-      "[ENTITY_persName_44] <[ENTITY_EMAIL_33]>"
+      "[ENTITY_persName_46] <[ENTITY_EMAIL_35]>"
     ],
-    "topic": "[ENTITY_orgName_37] – ocena kursów i feedback od uczestników",
+    "topic": "[ENTITY_orgName_32] – ocena kursów i feedback od uczestników",
     "content": "Cześć,\nzależy nam szczególnie na:\n\n- % ukończeń kursu (completion rate),\n- średnim wyniku z quizów,\n- czasie spędzonym w module (czy ktoś \"przeklikał\" czy faktycznie oglądał).\n\nDodatkowo:\n- chcemy mieć alert, jeśli jakiś kurs przez 3 miesiące ma średnią ocenę < 3,5.\n\nTo będzie sygnał, że trzeba go poprawić lub wycofać.\n\n[ENTITY_persName_47]\n\n--\n[ENTITY_persName_45]\nTraining Program Manager | TrainingHub"
   },
   {
-    "from": "[ENTITY_persName_46] <[ENTITY_EMAIL_35]>",
+    "from": "[ENTITY_persName_44] <[ENTITY_EMAIL_33]>",
     "to": [
       "[ENTITY_persName_45] <[ENTITY_EMAIL_34]>",
-      "[ENTITY_persName_44] <[ENTITY_EMAIL_33]>"
+      "[ENTITY_persName_46] <[ENTITY_EMAIL_35]>"
     ],
     "date": "2025-02-21T11:10:00",
     "CC": null,
-    "topic": "[ENTITY_orgName_37] – ocena kursów i feedback od uczestników",
-    "content": "OK,\nzdefiniujemy następujące encje w analityce:\n\n- CourseRating (średnia ocena, [ENTITY_orgName_36]),\n- CompletionRate (% użytkowników którzy ukończyli),\n- QuizScoreAvg,\n- DropOffPoint (najczęstszy moment przerwania kursu).\n\nDo tego:\n- codzienny raport e-mailem z listą kursów \"ryzykownych\" (średnia < 3,5, completion < 50%).\n\nRyzyko: zbyt wiele alertów → wprowadzimy progi, żeby nie spamować.\n\n[ENTITY_persName_38]"
+    "topic": "[ENTITY_orgName_32] – ocena kursów i feedback od uczestników",
+    "content": "OK,\nzdefiniujemy następujące encje w analityce:\n\n- CourseRating (średnia ocena, [ENTITY_orgName_34]),\n- CompletionRate (% użytkowników którzy ukończyli),\n- QuizScoreAvg,\n- DropOffPoint (najczęstszy moment przerwania kursu).\n\nDo tego:\n- codzienny raport e-mailem z listą kursów \"ryzykownych\" (średnia < 3,5, completion < 50%).\n\nRyzyko: zbyt wiele alertów → wprowadzimy progi, żeby nie spamować.\n\n[ENTITY_persName_40]"
   }
 ]

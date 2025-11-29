@@ -1,42 +1,42 @@
 [
   {
-    "from": "[ENTITY_persName_134] <[ENTITY_EMAIL_117]>",
+    "from": "[ENTITY_persName_134] <[ENTITY_EMAIL_115]>",
     "to": [
-      "[ENTITY_persName_150] <[ENTITY_EMAIL_127]>",
+      "[ENTITY_persName_148] <[ENTITY_EMAIL_126]>",
       "[ENTITY_persName_151] <[ENTITY_EMAIL_128]>"
     ],
     "date": "2025-01-20T10:12:00",
     "CC": null,
     "topic": "RAG HR – zakres dokumentów do indeksacji",
-    "content": "Cześć,\nplan na [ENTITY_orgName_65] dla HR:\n- zakres: polityki urlopowe, benefity, procedury rekrutacyjne, instrukcje on/offboarding,\n- źródła: SharePoint/HR, pliki PDF, prezentacje z onboardingu,\n- użytkownicy: wszyscy pracownicy SZPILEX.ai (ok. 250 osób).\n\nCzy są dokumenty, których nie powinniśmy indeksować (np. poufne wynagrodzenia)?\n\n[ENTITY_persName_126]\n\n--\n[ENTITY_persName_134]\nHR Product Owner | SZPILEX.ai\nDział: People & Culture"
+    "content": "Cześć,\nplan na [ENTITY_orgName_60] dla HR:\n- zakres: polityki urlopowe, benefity, procedury rekrutacyjne, instrukcje on/offboarding,\n- źródła: SharePoint/HR, pliki PDF, prezentacje z onboardingu,\n- użytkownicy: wszyscy pracownicy SZPILEX.ai (ok. 250 osób).\n\nCzy są dokumenty, których nie powinniśmy indeksować (np. poufne wynagrodzenia)?\n\n[ENTITY_persName_126]\n\n--\n[ENTITY_persName_134]\nHR Product Owner | SZPILEX.ai\nDział: People & Culture"
   },
   {
-    "from": "[ENTITY_persName_150] <[ENTITY_EMAIL_127]>",
+    "from": "[ENTITY_persName_148] <[ENTITY_EMAIL_126]>",
     "to": [
-      "[ENTITY_persName_134] <[ENTITY_EMAIL_117]>"
+      "[ENTITY_persName_134] <[ENTITY_EMAIL_115]>"
     ],
     "date": "2025-01-20T11:45:00",
     "CC": [
       "[ENTITY_persName_151] <[ENTITY_EMAIL_128]>"
     ],
     "topic": "RAG HR – zakres dokumentów do indeksacji",
-    "content": "[ENTITY_persName_126],\nnie indeksujemy:\n- arkuszy z widełkami wynagrodzeń (Compensation_Grids.xlsx),\n- dokumentów z indywidualnymi uzgodnieniami,\n- notatek z rozmów 1:1.\n\nWażne: potrzebujemy wersjonowania polityk, np. \"Polityka urlopowa v3 – od [ENTITY_date_8][ENTITY_date_7][ENTITY_date_1]\". Odpowiedzi [ENTITY_orgName_65] muszą odnosić się do konkretnej wersji i daty obowiązywania.\n\n[ENTITY_persName_36]\n\n--\n[ENTITY_persName_150]\nHR Director | SZPILEX.ai"
+    "content": "[ENTITY_persName_126],\nnie indeksujemy:\n- arkuszy z widełkami wynagrodzeń (Compensation_Grids.xlsx),\n- dokumentów z indywidualnymi uzgodnieniami,\n- notatek z rozmów 1:1.\n\nWażne: potrzebujemy wersjonowania polityk, np. \"Polityka urlopowa v3 – od [ENTITY_date_8][ENTITY_date_7][ENTITY_date_1]\". Odpowiedzi [ENTITY_orgName_60] muszą odnosić się do konkretnej wersji i daty obowiązywania.\n\n[ENTITY_persName_36]\n\n--\n[ENTITY_persName_148]\nHR Director | SZPILEX.ai"
   },
   {
     "from": "[ENTITY_persName_151] <[ENTITY_EMAIL_128]>",
     "to": [
-      "[ENTITY_persName_134] <[ENTITY_EMAIL_117]>",
-      "[ENTITY_persName_150] <[ENTITY_EMAIL_127]>"
+      "[ENTITY_persName_134] <[ENTITY_EMAIL_115]>",
+      "[ENTITY_persName_148] <[ENTITY_EMAIL_126]>"
     ],
     "date": "2025-01-20T14:03:00",
     "CC": null,
     "topic": "RAG HR – zakres dokumentów do indeksacji",
-    "content": "Hej,\ntechnicznie możemy:\n- dodać meta-dane: doc_version, effective_from, [ENTITY_persName_152],\n- w zapytaniu do [ENTITY_orgName_65] domyślnie wybierać dokument z effective_from <= today <= [ENTITY_persName_152].\n\nRyzyko: część starych dokumentów nie ma wpisanej daty. Proponuję:\n- domyślnie effective_from = data uploadu do SharePoint,\n- dla kluczowych polityk HR ręczna korekta.\n\n[ENTITY_persName_111]\n\n--\n[ENTITY_persName_151]\nEnterprise Architect | SZPILEX.ai\nDział: [ENTITY_orgName_92]"
+    "content": "Hej,\ntechnicznie możemy:\n- dodać meta-dane: doc_version, effective_from, [ENTITY_persName_152],\n- w zapytaniu do [ENTITY_orgName_60] domyślnie wybierać dokument z effective_from <= today <= [ENTITY_persName_152].\n\nRyzyko: część starych dokumentów nie ma wpisanej daty. Proponuję:\n- domyślnie effective_from = data uploadu do SharePoint,\n- dla kluczowych polityk HR ręczna korekta.\n\n[ENTITY_persName_112]\n\n--\n[ENTITY_persName_151]\nEnterprise Architect | SZPILEX.ai\nDział: [ENTITY_orgName_85]"
   },
   {
-    "from": "[ENTITY_persName_134] <[ENTITY_EMAIL_117]>",
+    "from": "[ENTITY_persName_134] <[ENTITY_EMAIL_115]>",
     "to": [
-      "[ENTITY_persName_150] <[ENTITY_EMAIL_127]>",
+      "[ENTITY_persName_148] <[ENTITY_EMAIL_126]>",
       "[ENTITY_persName_151] <[ENTITY_EMAIL_128]>"
     ],
     "date": "2025-01-21T09:27:00",

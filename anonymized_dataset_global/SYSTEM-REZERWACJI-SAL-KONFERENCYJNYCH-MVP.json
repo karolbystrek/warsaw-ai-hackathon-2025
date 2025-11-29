@@ -1,26 +1,26 @@
 [
   {
-    "from": "[ENTITY_persName_179] <[ENTITY_EMAIL_152]>",
+    "from": "[ENTITY_persName_177] <[ENTITY_EMAIL_150]>",
     "to": [
-      "[ENTITY_persName_181] <[ENTITY_EMAIL_151]>"
+      "[ENTITY_persName_178] <[ENTITY_EMAIL_151]>"
     ],
     "date": "2025-01-29T09:00:00",
     "CC": [
-      "[ENTITY_orgName_120]>"
+      "[ENTITY_orgName_112]>"
     ],
     "topic": "OfficeSuite – zasady rezerwacji sal",
-    "content": "Cześć [ENTITY_persName_180],\nw ramach systemu rezerwacji sal ustaliliśmy wstępnie:\n\n- integracja z [ENTITY_orgName_119]/Outlook (tworzenie eventów w kalendarzu),\n- podział sal wg pojemności i wyposażenia (TV, VC, tablica),\n- zasady:\n  - max 2 h jednorazowej rezerwacji dla pojedynczego użytkownika,\n  - brak możliwości blokowania całego dnia.\n\nCzy macie jeszcze jakieś \"niepisane\" reguły, które powinniśmy sformalizować w systemie?\n\n[ENTITY_persName_55]\n\n--\n[ENTITY_persName_179]\nProduct Manager | OfficeSuite.io"
+    "content": "Cześć [ENTITY_persName_179],\nw ramach systemu rezerwacji sal ustaliliśmy wstępnie:\n\n- integracja z [ENTITY_orgName_113]/Outlook (tworzenie eventów w kalendarzu),\n- podział sal wg pojemności i wyposażenia (TV, VC, tablica),\n- zasady:\n  - max 2 h jednorazowej rezerwacji dla pojedynczego użytkownika,\n  - brak możliwości blokowania całego dnia.\n\nCzy macie jeszcze jakieś \"niepisane\" reguły, które powinniśmy sformalizować w systemie?\n\n[ENTITY_persName_57]\n\n--\n[ENTITY_persName_177]\nProduct Manager | OfficeSuite.io"
   },
   {
-    "from": "[ENTITY_persName_181] <[ENTITY_EMAIL_151]>",
+    "from": "[ENTITY_persName_178] <[ENTITY_EMAIL_151]>",
     "to": [
-      "[ENTITY_persName_179] <[ENTITY_EMAIL_152]>"
+      "[ENTITY_persName_177] <[ENTITY_EMAIL_150]>"
     ],
     "date": "2025-01-29T09:40:00",
     "CC": [
-      "[ENTITY_orgName_120]>"
+      "[ENTITY_orgName_112]>"
     ],
     "topic": "OfficeSuite – zasady rezerwacji sal",
-    "content": "Cześć,\nniepisane zasady:\n\n- spotkania 1:1 nie powinny zajmować największych sal,\n- rezerwacje \"na wszelki wypadek\" (i niewykorzystane) są bardzo źle widziane,\n- chcemy mieć raport: ile rezerwacji kończy się brakiem obecności uczestników.\n\nRyzyko: jeśli system nie będzie tego \"karał\", ludzie dalej będą nadużywać.\n\n[ENTITY_persName_180]"
+    "content": "Cześć,\nniepisane zasady:\n\n- spotkania 1:1 nie powinny zajmować największych sal,\n- rezerwacje \"na wszelki wypadek\" (i niewykorzystane) są bardzo źle widziane,\n- chcemy mieć raport: ile rezerwacji kończy się brakiem obecności uczestników.\n\nRyzyko: jeśli system nie będzie tego \"karał\", ludzie dalej będą nadużywać.\n\n[ENTITY_persName_179]"
   }
 ]

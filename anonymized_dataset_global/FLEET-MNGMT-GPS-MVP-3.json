@@ -1,13 +1,13 @@
 [
   {
-    "from": "[ENTITY_persName_66] <[ENTITY_EMAIL_50]>",
+    "from": "[ENTITY_persName_66] <[ENTITY_EMAIL_47]>",
     "to": [
-      "[ENTITY_persName_68] <[ENTITY_EMAIL_49]>",
-      "[ENTITY_persName_70] <[ENTITY_EMAIL_51]>"
+      "[ENTITY_persName_67] <[ENTITY_EMAIL_48]>",
+      "[ENTITY_persName_69] <[ENTITY_EMAIL_51]>"
     ],
     "date": "2025-03-05T11:30:00",
     "CC": null,
     "topic": "System floty – potwierdzenie zakresu MVP (telemetria i GPS)",
-    "content": "Dzięki za doprecyzowanie.\n\nPodsumowanie decyzji dla MVP:\n- zakres: lokalizacja + podstawowa telemetria (prędkość, przebieg, czas pracy silnika, postój),\n- widoki: mapa, lista pojazdów, najbliższe pojazdy względem punktu na mapie,\n- flagi: GPS online/offline, ostatni kontakt, pojazdy ADR/chłodnie,\n- eksport: CSV z trasą i parametrami (prędkość, czasy postojów).\n\nRyzyka:\n- opóźnienia danych od [ENTITY_persName_69],\n- niepełne dane dla starszych trackerów.\n\nPrzechodzę z tym pod doprecyzowanie user stories.\n\n[ENTITY_persName_67]"
+    "content": "Dzięki za doprecyzowanie.\n\nPodsumowanie decyzji dla MVP:\n- zakres: lokalizacja + podstawowa telemetria (prędkość, przebieg, czas pracy silnika, postój),\n- widoki: mapa, lista pojazdów, najbliższe pojazdy względem punktu na mapie,\n- flagi: GPS online/offline, ostatni kontakt, pojazdy ADR/chłodnie,\n- eksport: CSV z trasą i parametrami (prędkość, czasy postojów).\n\nRyzyka:\n- opóźnienia danych od [ENTITY_persName_70],\n- niepełne dane dla starszych trackerów.\n\nPrzechodzę z tym pod doprecyzowanie user stories.\n\n[ENTITY_persName_68]"
   }
 ]

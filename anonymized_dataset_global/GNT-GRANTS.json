@@ -1,48 +1,48 @@
 [
   {
-    "from": "[ENTITY_persName_80] <[ENTITY_EMAIL_59]>",
+    "from": "[ENTITY_persName_80] <[ENTITY_EMAIL_57]>",
     "to": [
-      "[ENTITY_persName_84] <[ENTITY_EMAIL_58]>"
+      "[ENTITY_persName_81] <[ENTITY_EMAIL_58]>"
     ],
     "date": "2025-03-05T09:10:00",
     "CC": [
-      "[ENTITY_persName_83] <[ENTITY_EMAIL_57]>"
+      "[ENTITY_persName_82] <[ENTITY_EMAIL_59]>"
     ],
-    "topic": "[ENTITY_persName_82] – automatyczny scoring wniosków (propozycja MVP)",
-    "content": "Cześć [ENTITY_persName_81],\nwstępna propozycja:\n\n1. Kryteria automatycznego scoringu:\n   - zgodność z obszarami programowymi (0–30 pkt),\n   - budżet w ramach limitów (0–20 pkt),\n   - doświadczenie organizacji (0–20 pkt),\n   - wpływ społeczny opisany we wniosku (0–30 pkt – analiza tekstu).\n\n2. Wykorzystanie:\n   - system sortuje wnioski wg wyniku,\n   - wnioski poniżej 40/100 trafiają od razu do puli \"do odrzucenia\".\n\nZdaję sobie sprawę, że to dość agresywne cięcie, ale przy 2 000+ wniosków rocznie może uratować sporo czasu.\n\nDaj znać, czy taka automatyzacja jest dla Was akceptowalna.\n\n[ENTITY_persName_26]\n\n--\n[ENTITY_persName_80]\nProduct Manager | GrantFlow.org\nDział: Non-profit [ENTITY_orgName_50]"
+    "topic": "[ENTITY_persName_83] – automatyczny scoring wniosków (propozycja MVP)",
+    "content": "Cześć [ENTITY_persName_84],\nwstępna propozycja:\n\n1. Kryteria automatycznego scoringu:\n   - zgodność z obszarami programowymi (0–30 pkt),\n   - budżet w ramach limitów (0–20 pkt),\n   - doświadczenie organizacji (0–20 pkt),\n   - wpływ społeczny opisany we wniosku (0–30 pkt – analiza tekstu).\n\n2. Wykorzystanie:\n   - system sortuje wnioski wg wyniku,\n   - wnioski poniżej 40/100 trafiają od razu do puli \"do odrzucenia\".\n\nZdaję sobie sprawę, że to dość agresywne cięcie, ale przy 2 000+ wniosków rocznie może uratować sporo czasu.\n\nDaj znać, czy taka automatyzacja jest dla Was akceptowalna.\n\n[ENTITY_persName_26]\n\n--\n[ENTITY_persName_80]\nProduct Manager | GrantFlow.org\nDział: Non-profit [ENTITY_orgName_44]"
   },
   {
-    "from": "[ENTITY_persName_84] <[ENTITY_EMAIL_58]>",
+    "from": "[ENTITY_persName_81] <[ENTITY_EMAIL_58]>",
     "to": [
-      "[ENTITY_persName_80] <[ENTITY_EMAIL_59]>"
+      "[ENTITY_persName_80] <[ENTITY_EMAIL_57]>"
     ],
     "date": "2025-03-05T10:02:00",
     "CC": [
-      "[ENTITY_persName_83] <[ENTITY_EMAIL_57]>"
+      "[ENTITY_persName_82] <[ENTITY_EMAIL_59]>"
     ],
-    "topic": "[ENTITY_persName_82] – automatyczny scoring wniosków (propozycja MVP",
-    "content": "Cześć,\nautomatyzacja – tak, ale:\n\n- nie możemy mieć sytuacji, że algorytm \"wyrzuca\" wnioski bez ludzkiego wglądu,\n- część małych organizacji gorzej \"sprzedaje się\" w tekście, a robi świetną robotę lokalnie.\n\nChciałbym:\n- scoring jako pomoc przy priorytetyzacji,\n- ale zero automatycznych odrzuceń.\n\n[ENTITY_persName_81]\n\n--\n[ENTITY_persName_84]\nKoordynator Programów Grantowych\n[ENTITY_orgName_51] Dłonie"
+    "topic": "[ENTITY_persName_83] – automatyczny scoring wniosków (propozycja MVP",
+    "content": "Cześć,\nautomatyzacja – tak, ale:\n\n- nie możemy mieć sytuacji, że algorytm \"wyrzuca\" wnioski bez ludzkiego wglądu,\n- część małych organizacji gorzej \"sprzedaje się\" w tekście, a robi świetną robotę lokalnie.\n\nChciałbym:\n- scoring jako pomoc przy priorytetyzacji,\n- ale zero automatycznych odrzuceń.\n\n[ENTITY_persName_84]\n\n--\n[ENTITY_persName_81]\nKoordynator Programów Grantowych\n[ENTITY_orgName_45] Dłonie"
   },
   {
-    "from": "[ENTITY_persName_83] <[ENTITY_EMAIL_57]>",
+    "from": "[ENTITY_persName_82] <[ENTITY_EMAIL_59]>",
     "to": [
-      "[ENTITY_persName_80] <[ENTITY_EMAIL_59]>",
-      "[ENTITY_persName_84] <[ENTITY_EMAIL_58]>"
+      "[ENTITY_persName_80] <[ENTITY_EMAIL_57]>",
+      "[ENTITY_persName_81] <[ENTITY_EMAIL_58]>"
     ],
     "date": "2025-03-05T10:25:00",
     "CC": null,
-    "topic": "[ENTITY_persName_82] – automatyczny scoring wniosków (propozycja MVP)",
-    "content": "Dodam:\n- z perspektywy transparentności ważne jest, żeby:\n  - dało się wyjaśnić, czemu dany wniosek ma niski wynik,\n  - członkowie komisji widzieli, które kryteria \"zaniżyły\" punkty.\n\nProszę, żeby scoring był jawny i łatwy do wytłumaczenia.\n\n[ENTITY_persName_85]\n\n--\n[ENTITY_persName_83]\nCzłonkini [ENTITY_orgName_52]Fundacja Otwarte Dłonie"
+    "topic": "[ENTITY_persName_83] – automatyczny scoring wniosków (propozycja MVP)",
+    "content": "Dodam:\n- z perspektywy transparentności ważne jest, żeby:\n  - dało się wyjaśnić, czemu dany wniosek ma niski wynik,\n  - członkowie komisji widzieli, które kryteria \"zaniżyły\" punkty.\n\nProszę, żeby scoring był jawny i łatwy do wytłumaczenia.\n\n[ENTITY_persName_85]\n\n--\n[ENTITY_persName_82]\nCzłonkini [ENTITY_orgName_46]Fundacja Otwarte Dłonie"
   },
   {
-    "from": "[ENTITY_persName_80] <[ENTITY_EMAIL_59]>",
+    "from": "[ENTITY_persName_80] <[ENTITY_EMAIL_57]>",
     "to": [
-      "[ENTITY_persName_84] <[ENTITY_EMAIL_58]>",
-      "[ENTITY_persName_83] <[ENTITY_EMAIL_57]>"
+      "[ENTITY_persName_81] <[ENTITY_EMAIL_58]>",
+      "[ENTITY_persName_82] <[ENTITY_EMAIL_59]>"
     ],
     "date": "2025-03-05T11:10:00",
     "CC": null,
-    "topic": "[ENTITY_persName_82] – automatyczny scoring wniosków (propozycja MVP)",
+    "topic": "[ENTITY_persName_83] – automatyczny scoring wniosków (propozycja MVP)",
     "content": "Dzięki za szybki feedback.\n\nAktualizuję założenia:\n- scoring:\n  - służy TYLKO do sortowania i podpowiedzi,\n  - żaden wniosek nie jest automatycznie odrzucany,\n- UI:\n  - dla każdego wniosku pokazujemy rozbicie na kryteria (ile punktów za co),\n  - zawsze widoczny jest komunikat \"Decyzja należy do komisji, scoring ma charakter pomocniczy\".\n\nCzyli wracamy do mniej \"ostrej\" wersji, ale z zachowaniem korzyści z automatyki.\n\n[ENTITY_persName_26]"
   }
 ]

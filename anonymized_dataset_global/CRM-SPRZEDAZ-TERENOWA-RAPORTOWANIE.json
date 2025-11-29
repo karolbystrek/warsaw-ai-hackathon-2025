@@ -1,23 +1,23 @@
 [
   {
-    "from": "[ENTITY_persName_22] <[ENTITY_EMAIL_19]>",
+    "from": "[ENTITY_persName_22] <[ENTITY_EMAIL_17]>",
     "to": [
-      "[ENTITY_persName_25] <[ENTITY_EMAIL_18]>",
-      "[ENTITY_persName_24] <[ENTITY_EMAIL_17]>"
+      "[ENTITY_persName_23] <[ENTITY_EMAIL_18]>",
+      "[ENTITY_persName_24] <[ENTITY_EMAIL_19]>"
     ],
     "date": "2025-03-10T09:05:00",
     "CC": null,
     "topic": "CRM terenowy – raporty i wskaźniki",
-    "content": "Cześć,\nprzygotowujemy zakres raportów w CRM dla sprzedaży terenowej.\n\nPropozycje [ENTITY_orgName_12]:\n- liczba wizyt / tydzień / handlowiec,\n- konwersja lead → oferta → wygrana,\n- średnia wartość szansy,\n- liczba \"uśpionych\" klientów (brak wizyty > 90 dni).\n\nRaporty:\n- widok dla handlowca (jego liczby),\n- widok dla [ENTITY_orgName_27] (zestawienie zespołu),\n- widok dla zarządu (agregaty regionów).\n\nCzy potrzebujecie jeszcze innych perspektyw (np. produktowych)?\n\n[ENTITY_persName_23]\n\n--\n[ENTITY_persName_22]\nProduct Manager | FieldCRM.io"
+    "content": "Cześć,\nprzygotowujemy zakres raportów w CRM dla sprzedaży terenowej.\n\nPropozycje [ENTITY_orgName_12]:\n- liczba wizyt / tydzień / handlowiec,\n- konwersja lead → oferta → wygrana,\n- średnia wartość szansy,\n- liczba \"uśpionych\" klientów (brak wizyty > 90 dni).\n\nRaporty:\n- widok dla handlowca (jego liczby),\n- widok dla [ENTITY_orgName_25] (zestawienie zespołu),\n- widok dla zarządu (agregaty regionów).\n\nCzy potrzebujecie jeszcze innych perspektyw (np. produktowych)?\n\n[ENTITY_persName_25]\n\n--\n[ENTITY_persName_22]\nProduct Manager | FieldCRM.io"
   },
   {
-    "from": "[ENTITY_persName_25] <[ENTITY_EMAIL_18]>",
+    "from": "[ENTITY_persName_23] <[ENTITY_EMAIL_18]>",
     "to": [
-      "[ENTITY_persName_22] <[ENTITY_EMAIL_19]>"
+      "[ENTITY_persName_22] <[ENTITY_EMAIL_17]>"
     ],
     "date": "2025-03-10T09:47:00",
     "CC": [
-      "[ENTITY_persName_24] <[ENTITY_EMAIL_17]>"
+      "[ENTITY_persName_24] <[ENTITY_EMAIL_19]>"
     ],
     "topic": "CRM terenowy – raporty i wskaźniki",
     "content": "Cześć,\nz mojej strony brakuje:\n\n- podziału sprzedaży wg linii produktowych,\n- wskaźnika \"cross-sell\" (ile produktów sprzedajemy jednemu klientowi),\n- zestawienia wizyt, po których nie powstała żadna szansa.\n\nTo ostatnie jest ważne, żeby zidentyfikować \"wizyty grzecznościowe\" bez efektu.\n\n[ENTITY_persName_26]"

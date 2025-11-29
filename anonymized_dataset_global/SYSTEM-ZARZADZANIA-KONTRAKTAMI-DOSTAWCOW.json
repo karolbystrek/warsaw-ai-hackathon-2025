@@ -1,18 +1,26 @@
 [
   {
-    "from": "",
-    "to": [],
+    "from": "[ENTITY_persName_183] <[ENTITY_EMAIL_156]>",
+    "to": [
+      "[ENTITY_persName_184] <[ENTITY_EMAIL_157]>"
+    ],
     "date": "2025-02-06T09:30:00",
-    "CC": null,
-    "topic": "",
-    "content": ""
+    "CC": [
+      "Procurement Team <[ENTITY_EMAIL_158]>"
+    ],
+    "topic": "[ENTITY_orgName_116] – zakres metadanych kontraktów",
+    "content": "Cześć [ENTITY_persName_171],\nchcemy ustalić, jakie metadane kontraktów są dla Was krytyczne:\n\nPropozycja:\n- SupplierName,\n- [ENTITY_orgName_118] (ramowa, jednorazowa),\n- StartDate, EndDate,\n- AutoRenewal (tak/nie),\n- NoticePeriod,\n- Currency, AnnualValue,\n- SLA_KPI_Flag (czy kontrakt zawiera [ENTITY_persName_5]).\n\nNa bazie tych pól będziemy w stanie:\n- generować alerty o wygasaniu kontraktów,\n- robić przeglądy [ENTITY_orgName_117] per dostawca/kategoria.\n\nCzy czegoś brakuje?\n\n[ENTITY_persName_185]\n\n--\n[ENTITY_persName_183]\nProduct Owner | ContractHub.io"
   },
   {
-    "from": "",
-    "to": [],
+    "from": "[ENTITY_persName_184] <[ENTITY_EMAIL_157]>",
+    "to": [
+      "[ENTITY_persName_183] <[ENTITY_EMAIL_156]>"
+    ],
     "date": "2025-02-06T10:12:00",
-    "CC": null,
-    "topic": "",
-    "content": ""
+    "CC": [
+      "Procurement Team <[ENTITY_EMAIL_158]>"
+    ],
+    "topic": "[ENTITY_orgName_116] – zakres metadanych kontraktów",
+    "content": "Cześć,\ndorzuciłabym:\n\n- Category (transport, magazynowanie, IT, usługi),\n- RiskLevel (niski/średni/wysoki),\n- Owner (osoba odpowiedzialna w organizacji).\n\nAlerty:\n- min. 90 dni przed końcem,\n- osobny raport dla kontraktów z AutoRenewal = tak (żebyśmy czegoś nie \"przespali\").\n\n[ENTITY_persName_171]"
   }
 ]
