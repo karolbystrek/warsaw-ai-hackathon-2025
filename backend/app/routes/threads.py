@@ -32,6 +32,46 @@ router = APIRouter(
 
 
 @router.get(
+    "/threads/grouped",
+    tags=[],
+    response_model=dict[str, list[ThreadMessageSchema]],
+    summary="Get all threads grouped by a field (SearchBy)",
+)
+async def get_threads_grouped(
+        search_by: SearchBy = Query(...),
+        db: AsyncSession = Depends(get_db)
+):
+    # Resolve the dynamic column
+    column = EmailThread.__mapper__.c[search_by.value]
+
+    # Query all threads with that field (even None)
+    threads = await db.scalars(
+        select(EmailThread).order_by(column)
+    )
+    threads = threads.all()
+
+    # Extract IDs to fetch emails
+    thread_ids = [t.id for t in threads]
+    enriched_threads = await get_threads(db, thread_ids)
+
+    # Map thread.id -> enriched schema (for fast lookup)
+    enriched_map = {t.thread_id: t for t in enriched_threads}
+
+    # Group output
+    grouped: dict[str, list[ThreadMessageSchema]] = {}
+
+    for thread in threads:
+        key_value = getattr(thread, search_by.value) or "None"
+
+        if key_value not in grouped:
+            grouped[key_value] = []
+
+        grouped[key_value].append(enriched_map[thread.id])
+
+    return grouped
+
+
+@router.get(
     "/threads/{thread_id}",
     tags=[],
     response_model=ThreadMessageSchema,
@@ -85,6 +125,9 @@ async def get_thread_all(
         total_count=count,
         content=await get_threads(db, thread_ids)
     )
+
+
+
 
 
 # ============================================================
