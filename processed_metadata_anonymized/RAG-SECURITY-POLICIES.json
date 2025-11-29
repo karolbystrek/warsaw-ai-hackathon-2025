@@ -1,0 +1,42 @@
+{
+  "source_file": "RAG-SECURITY-POLICIES.json",
+  "metadata": {
+    "summary": "Dyskusja dotycząca zakresu, wersjonowania i indeksowania polityk bezpieczeństwa dla projektu RAG Security.",
+    "client_name": "SZPILEX.ai",
+    "project_name": "RAG-CONTROLLING",
+    "category": "Wymagania",
+    "participants": [
+      "[ENTITY_persName_159]",
+      "[ENTITY_persName_51]",
+      "[ENTITY_orgName_89]"
+    ],
+    "is_new_project": false,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Nie indeksujemy szczegółowych raportów z incydentów, logów bezpieczeństwa, dokumentów z danymi personalnymi.",
+        "by": "[ENTITY_orgName_90]",
+        "date": "2025-02-08"
+      },
+      {
+        "decision": "Indeksujemy zatwierdzone polityki, standardy techniczne, 'how-to' dla inżynierów z polem effective_from.",
+        "by": "[ENTITY_orgName_89]",
+        "date": "2025-02-08"
+      },
+      {
+        "decision": "Dokumenty muszą mieć pola: security_policy_id, version, effective_from, owner_team, i domyślnie zwracane są tylko aktualne dokumenty.",
+        "by": "[ENTITY_persName_159]",
+        "date": "2025-02-08"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Każdy dokument musi mieć pola: security_policy_id, version, effective_from, owner_team.",
+      "Domyślnie zwracane są tylko dokumenty, w których effective_from <= today."
+    ]
+  },
+  "original_data": {
+    "subject": "RAG Security – zakres i wersjonowanie polityk",
+    "context": "[[ENTITY_persName_159] - 2025-02-08T09:25:00]: Cześć,\nbudujemy [ENTITY_orgName_60] dla działu bezpieczeństwa. Zakres na start:\n- polityka haseł,\n- polityka dostępu zdalnego,\n- procedury incydentów bezpieczeństwa,\n- standardy hardeningu systemów,\n- wytyczne dot. przetwarzania danych w chmurze.\n\nChcemy, żeby odpowiedzi [ENTITY_orgName_60] zawsze wskazywały:\n- wersję dokumentu,\n- datę obowiązywania,\n- status (draft/approved/deprecated).\n\nCzy są dokumenty, których nie powinniśmy indeksować (np. wewnętrzne raporty z incydentów)?\n\n[ENTITY_persName_51]\n\n--\n[ENTITY_persName_159]\nSecurity Product Owner | SZPILEX.ai\nDział: Cybersecurity\n\n[[ENTITY_orgName_90] - 2025-02-08T10:10:00]: Cześć,\nnie indeksujemy:\n- szczegółowych raportów z incydentów,\n- logów bezpieczeństwa,\n- dokumentów z danymi personalnymi (np. listy użytkowników).\n\nIndeksujemy:\n- zatwierdzone polityki,\n- standardy techniczne,\n- \"how-to\" dla inżynierów (np. jak zgłosić incydent).\n\nWarunek: każdy dokument musi mieć pola effective_from / [ENTITY_persName_152].\n\n[ENTITY_orgName_89]\n\n[[ENTITY_persName_159] - 2025-02-08T11:45:00]: OK, zrobimy tak:\n- metadane: security_policy_id, version, effective_from, [ENTITY_persName_152], owner_team,\n- domyślnie [ENTITY_orgName_60] zwraca tylko dokumenty, w których effective_from <= today <= [ENTITY_persName_152],\n- starsze wersje będą dostępne tylko po użyciu filtra \"pokaż archiwalne\".\n\nRyzyko: brak dat w starych dokumentach → musimy zrobić jednorazowe uzupełnienie.\n\n[ENTITY_persName_51]\n\n"
+  }
+}

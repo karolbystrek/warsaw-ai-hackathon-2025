@@ -1,0 +1,27 @@
+{
+  "source_file": "LMS-TRAININGHUB-MVP-001.json",
+  "metadata": {
+    "summary": "Dyskusja na temat zakresu modułów MVP dla platformy szkoleniowej LMS TrainingHub.",
+    "client_name": "Unknown",
+    "project_name": "LMS TrainingHub MVP",
+    "category": "Wymagania",
+    "participants": [
+      "ENTITY_persName_94",
+      "ENTITY_persName_95",
+      "ENTITY_persName_96"
+    ],
+    "is_new_project": true,
+    "deadlines": [],
+    "decisions": [],
+    "tasks": [],
+    "client_requirements": [
+      "Moduły w ramach MVP to: katalog kursów, odtwarzacz lekcji wideo, quizy, certyfikaty, panel administratora.",
+      "Ścieżki szkoleniowe i wymóg ukończenia w kolejności.",
+      "Czy wymagana jest integracja z Azure AD w MVP?"
+    ]
+  },
+  "original_data": {
+    "subject": "[ENTITY_orgName_32] – zakres modułów MVP",
+    "context": "[[ENTITY_persName_94] - 2025-02-18T08:55:00]: Cześć [ENTITY_persName_96],\npodsumowując nasze ustalenia:\n\n1. Moduły w ramach MVP:\n   - katalog kursów z podziałem na kategorie (sprzedaż, obsługa klienta, leadership),\n   - odtwarzacz lekcji wideo + materiały PDF,\n   - quizy wiedzy na końcu modułów,\n   - certyfikaty ukończenia (PDF z logo klienta),\n   - panel administratora klienta (przypisywanie kursów użytkownikom, raporty ukończeń).\n\n2. Ścieżki:\n   - możliwość tworzenia ścieżek szkoleniowych (np. “Onboarding handlowca”),\n   - wymóg ukończenia kursów w określonej kolejności.\n\nPytanie: czy w MVP wymagacie integracji z Waszym obecnym [ENTITY_orgName_49] (Azure AD), czy możemy to zrobić jako etap 2?\n\n[ENTITY_persName_95]\n\n--\n[ENTITY_persName_94]\nProduct Lead | Eduxo.ai\n[ENTITY_placeName_7].: +48 600 777 888\n\n"
+  }
+}

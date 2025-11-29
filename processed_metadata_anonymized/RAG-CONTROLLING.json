@@ -1,0 +1,38 @@
+{
+  "source_file": "RAG-CONTROLLING.json",
+  "metadata": {
+    "summary": "Dyskusja na temat zakresu raportów i danych dostępnych dla asystenta controllingu w projekcie RAG-CONTROLLING, z uwzględnieniem ograniczeń dotyczących poufnych danych.",
+    "client_name": "Unknown",
+    "project_name": "RAG-CONTROLLING",
+    "category": "Wymagania",
+    "participants": [
+      "ENTITY_persName_132",
+      "ENTITY_persName_133",
+      "ENTITY_persName_58",
+      "ENTITY_persName_85"
+    ],
+    "is_new_project": true,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Nie indeksować szczegółowych list płac ani arkuszy z wynagrodzeniami zarządu; dane M&A są out-of-scope.",
+        "by": "ENTITY_persName_133",
+        "date": "2025-03-01"
+      },
+      {
+        "decision": "Asystent ma pracować na poziomie agregatów, nie pojedynczych faktur.",
+        "by": "ENTITY_persName_133",
+        "date": "2025-03-01"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Asystent ma odpowiadać na pytania o koszty, spadki marży i budżety na podstawie hurtowni danych, plików z budżetami i prezentacji.",
+      "Asystent ma sugerować, który raport lub arkusz warto otworzyć w przypadku potrzeby większego kontekstu."
+    ]
+  },
+  "original_data": {
+    "subject": "[ENTITY_orgName_77] – zakres raportów i danych",
+    "context": "[[ENTITY_persName_132] - 2025-03-01T09:20:00]: Cześć,\ndla asystenta [ENTITY_orgName_60] dla controllingu chcemy udostępniać odpowiedzi na pytania typu:\n- \"jakie były koszty marketingu w Q4 [ENTITY_date_5] w regionie [ENTITY_geogName_7]?\",\n- \"które linie produktowe miały największy spadek marży w ostatnich 3 miesiącach?\",\n- \"jakie są główne założenia budżetu na [ENTITY_date_1] dla działu R&D?\".\n\nŹródła:\n- hurtownia danych (raporty agregowane),\n- pliki z budżetami działów,\n- opisowe prezentacje do budżetu zarządczego.\n\nCzy są obszary, których nie powinniśmy obejmować RAG-iem (np. wynagrodzenia zarządu, poufne dane M&A)?\n\n[ENTITY_persName_58]\n\n--\n[ENTITY_persName_132]\n[ENTITY_orgName_78] SZPILEX.ai\n\n[[ENTITY_persName_133] - 2025-03-01T10:12:00]: Cześć,\nograniczenia:\n- nie indeksujcie szczegółowych list płac ani arkuszy z wynagrodzeniami zarządu,\n- dane M&A (potencjalne akwizycje) są out-of-scope,\n- [ENTITY_orgName_60] ma pracować na poziomie agregatów, nie pojedynczych faktur.\n\nChciałabym, żeby asystent:\n- pomagał w szybkim odpowiadaniu na pytania zarządu,\n- sugerował, który raport/arkusz warto otworzyć, gdy odpowiedź wymaga większego kontekstu.\n\n[ENTITY_persName_85]\n\n--\n[ENTITY_persName_133]\nHead of Controlling | FinControl\n\n"
+  }
+}

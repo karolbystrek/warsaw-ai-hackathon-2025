@@ -1,0 +1,30 @@
+{
+  "source_file": "PRESENT-COMP.json",
+  "metadata": {
+    "summary": "Ogłoszono konkurs na najlepszy one-pager produktowy dla SZPILEX.ai z terminem zgłoszeń do 2023-04-30.",
+    "client_name": "SZPILEX.ai",
+    "project_name": "Marketing Campaign",
+    "category": "Marketing",
+    "participants": [
+      "Marketing SZPILEX.ai"
+    ],
+    "is_new_project": true,
+    "deadlines": [
+      {
+        "date": "2023-04-30",
+        "description": "Zgłoszenie slajdów one-pagerów do konkursu."
+      }
+    ],
+    "decisions": [],
+    "tasks": [],
+    "client_requirements": [
+      "One-pager musi być zrozumiały dla osób nietechnicznych, minimalizować żargon techniczny.",
+      "One-pager musi wyjaśniać korzyści dla klienta z wybranego produktu lub modułu.",
+      "Konkursowe prace mają mieć format 1 slajdu (PowerPoint / Google Slides)."
+    ]
+  },
+  "original_data": {
+    "subject": "Bez tematu",
+    "context": "[Marketing SZPILEX.ai - 2025-04-14T11:10:00]: Cześć,\n\nszukamy najlepszych “one-pagerów produktowych”,\nktóre możemy wykorzystywać na konferencjach i w spotkaniach z klientami.\n\nZasady konkursu:\n- format: 1 slajd (PowerPoint / Google Slides),\n- temat: wybrany produkt / moduł (np. voicebot, [ENTITY_orgName_60], monitoring ML),\n- odbiorca: osoba nietechniczna po stronie klienta (C-level, biznes).\n\nKryteria:\n- jasność przekazu,\n- wyjaśnienie “co z tego ma klient”,\n- minimalna ilość żargonu technicznego :)\n\nTermin:\n- do [ENTITY_date_1]-04-30,\n- slajdy wrzucamy do folderu w SharePoint: “Konkurs OnePager [ENTITY_date_1]”.\n\nNajlepsze 3 prace zostaną:\n- nagrodzone (bony zakupowe),\n- użyte jako wzorce w playbooku marketingowym.\n\nMarketing\nSZPILEX.ai\n\n"
+  }
+}

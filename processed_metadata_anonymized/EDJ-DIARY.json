@@ -1,0 +1,36 @@
+{
+  "source_file": "EDJ-DIARY.json",
+  "metadata": {
+    "summary": "Dyskusja na temat zakresu funkcjonalności MVP dla projektu EdClass, dotycząca m.in. wprowadzenia ocen i uwag z opcją statusu roboczego przed publikacją.",
+    "client_name": "Unknown",
+    "project_name": "EdClass",
+    "category": "Product Development",
+    "participants": [
+      "ENTITY_persName_41",
+      "ENTITY_persName_43",
+      "ENTITY_persName_42"
+    ],
+    "is_new_project": true,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Oceny i uwagi będą miały dwa statusy: robocza i opublikowana, a rodzice będą widzieli tylko opublikowane.",
+        "by": "Dyrektor",
+        "date": "2025-02-01"
+      },
+      {
+        "decision": "Domyślnie oceny będą dodawane jako robocze, a nauczyciele zdecydują o publikacji.",
+        "by": "ENTITY_persName_43",
+        "date": "2025-02-01"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Pełna transparentność ocen/uwag dla rodziców od razu po wpisaniu."
+    ]
+  },
+  "original_data": {
+    "subject": "EdClass – zakres funkcji na start",
+    "context": "[[ENTITY_persName_41] - 2025-02-01T09:05:00]: Dzień dobry,\npropozycja zakresu MVP:\n\n- moduły:\n  - wpisywanie ocen (wagi, średnie),\n  - frekwencja (obecność/nieobecność/spóźnienie),\n  - uwagi pozytywne i negatywne,\n  - dostęp rodziców do podglądu wszystkiego w czasie rzeczywistym.\n\nDodatkowo:\n- prosty moduł wiadomości nauczyciel–rodzic.\n\nCzy możemy założyć pełną transparentność ocen/uwag dla rodziców od razu po wpisaniu?\n\n[ENTITY_persName_43]\n\n--\n[ENTITY_persName_42]Product Manager | [ENTITY_orgName_31]\n\n[[ENTITY_EMAIL_31] - 2025-02-01T09:48:00]: Dzień dobry,\nogólnie zgoda, ale:\n\n- część nauczycieli sygnalizuje, że:\n  - chciałaby mieć możliwość \"roboczego\" wpisania oceny, zanim pokaże ją uczniowi/rodzicowi,\n  - podobnie z uwagami – czasem wymagają konsultacji z wychowawcą.\n\nPropozycja:\n- status oceny/uwagi: robocza / opublikowana,\n- rodzice widzą tylko opublikowane.\n\nDyrektor\n\n[[ENTITY_persName_41] - 2025-02-01T10:20:00]: Dobrze, czyli:\n\n- MVP:\n  - oceny i uwagi z dwoma statusami (robocza/opublikowana),\n  - rodzice widzą tylko opublikowane,\n- domyślne zachowanie:\n  - ocena dodana jako robocza, nauczyciel decyduje o publikacji.\n\nCzyli cofamy się z pełnej \"real-time\" transparentności, ale dajemy nauczycielom bufor bezpieczeństwa.\n\n[ENTITY_persName_43]\n\n"
+  }
+}

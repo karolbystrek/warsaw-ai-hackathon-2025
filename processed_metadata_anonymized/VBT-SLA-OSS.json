@@ -1,0 +1,40 @@
+{
+  "source_file": "VBT-SLA-OSS.json",
+  "metadata": {
+    "summary": "Dyskusja o zmianie limitów dla voicebota i wprowadzeniu nowych mechanizmów komunikacji przy zmianach.",
+    "client_name": "Internal",
+    "project_name": "Voicebot",
+    "category": "Technical Support",
+    "participants": [
+      "ENTITY_persName_28",
+      "ENTITY_persName_27",
+      "ENTITY_orgName_152",
+      "ENTITY_persName_29"
+    ],
+    "is_new_project": false,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Zwiększenie limitu do 40 req/min i dodanie voicebota do 'white-listy'.",
+        "by": "ENTITY_orgName_154",
+        "date": "2025-05-04"
+      },
+      {
+        "decision": "Wprowadzenie limitera do 25 req/min i backoff przy 429.",
+        "by": "ENTITY_persName_28",
+        "date": "2025-05-03"
+      },
+      {
+        "decision": "Dopisanie w procesie, że zmiany limitów muszą przejść przez Change Advisory Board.",
+        "by": "ENTITY_persName_27",
+        "date": null
+      }
+    ],
+    "tasks": [],
+    "client_requirements": []
+  },
+  "original_data": {
+    "subject": "Re: [ENTITY_orgName_153] – update limitów na /lineTest FAST",
+    "context": "[[ENTITY_persName_28] - 2025-05-03T10:02:00]: Cześć,\n\ndzięki za info, ale mamy tu spory problem:\n\n- cały flow voicebota, który budowaliśmy,\n  zakładał:\n  - do 60 FAST testów na minutę,\n  - przy czym my po swojej stronie i tak robimy throttling na ~30/min.\n\nDzisiaj rano:\n- widzimy gwałtowny wzrost:\n  - timeoutów,\n  - komunikatów “Mamy kolejkę testów, spróbuj za kilka minut”,\n- co rozwala UX i psuje [ENTITY_orgName_34] (już są pierwsze skargi).\n\nRozumiem potrzebę ochrony [ENTITY_orgName_21],\nale ta zmiana została zrobiona:\n- bez konsultacji z nami,\n- w środku dnia produkcyjnego rollout’u nowego scenariusza.\n\nPotrzebuję:\n1) [ENTITY_placeName_9]:\n   - rollback albo podniesienie limitu chociaż do 40/min,\n   - albo “white-listy” dla [ENTITY_persName_30].\n2) Długoterminowo:\n   - mechanizm komunikacji o takich zmianach z min. tygodniowym wyprzedzeniem.\n\n[ENTITY_persName_58]\n\n[[ENTITY_persName_27] - 2025-05-03T10:25:00]: Cześć,\n\nprzyznaję, że to jest po części moja wina – widziałam ticket z prośbą [ENTITY_orgName_21] o obniżenie limitów,\nale nie dopilnowałam, żeby to przeszło przez steering dla [ENTITY_persName_30].\n\nPropozycja kompromisu:\n\n1) [ENTITY_placeName_9] (dziś/jutro):\n   - [ENTITY_orgName_21]:\n     - podnosi limit do 40 req/min per tenant,\n   - voicebot:\n     - wprowadza dodatkowy limiter po swojej stronie:\n       - max 25/min,\n       - priorytet dla klientów z otwartym zgłoszeniem “IN_PROGRESS”.\n\n2) W ciągu kolejnego sprintu:\n   - dopisujemy w procesie:\n     - że każda zmiana limitów [ENTITY_orgName_21]/[ENTITY_orgName_156] musi przejść przez:\n       - “Change Advisory Board” z reprezentantami [ENTITY_orgName_155][ENTITY_persName_189].\n\n[ENTITY_orgName_154] – da się to u Was tak ustawić?\n\n[ENTITY_persName_29]\n\n[[ENTITY_orgName_152]> - 2025-05-03T11:05:00]: Cześć,\n\nz naszej strony:\n- jesteśmy w stanie:\n  - podnieść limit do 40/min od jutra rano,\n  - dodać voicebota do “white-listy”,\n    - co oznacza, że:\n      - jego requesty będą miały priorytet nad częścią panelu agentów (pod warunkiem, że nie przekroczycie 25/min).\n\nW zamian:\n- prosimy o:\n  - dodatkowy throttling po stronie voicebota,\n  - prosty mechanizm backoff:\n    - jeśli widzicie 429 z [ENTITY_orgName_21] → nie ponawiacie od razu, tylko po 10–15 s.\n\nZa zamieszanie – przepraszamy,\nnie doceniliśmy, jak mocno ta zmiana uderzy w [ENTITY_placeName_19]’owe scenariusze.\n\n[ENTITY_orgName_154]\n\n[[ENTITY_persName_28] - 2025-05-03T12:00:00]: Cześć,\n\ndzięki za szybki odzew – bierzemy ten kompromis:\n\n- po naszej stronie:\n  - limiter do 25 req/min,\n  - backoff przy 429 (przerzucenie części ruchu na komunikat “mamy kolejkę testów”),\n- po Waszej:\n  - 40 req/min,\n  - priorytet dla [ENTITY_persName_30].\n\nNa retro zrobimy z tego case’a:\n- “dlaczego nie robi się cichych zmian limitów w środku dnia” ;)\n\n[ENTITY_persName_58]\n\n"
+  }
+}

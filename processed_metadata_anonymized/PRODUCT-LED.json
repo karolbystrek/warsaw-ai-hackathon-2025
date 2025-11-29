@@ -1,0 +1,24 @@
+{
+  "source_file": "PRODUCT-LED.json",
+  "metadata": {
+    "summary": "Webinar dotyczący strategii Product-Led Growth w SaaS B2B oraz oferta darmowych wejściówek dla AlphaCloud.",
+    "client_name": "AlphaCloud",
+    "project_name": "Knowledge Sharing",
+    "category": "Events",
+    "participants": [],
+    "is_new_project": false,
+    "deadlines": [
+      {
+        "date": "2025-04-21",
+        "description": "Webinar online na temat Product-Led Growth w SaaS B2B"
+      }
+    ],
+    "decisions": [],
+    "tasks": [],
+    "client_requirements": []
+  },
+  "original_data": {
+    "subject": "Bez tematu",
+    "context": "[SaaS Leaders Hub - 2025-04-04T09:30:00]: Dzień dobry,\n\njuż [ENTITY_date_1]-04-21 organizujemy bezpłatny webinar online:\n\nTemat: Product-Led Growth w SaaS B2B – jak łączyć onboarding samoobsługowy z pracą działu sprzedaży\nGodzina: 16:00–17:30 CET\nForma: webinar (Zoom)\n\nW programie:\n- przykłady PLG z segmentu mid-market / enterprise,\n- jak odczytywać sygnały z produktu (usage data) w kontekście churnu,\n- dobre praktyki współpracy [ENTITY_orgName_70].\n\nW związku z wcześniejszym udziałem AlphaCloud w naszych eventach\nprzygotowaliśmy pulę darmowych wejściówek dla Waszego zespołu PM.\n\nRejestracja:\n- link w załączonym PDF lub przez nasze wydarzenie na LinkedIn.\n\nPozdrawiamy,\n[ENTITY_orgName_69]\n\n"
+  }
+}

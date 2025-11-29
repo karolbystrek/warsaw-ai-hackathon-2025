@@ -1,0 +1,39 @@
+{
+  "source_file": "RAG-SCOPE-SALES-ALERT1.json",
+  "metadata": {
+    "summary": "Dyskusja na temat rozbieżności w deklaracjach sprzedaży dotyczących zakresu MVP systemu RAG Docs dla klienta, szczególnie kwestii związanych z ticket history i logami.",
+    "client_name": "AlphaCloud",
+    "project_name": "Unknown Project",
+    "category": "Wymagania",
+    "participants": [
+      "[ENTITY_persName_102]",
+      "[ENTITY_persName_125]",
+      "[ENTITY_persName_158]",
+      "[ENTITY_persName_14]",
+      "[ENTITY_persName_157]",
+      "[ENTITY_persName_156]",
+      "[ENTITY_orgName_81]",
+      "[ENTITY_orgName_89]"
+    ],
+    "is_new_project": true,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Nie możemy uwzględnić ticket history i logów w MVP ze względu na kwestie bezpieczeństwa i prywatności.",
+        "by": "[ENTITY_orgName_89]",
+        "date": "2025-05-05"
+      },
+      {
+        "decision": "Jeśli w przyszłości uwzględnimy ticket history i logi, będzie to wymagać osobnego budżetu i analizy przez kilka miesięcy.",
+        "by": "[ENTITY_orgName_89]",
+        "date": "2025-05-05"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": []
+  },
+  "original_data": {
+    "subject": "RAG Docs – rozjazd deklaracji sprzedaży ze scope’em MVP",
+    "context": "[[ENTITY_persName_102] - 2025-05-05T09:12:00]: Cześć [ENTITY_persName_125],\n\nmamy małe “zamieszanie” po ostatnim [ENTITY_orgName_88] z dużym klientem [ENTITY_persName_158] (AcmeCorp).\n\nHandlowiec ([ENTITY_persName_14]) w prezentacji sprzedażowej pokazał slajd, na którym:\n- w roadmapie na Q3 znalazł się punkt:\n  - “[ENTITY_orgName_60] obejmuje: public docs + help center + ticket history + fragmenty logów”.\n\nProblem:\n- w naszych ustaleniach MVP + Etap 2:\n  - ticket history i logi są OUT (ze względu na PII / [ENTITY_orgName_87] / [ENTITY_orgName_80]),\n  - a [ENTITY_placeName_6] i tak jeszcze nie wyszło z pilota.\n\nKlient już się “zakochał” w wizji:\n- agent zadaje pytanie,\n- [ENTITY_orgName_60] widzi wszystko: dokumentację, tickety, logi,\n- “jeden asystent do wszystkiego”.\n\nZanim powiem [ENTITY_persName_157], że się zagalopował:\n- chciałbym wiedzieć, co jest REALNE:\n  - czy w ogóle bierzemy tickets/logs jako potencjalne źródła (np. w [ENTITY_date_9]),\n  - czy to jest dla Was “deal-breaker” z perspektywy architektury i security.\n\n[ENTITY_persName_8]\n\n--\n[ENTITY_persName_102]\nVP Product | AlphaCloud\n\n[[ENTITY_persName_156] - 2025-05-05T09:29:00]: Cześć,\n\nod razu mea culpa z mojej strony – na slajdzie wpisałem:\n- “ticket history + fragmenty logów”,\nbazując na tym, że:\n- “docelowo” chcemy tam dojść, a nie, że to już jest przyklepane na Q3.\n\nKlient zrozumiał to raczej jako:\n- “coś, co się pojawi po MVP, jeszcze w tym roku”.\n\nNie chcę, żeby wyszło, że ich “naciągnęliśmy”,\nwięc jeśli powiecie, że to realnie dopiero 2026 albo wcale,\nto:\n- ja biorę na siebie wytłumaczenie, że:\n  - “security & privacy” są ważniejsze niż roadmapa.\n\n[ENTITY_persName_14]\n\n[[ENTITY_orgName_81] - 2025-05-05T10:02:00]: Cześć,\n\nz naszej strony sprawa jest dość jasna:\n\n- ticket history:\n  - jest pełne danych osobowych, opisów incydentów, czasem poufnych informacji,\n- logi:\n  - zawierają IP, domeny, nazwy hostów, często identyfikatory klientów.\n\nBez:\n- pełnej klasyfikacji danych,\n- bardzo agresywnego redaction,\n- i osobnego DPIA (ocena skutków dla ochrony danych):\n  - RAG na ticket history + logach jest NIEAKCEPTOWALNY.\n\nJeśli chcemy kiedykolwiek iść w tym kierunku, to:\n- mówimy o projekcie na osobny budżet i kilka miesięcy analizy.\n\nNa dziś:\n- maks, na jaki możemy się zgodzić:\n  - public docs + help center + ew. “zredagowane” wewnętrzne KB.\n\n[ENTITY_orgName_89]\n\n"
+  }
+}

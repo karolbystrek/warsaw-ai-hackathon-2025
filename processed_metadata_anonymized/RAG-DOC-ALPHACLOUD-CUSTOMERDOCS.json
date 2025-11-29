@@ -1,0 +1,58 @@
+{
+  "source_file": "RAG-DOC-ALPHACLOUD-CUSTOMERDOCS.json",
+  "metadata": {
+    "summary": "Dyskusja na temat zakresu i architektury MVP dla projektu RAG Docs z uwzględnieniem ograniczeń prawnych i bezpieczeństwa danych.",
+    "client_name": "AlphaCloud",
+    "project_name": "RAG-CONTROLLING",
+    "category": "Wymagania",
+    "participants": [
+      "ENTITY_persName_134",
+      "ENTITY_persName_102",
+      "ENTITY_persName_138",
+      "ENTITY_orgName_81",
+      "ENTITY_persName_126",
+      "DPO AlphaCloud"
+    ],
+    "is_new_project": false,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Na MVP ograniczamy się do publicznych treści: help center i public AlphaCloud Docs.",
+        "by": "ENTITY_persName_102",
+        "date": "2025-03-17"
+      },
+      {
+        "decision": "Upewnienie się, że wszystkie embeddingi i indeksy są w regionie \"westeurope\".",
+        "by": "Security",
+        "date": "2025-03-17"
+      },
+      {
+        "decision": "Wprowadzenie maskowania danych osobowych w post-processingu.",
+        "by": "Security",
+        "date": "2025-03-17"
+      },
+      {
+        "decision": "Retencja logów w rag_query_log do 12 miesięcy.",
+        "by": "DPO AlphaCloud",
+        "date": "2025-03-17"
+      },
+      {
+        "decision": "Wpisanie procesu do rejestru czynności przetwarzania (ID: DPO-2025-021).",
+        "by": "DPO AlphaCloud",
+        "date": "2025-03-17"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Ograniczenie źródeł do public docs i help center na MVP.",
+      "Utrzymanie danych w regionie \"westeurope\".",
+      "Maskowanie danych osobowych.",
+      "Planowanie etapu 2 po audycie dla [ENTITY_placeName_6].",
+      "Retencja logów do 12 miesięcy i wpis do rejestru czynności przetwarzania."
+    ]
+  },
+  "original_data": {
+    "subject": "RAG Docs – wstępny zakres źródeł i architektury indeksu",
+    "context": "[[ENTITY_persName_134] - 2025-03-17T09:05:00]: Cześć [ENTITY_persName_7],\npodsumowując warsztaty z piątku:\n\n1) Zakres MVP:\n   - indeksujemy:\n     - AlphaCloud Docs (portal docs.alphacloud.com),\n     - wybrane przestrzenie z [ENTITY_placeName_6] (\"Customer Guides\", \"Release Notes\"),\n     - publiczne artykuły z help center ([ENTITY_persName_137]).\n   - NIE indeksujemy jeszcze:\n     - ticketów supportowych,\n     - maili 1:1 z klientami.\n\n2) Architektura:\n   - wektorówka: PostgreSQL 16 + pgvector (db: rag_docs, schema: public),\n   - kolekcje:\n     - docs_public,\n     - docs_internal,\n     - release_notes,\n   - embedding: text-embedding-3-large,\n   - LLM: gpt-4.1-mini za NAT-em, bez dostępu do publicznego internetu (tylko nasze źródła).\n\n3) [ENTITY_persName_136] / [ENTITY_persName_135]:\n   - product_area (CORE / BILLING / ANALYTICS),\n   - version (v1 / v2 / v3),\n   - audience (ADMIN / END_USER / [ENTITY_orgName_79]),\n   - valid_from / valid_to,\n   - doc_id, source_url, space_key (dla [ENTITY_placeName_6]).\n\nDaj proszę znać, czy możemy to traktować jako bazę do szczegółowego designu, czy już teraz coś powinno wylecieć / dojść.\n\nPozdrawiam,\n[ENTITY_persName_126]\n\n--\n[ENTITY_persName_134]\nProgram Manager | SZPILEX.ai\nDział: Product Delivery\n\n[[ENTITY_persName_102] - 2025-03-17T10:02:00]: Cześć,\nco do źródeł – OK, z jednym dużym “ale”:\n\n- security i legal mocno naciskają, żeby:\n  - na MVP ograniczyć się do publicznych treści,\n  - tzn. help center + public AlphaCloud Docs (bez [ENTITY_placeName_6] \"internal\").\n\nRyzyko: część przestrzeni [ENTITY_placeName_6] zawiera nazwy klientów i fragmenty logów → potencjalne dane osobowe.\n\nPropozycja z naszej strony:\n- Etap 1:\n  - docs_public + help center ([ENTITY_persName_137]),\n- Etap 2:\n  - dopiero [ENTITY_placeName_6], po przejściu audytu [ENTITY_orgName_80].\n\n[ENTITY_persName_8]\n\n--\n[ENTITY_persName_102]\nVP Product | AlphaCloud\n\n[[ENTITY_persName_138] - 2025-03-17T11:15:00]: Cześć,\nz perspektywy data/ML:\n\n- brak [ENTITY_placeName_6] w MVP:\n  - uprości nam pierwszą iterację (mniej różnorodnych formatów),\n  - ale [ENTITY_orgName_60] będzie miał mniej kontekstu dot. edge-case’ów i znanych bugów.\n\nProponuję technicznie:\n- przygotować pipeline ingestion, który:\n  - ma abstrakcyjny \"SourceType\" (DOCS / ZENDESK / CONFLUENCE),\n  - w MVP działa tylko DOCS + ZENDESK,\n  - później dołączymy CONFLUENCE bez przerabiania całego kodu.\n\n[ENTITY_persName_136], które będziemy ekstrahować z dokumentów (do [ENTITY_placeName_13] w kolumnie metadata):\n- ProductName,\n- [ENTITY_persName_139],\n- BreakingChangeFlag,\n- MinimalPlan (FREE / STANDARD / ENTERPRISE),\n- API_Endpoint (np. /v3/projects/{projectId}/reports).\n\n[ENTITY_persName_36]\n\n--\n[ENTITY_persName_138]\nLead Data Scientist | SZPILEX.ai\n\n[[ENTITY_orgName_81] - 2025-03-17T12:03:00]: Cześć,\nz naszej strony warunki brzegowe:\n\n1) Data residency:\n   - wszystkie embeddingi i indeksy muszą być w regionie [ENTITY_placeName_14] (Azure: westeurope),\n   - backupy również w [ENTITY_placeName_14] (geo-replika do northeurope).\n\n2) PII:\n   - RAG nie może zwracać imion/nazwisk klientów ani domen z logów,\n   - wymagamy filtra PII na poziomie post-processingu (maskowanie adresów e-mail i domen klientów).\n\n3) Audyt:\n   - potrzebujemy tabeli rag_query_log:\n     - user_id (agent/support),\n     - query_text_hash,\n     - top_k_docs_ids,\n     - timestamp,\n     - rag_session_id.\n\nDopóki nie mamy pewności, że w źródłach nie ma danych osobowych, [ENTITY_placeName_6] jest out-of-scope.\n\nSecurity\n\n[[ENTITY_persName_134] - 2025-03-17T13:30:00]: Cześć,\ndzięki za doprecyzowanie.\n\nNowy zakres MVP:\n\n- Źródła:\n  - AlphaCloud Docs (tylko sekcja public),\n  - Help Center (Zendesk, artykuły public).\n- Architektura:\n  - Azure PostgreSQL Flexible Server (region: westeurope),\n  - DB: rag_docs, tabela: documents (id, content, embedding, metadata [ENTITY_placeName_13], [ENTITY_placeName_15], version),\n  - logi w rag_query_log (schema: audit).\n- PII:\n  - post-processing:\n    - maskowanie e-maili (user@****.com),\n    - maskowanie domen klientów (***.customer.com),\n    - regex + NER do wychwytywania przypadkowych nazw własnych.\n\n[ENTITY_placeName_6] odkładamy na Etap 2, ale projektujemy pipeline ingestion z polem SourceType, żeby potem tylko \"podpiąć\" nowe źródło.\n\n[ENTITY_persName_126]\n\n[DPO AlphaCloud - 2025-03-17T15:05:00]: Cześć,\npotwierdzam, że:\n\n- przy źródłach ograniczonych do public docs + help center,\n- przy data residency wyłącznie w [ENTITY_placeName_14],\n- oraz przy maskowaniu e-maili/domen:\n\nmożemy potraktować projekt jako \"low risk\" z perspektywy ochrony danych osobowych.\n\nDwa dodatkowe wymagania:\n- retencja logów w rag_query_log max 12 miesięcy,\n- wpisanie procesu do rejestru czynności przetwarzania (ID: DPO-2025-021).\n\nDPO AlphaCloud\n\n[[ENTITY_persName_134] - 2025-03-17T16:10:00]: Cześć,\npodsumowanie nitki (żebyśmy wszyscy mieli jeden punkt odniesienia):\n\n- Zakres źródeł w MVP:\n  - AlphaCloud Docs (public),\n  - Help Center (Zendesk, public),\n  - BEZ Confluence (Etap 2 po audycie).\n- Kluczowe encje/metadata:\n  - product_area, version, audience, valid_from, valid_to,\n  - ProductName, [ENTITY_persName_139], [ENTITY_persName_140], MinimalPlan, API_Endpoint.\n- Bezpieczeństwo:\n  - region [ENTITY_placeName_14] (westeurope + northeurope),\n  - maskowanie [ENTITY_orgName_82] w odpowiedziach,\n  - logi w rag_query_log: user_id, query_text_hash, doc_ids, timestamp, rag_session_id, z retencją 12 miesięcy.\n- Compliance:\n  - wpis do rejestru: DPO-2025-021 ([ENTITY_orgName_80] potwierdził low risk).\n\nW praktyce wracamy do “bardziej zachowawczego” MVP (tylko public docs + help), ale cała architektura ingestion/indexu jest przygotowana pod dołożenie [ENTITY_placeName_6] w Etapie 2 bez przepisywania systemu.\n\nJeśli z Waszej strony to jest zgodne z ustaleniami, zamykam tę nitkę i przenosimy szczegóły do [ENTITY_placeName_6] (proj: RAG-DOC-ALPHA).\n\n[ENTITY_persName_126]\n\n"
+  }
+}

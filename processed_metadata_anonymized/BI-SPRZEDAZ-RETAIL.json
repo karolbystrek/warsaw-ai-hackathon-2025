@@ -1,0 +1,38 @@
+{
+  "source_file": "BI-SPRZEDAZ-RETAIL.json",
+  "metadata": {
+    "summary": "Omówiono zakres dashboardów sprzedażowych dla projektu BI dla klienta RetailMax.",
+    "client_name": "RetailMax",
+    "project_name": "RetailMax BI",
+    "category": "Wymagania",
+    "participants": [
+      "ENTITY_persName_11",
+      "ENTITY_persName_12",
+      "ENTITY_persName_13",
+      "ENTITY_persName_14"
+    ],
+    "is_new_project": true,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Add gross margin per category, promotion share in sales, and breakdown of loyalty sales to the dashboard.",
+        "by": "ENTITY_persName_11",
+        "date": "2025-02-03"
+      },
+      {
+        "decision": "Introduce marketing events as a separate layer to help interpret sales spikes.",
+        "by": "ENTITY_persName_11",
+        "date": "2025-02-03"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Dashboard must include gross margin per category, promotion share in sales, and breakdown of loyalty vs street sales.",
+      "The dashboard should reflect the context of sales (e.g., large marketing campaigns) to avoid misinterpretation of the numbers."
+    ]
+  },
+  "original_data": {
+    "subject": "BI Sprzedaż – zakres dashboardów",
+    "context": "[[ENTITY_persName_11] - 2025-02-03T09:20:00]: Cześć [ENTITY_persName_14],\nw ramach projektu [ENTITY_orgName_14] dla [ENTITY_orgName_13] proponujemy:\n\n1. Dashboard \"Executive\":\n   - sprzedaż dzienna/tygodniowa/miesięczna,\n   - porównanie rok do roku,\n   - top 10 sklepów i bottom 10 sklepów.\n\n2. Dashboard \"Sklep\":\n   - sprzedaż per kategoria,\n   - liczba paragonów,\n   - średnia wartość koszyka.\n\n3. Źródła:\n   - POS (sprzedaż),\n   - system lojalnościowy,\n   - dane budżetowe (Excel).\n\nCzy są jeszcze jakieś wskaźniki \"must have\" dla zarządu?\n\n[ENTITY_persName_13]\n\n--\n[ENTITY_persName_11]\nBI Consultant | Datavista.io\n\n[[ENTITY_persName_12] - 2025-02-03T10:05:00]: Cześć,\nzarząd mocno patrzy na:\n\n- marżę brutto per kategoria,\n- udział promocji w sprzedaży,\n- udział sprzedaży lojalnościowej vs \"ulicznej\".\n\nRyzyko: jeśli dashboard nie pokaże kontekstu (np. dużej kampanii marketingowej), liczby będą mylone z \"organicznymi\".\n\n[ENTITY_persName_14]\n\n--\n[ENTITY_persName_12]\n[ENTITY_orgName_15] [ENTITY_orgName_13]\n\n[[ENTITY_persName_11] - 2025-02-03T11:30:00]: Dzięki,\ndodamy:\n- marżę per kategoria,\n- udział promocji,\n- rozbicie sprzedaży lojalnościowej.\n\nWprowadzimy też eventy marketingowe jako osobną warstwę (np. kampanie TV, gazetki) – żeby łatwiej interpretować piki sprzedaży.\n\n[ENTITY_persName_13]\n\n"
+  }
+}

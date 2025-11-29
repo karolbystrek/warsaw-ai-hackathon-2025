@@ -1,0 +1,32 @@
+{
+  "source_file": "LMS-COURSES.json",
+  "metadata": {
+    "summary": "Dyskusja na temat logiki zapisów na kursy w CampusLearn oraz limitów miejsc i list rezerwowych dla studentów.",
+    "client_name": "CampusLearn.io",
+    "project_name": "CampusLearn MVP",
+    "category": "Product Development",
+    "participants": [
+      "ENTITY_persName_92",
+      "ENTITY_persName_35",
+      "ENTITY_persName_93"
+    ],
+    "is_new_project": true,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Zdecydowano o wprowadzeniu elastycznego limitu miejsc na wykłady z możliwością zwiększenia do 150 przez dziekanat oraz opcji wyłączenia automatycznego przepisywania z listy rezerwowej per przedmiot.",
+        "by": "ENTITY_persName_35",
+        "date": "2025-03-04"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Domyślny limit 120 miejsc na wykład z możliwością dziekanackiego zwiększenia do 150.",
+      "Opcyjność automatycznego przepisywania z listy rezerwowej zależna od przedmiotu."
+    ]
+  },
+  "original_data": {
+    "subject": "CampusLearn – zapisy na kursy i limity miejsc (MVP)",
+    "context": "[[ENTITY_persName_92] - 2025-03-04T09:05:00]: Dzień dobry,\npropozycja logiki zapisów w CampusLearn:\n\n- student może:\n  - zapisać się na kurs, jeśli są wolne miejsca,\n  - zapisać się na listę rezerwową, jeśli limit jest osiągnięty.\n\n- limity:\n  - 30 osób na ćwiczenia,\n  - 120 osób na wykład (bez listy rezerwowej – kto pierwszy, ten lepszy).\n\n- przepisywanie:\n  - system automatycznie przepisuje osoby z listy rezerwowej na kurs zwolniony przez innych (wg kolejności zgłoszeń).\n\nCzy możemy traktować to jako punkt wyjścia?\n\nPozdrawiam,\n[ENTITY_persName_35]\n\n--\n[ENTITY_persName_92]\nProduct Manager | CampusLearn.io\nDział: Higher Ed Solutions\n\n[dr hab. [ENTITY_persName_93] - 2025-03-04T09:48:00]: Dzień dobry,\ndziękuję za propozycję.\n\nZgłaszam dwie uwagi:\n- wykład:\n  - mimo wszystko chcielibyśmy mieć miękki limit (np. 150 miejsc),\n  - z doświadczenia wiemy, że przy braku limitu na egzaminie pojawia się znacznie więcej osób niż w semestrze.\n\n- automatyczne przepisywanie:\n  - proszę o możliwość wyłączenia tej funkcji na poziomie przedmiotu,\n  - niekiedy prowadzący wolą o tym decydować ręcznie (np. przy kursach specjalistycznych).\n\n[ENTITY_persName_93]\n\n[[ENTITY_persName_92] - 2025-03-04T10:22:00]: Dziękuję, doprecyzowuję:\n\n- limity:\n  - ćwiczenia: twardy limit 30,\n  - wykład: domyślny limit 120, z możliwością zwiększenia do 150 przez dziekanat.\n\n- lista rezerwowa:\n  - automatyczne przepisywanie można wyłączyć per przedmiot,\n  - wówczas prowadzący dostaje tylko listę oczekujących.\n\nCzyli zamiast \"sztywnego\" braku limitu na wykładach wracamy do modelu z limitem, ale elastycznym.\n\n[ENTITY_persName_35]\n\n"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "source_file": "ENL-METALPRO-ENERGY2.json",
+  "metadata": {
+    "summary": "Omówienie zakresu monitoringu energii w projekcie MetalPro z decyzjami dotyczącymi próbkowania danych i wyświetlania w dashboardzie.",
+    "client_name": "MetalPro",
+    "project_name": "MetalPro Energy Monitoring",
+    "category": "Wymagania",
+    "participants": [
+      "ENTITY_persName_49",
+      "ENTITY_persName_48"
+    ],
+    "is_new_project": false,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Zbieramy dane co 15 sek. na linii A i co 30 sek. na liniach B/C.",
+        "by": "ENTITY_persName_48",
+        "date": "2025-02-06"
+      },
+      {
+        "decision": "Dashboard domyślnie pokazuje agregaty minutowe z możliwością detalu do 15 sek. dla ostatnich 48 godzin.",
+        "by": "ENTITY_persName_48",
+        "date": "2025-02-06"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "15-sekundowe próbkowanie na linii A, 30-sekundowe na linii B/C."
+    ]
+  },
+  "original_data": {
+    "subject": "[ENTITY_orgName_35] – zakres monitoringu energii (wstępny)",
+    "context": "[[ENTITY_persName_49] - 2025-02-06T09:32:00]: Cześć,\npo rozmowie z utrzymaniem ruchu:\n\n- 1 minuta to za rzadko przy naszych pikach (włączenie dużych pras),\n- potrzebujemy:\n  - 15-sekundowego próbkowania na linii A,\n  - 30-sekundowego na linii B/C.\n\nRyzyko: inaczej nie wyłapiemy krótkich \"strzałów\", przez które płacimy za wyższą moc zamówioną.\n\n[ENTITY_persName_53]\n\n--\n[ENTITY_persName_49]\n[ENTITY_orgName_36] MetalPro\n\n[[ENTITY_persName_48] - 2025-02-06T10:05:00]: OK, możemy zejść z interwałem, ale:\n\n- przy 15 sekundach na linii A:\n  - rośnie wolumen danych ~4x,\n  - potrzebujemy większego bucketingu w dashboardach (np. widok co 5 minut, szczegóły \"on demand\").\n\nProponuję kompromis:\n- MVP:\n  - zbieramy co 15 sek. (A) i 30 sek. (B/C),\n  - dashboard domyślnie pokazuje agregaty minutowe,\n- tryb \"analiza szczegółowa\":\n  - możliwość zejścia do 15 sek., ale tylko dla ostatnich 48 godzin, żeby nie zabijać performance.\n\n[ENTITY_persName_51]\n\n"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "source_file": "RAG-DOC-ALPHACLOUD.json",
+  "metadata": {
+    "summary": "Dyskusja dotyczy indeksacji różnych wersji API przez AlphaCloud, aby wspierać klientów używających starszych wersji.",
+    "client_name": "AlphaCloud",
+    "project_name": "RAG-CONTROLLING",
+    "category": "Wymagania",
+    "participants": [
+      "ENTITY_persName_141",
+      "ENTITY_persName_143",
+      "ENTITY_persName_142",
+      "ENTITY_persName_58",
+      "ENTITY_persName_57"
+    ],
+    "is_new_project": false,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Indeksujemy API v1, v2, v3 i dodajemy metadane dotyczące wersji i deprecjacji.",
+        "by": "ENTITY_persName_58",
+        "date": "2025-02-18"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Indeksowanie wszystkich wersji API (v1, v2, v3) z informacjami o wersji i deprecjacji."
+    ]
+  },
+  "original_data": {
+    "subject": "RAG Docs – zakres źródeł i polityka wersjonowania",
+    "context": "[[ENTITY_persName_141] - 2025-02-18T09:00:00]: Cześć [ENTITY_persName_143],\nwstępne założenia:\n\n- źródła do [ENTITY_orgName_60]:\n  - oficjalna dokumentacja API (Markdown w repo),\n  - README bibliotek klienckich (Python/JS),\n  - artykuły \"how-to\" z [ENTITY_placeName_6].\n\n- polityka wersjonowania:\n  - indeksujemy tylko najnowszą wersję API (v3),\n  - starsze (v1, v2) ignorujemy w MVP.\n\nDzięki temu unikniemy chaosu w odpowiedziach.\n\n[ENTITY_persName_58]\n\n--\n[ENTITY_persName_141]\nStaff Product Engineer | SZPILEX.ai\n\n[[ENTITY_persName_142] - 2025-02-18T09:40:00]: Cześć,\nniestety rzeczywistość trochę nam komplikuje sprawę:\n\n- około 30% ruchu klientów nadal używa API v2,\n- mamy też kilku dużych klientów na v1, którzy migrują bardzo powoli.\n\nJeśli [ENTITY_orgName_60] będzie odpowiadał tylko dla v3:\n- support nadal utknie w starych wersjach.\n\nPropozycja:\n- wszystkie wersje w indeksie,\n- ale z bardzo wyraźną informacją: \"ta odpowiedź dotyczy v1/v2/v3\".\n\n[ENTITY_persName_57]\n\n[[ENTITY_persName_141] - 2025-02-18T10:20:00]: Masz rację, inaczej support nie odczuje ulgi.\n\nAktualizuję:\n- indeksujemy v1, v2, v3,\n- do każdego fragmentu dodajemy:\n  - api_version,\n  - deprecation_flag,\n- w odpowiedzi [ENTITY_orgName_60] zawsze:\n  - wskazuje wersję,\n  - jeśli wersja jest deprecated, sugeruje migrację na nowszą.\n\nCzyli zamiast \"tylko v3\" wracamy do pełnego spektrum wersji, ale z meta-danymi, które pozwolą trzymać porządek.\n\n[ENTITY_persName_58]\n\n"
+  }
+}

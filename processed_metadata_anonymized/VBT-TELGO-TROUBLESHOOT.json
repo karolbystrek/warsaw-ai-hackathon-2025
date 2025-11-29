@@ -1,0 +1,46 @@
+{
+  "source_file": "VBT-TELGO-TROUBLESHOOT.json",
+  "metadata": {
+    "summary": "Omówienie i ustalenia dotyczące technicznego flow diagnostyki dla Voicebot MVP systemu TelGO.",
+    "client_name": "SZPILEX.ai",
+    "project_name": "Voicebot",
+    "category": "Wymagania",
+    "participants": [
+      "ENTITY_persName_28",
+      "ENTITY_persName_27",
+      "ENTITY_persName_29",
+      "ENTITY_orgName_152",
+      "Zespół CX TelGO"
+    ],
+    "is_new_project": false,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Używamy tylko testu linii w trybie FAST (3-5 s) i obsługujemy to przez kolejkę z limitem.",
+        "by": "ENTITY_persName_29",
+        "date": "2025-04-02"
+      },
+      {
+        "decision": "Dodanie logiki throttle dla lineTest i reboot oraz nowych opcji transferu w voicebocie.",
+        "by": "ENTITY_orgName_154",
+        "date": "2025-04-02"
+      },
+      {
+        "decision": "MVP będzie uwzględniać tylko zgłoszenia TECH_ISSUE, bez pełnego testu linii w czasie rozmowy.",
+        "by": "ENTITY_persName_28",
+        "date": "2025-04-02"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Osobne flow dla zgłoszeń biznesowych i powtórnych połączeń.",
+      "Dodanie encji 'IssueType' z logiką dla zgłoszeń TECH_ISSUE.",
+      "Logowanie pełnych payloadów z ENTITY_orgName_21 przy maskowaniu danych osobowych.",
+      "Voicebot ma informować o statusie przy otwartym zgłoszeniu z ostatnich 24 h."
+    ]
+  },
+  "original_data": {
+    "subject": "[ENTITY_orgName_153] – techniczny flow diagnostyki (MVP)",
+    "context": "[[ENTITY_persName_28] - 2025-04-02T08:55:00]: Cześć,\nw nawiązaniu do wczorajszego technical deep-dive, poniżej proponowany flow:\n\n1) Identyfikacja:\n   - klient podaje numer usługi (ServiceId) lub numer telefonu,\n   - voicebot odpytuje [ENTITY_orgName_156] (endpoint: /api/v2/customers/byServiceId),\n   - weryfikacja SMS OTP (6 cyfr).\n\n2) Diagnostyka:\n   - wywołanie [ENTITY_orgName_21]:\n     - /api/v1/lineTest (ADSL/[ENTITY_orgName_164]),\n     - /api/v1/ontStatus (FTTH),\n   - odczyt kluczowych parametrów:\n     - sync_status, snr_margin, line_att, ont_uptime, last_restart_timestamp.\n\n3) Decyzje:\n   - jeśli:\n     - sync_status = DOWN lub ont offline > 10 min → zgłoszenie awarii,\n   - jeśli:\n     - parametry w normie → proponujemy restart routera zdalnie (endpoint: /api/v1/cpe/reboot).\n\n4) [ENTITY_persName_215]:\n   - jeśli voicebot nie rozwiąże problemu w 2 krokach → transfer do konsultanta ze streszczeniem wstępnej diagnozy.\n\n[ENTITY_orgName_163] odpowiedzi z [ENTITY_orgName_21]/BSS < 3 s. W logach [ENTITY_persName_30] chcemy zapisywać pełne payloady z [ENTITY_orgName_21] (maskując dane osobowe).\n\nDaj znać, czy powyższy flow jest OK jako MVP.\n\n[ENTITY_persName_58]\n\n--\n[ENTITY_persName_28]\nProduct Manager – Telco Automation | SZPILEX.ai\n\n[[ENTITY_persName_27] - 2025-04-02T09:40:00]: Cześć,\nflow wygląda dobrze, ale mamy kilka uwag od [ENTITY_orgName_21]:\n\n- /api/v1/lineTest:\n  - test “pełny” trwa do 25 s, nie możemy go wołać w real-time z [ENTITY_persName_30],\n  - jest też test “szybki” (mode=FAST, ~3–5 s), z ograniczonym zakresem parametrów.\n\n- /api/v1/cpe/reboot:\n  - mamy limit 5 żądań / godzinę / CPE,\n  - powinniśmy logować [ENTITY_persName_216] (VOICEBOT / AGENT / [ENTITY_orgName_165]).\n\nPropozycja:\n- w MVP korzystamy tylko z “FAST” testu linii,\n- pełny test robimy tylko po stronie agenta (z panelu).\n\nRyzyko: inaczej klienci będą czekać w ciszy na linii, a to fatalne UX.\n\n[ENTITY_persName_29]\n\n--\n[ENTITY_persName_27]\nTribe Lead – [ENTITY_orgName_26] TelGO\n\n[[ENTITY_orgName_152]> - 2025-04-02T10:12:00]: Cześć,\ndoprecyzowanie z naszej strony:\n\n- endpointy:\n  - /api/v1/lineTest?mode=FAST&serviceId=...,\n  - /api/v1/cpe/reboot?cpeId=...&reason=VOICEBOT.\n\n- limity:\n  - lineTest FAST – max 60 req/min per tenant,\n  - reboot – jak pisała [ENTITY_persName_29], 5/h/CPE.\n\nProsimy:\n- w warstwie [ENTITY_persName_30]:\n  - dodać throttling (np. [ENTITY_persName_196] topic: telgo-line-tests, max concurrency 10),\n  - jeśli limit przekroczony → komunikat “Mamy kolejkę testów, spróbuj za kilka minut”.\n\n[ENTITY_orgName_154]\n\n[[ENTITY_persName_28] - 2025-04-02T11:05:00]: Dzięki,\naktualizuję flow:\n\n- Diagnostyka:\n  - używamy TYLKO lineTest FAST (3–5 s),\n  - wołamy przez kolejkę:\n    - [ENTITY_persName_196] topic: line-test-requests (key: ServiceId),\n    - mikroserwis “line-tester” odpytuje [ENTITY_orgName_21] i odsyła wynik na topic: line-test-results.\n\n- [ENTITY_persName_189]:\n  - w trakcie oczekiwania na wynik mówi:\n    - “Wykonuję szybki test linii. To potrwa kilka sekund...”\n  - jeśli przekroczymy limit / timeout:\n    - komunikat o kolejce + opcja:\n      - przejście do zgłoszenia awarii,\n      - lub transfer do konsultanta.\n\nReboot CPE:\n- logujemy [ENTITY_persName_216]=VOICEBOT,\n- dodamy limiter: max 2 reboot’y / 24 h / ServiceId z poziomu [ENTITY_persName_30].\n\n[ENTITY_persName_58]\n\n[Zespół CX TelGO - 2025-04-02T12:20:00]: Cześć,\nz perspektywy [ENTITY_persName_217]:\n\n- potrzebujemy osobnego flow na:\n  - zgłoszenia biznesowe (“faktura”, “zmiana pakietu”) – nie powinno wpadać w diagnostykę,\n  - przypadki, gdy klient już dzwonił w tej samej sprawie w ciągu ostatnich 24 h.\n\nProsimy:\n- dodać encję “IssueType”:\n  - TECH_ISSUE, [ENTITY_placeName_16], OFFER_CHANGE,\n- logika:\n  - jeśli ostatnie zgłoszenie TECH_ISSUE < 24 h i status [ENTITY_orgName_162]:\n    - voicebot ma powiedzieć:\n      - “Widzę, że już pracujemy nad Twoim zgłoszeniem nr X. Możemy przekazać dodatkowe informacje konsultantowi lub poczekać na zakończenie prac.”\n\nCX TelGO\n\n[[ENTITY_persName_28] - 2025-04-02T13:10:00]: Podsumowanie (żebyśmy mieli pełny obraz):\n\n- Zakres MVP:\n  - tylko TECH_ISSUE (brak internetu / wolne łącze),\n  - [ENTITY_persName_218] rozpoznawany przez [ENTITY_orgName_128] + sprawdzenie ostatnich zgłoszeń w [ENTITY_orgName_156] (endpoint: /api/v2/tickets/lastByServiceId).\n\n- Integracje:\n  - BSS:\n    - /customers/byServiceId,\n    - /tickets/lastByServiceId,\n  - OSS:\n    - /lineTest?mode=FAST,\n    - /cpe/reboot (Reason=VOICEBOT),\n  - kolejki:\n    - [ENTITY_persName_196]: line-test-requests, line-test-results.\n\n- [ENTITY_persName_136]:\n  - ServiceId, [ENTITY_persName_218], sync_status, ont_status, last_ticket_status, last_ticket_id, [ENTITY_persName_216].\n\n- Ograniczenia:\n  - brak pełnego testu linii w czasie rozmowy,\n  - reboot CPE max 2/24 h z [ENTITY_persName_30],\n  - przy otwartym zgłoszeniu z ostatnich 24 h → informacja o statusie zamiast nowego zgłoszenia.\n\nW praktyce odchodzimy od “magicznego” pełnego testu w czasie rozmowy, ale utrzymujemy sensowny balans pomiędzy UX, techniką i limitami [ENTITY_orgName_21].\n\nJeśli nie ma dodatkowych blokad, wrzucam te ustalenia do epika VOICEBOT-TELGO-MVP w [ENTITY_placeName_20].\n\n[ENTITY_persName_58]\n\n"
+  }
+}

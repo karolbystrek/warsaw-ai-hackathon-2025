@@ -1,0 +1,32 @@
+{
+  "source_file": "RAGDOC-ALPHACLOUD-ESCALATION-SUPPORT-001.json",
+  "metadata": {
+    "summary": "Dyskutowany jest problem błędnych odpowiedzi i przestarzałej dokumentacji w systemie RAG firmy AlphaCloud.",
+    "client_name": "AlphaCloud",
+    "project_name": "RAG-CONTROLLING",
+    "category": "Wymagania",
+    "participants": [
+      "ENTITY_persName_161",
+      "ENTITY_persName_125",
+      "ENTITY_persName_78"
+    ],
+    "is_new_project": false,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Poprosiłem team leadów, żeby traktowali odpowiedzi RAG-a jako podpowiedź, a nie źródło prawdy.",
+        "by": "ENTITY_persName_161",
+        "date": null
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Sprawdzenie, czy problem z wersjonowaniem dokumentacji jest pojedynczym bugiem czy systemowym problemem.",
+      "Określenie horyzontu czasowego na poprawkę wersjonowania dokumentacji."
+    ]
+  },
+  "original_data": {
+    "subject": "[Eskalacja] RAG Docs – błędne odpowiedzi i stara dokumentacja",
+    "context": "[[ENTITY_persName_161] - 2025-04-03T09:18:00]: Cześć [ENTITY_persName_125],\n\nmuszę podbić temat [ENTITY_orgName_60]-a, bo od wczoraj mamy kilka zgłoszeń od supportu:\n\n1) Case #SUP-23109:\n   - pytanie agenta: “Czy klient na planie STANDARD ma dostęp do API /v3/billing/export?”\n   - RAG odpowiedział: “Tak, endpoint dostępny od planu STANDARD wzwyż”.\n   - Faktycznie: od [ENTITY_date_10] endpoint jest tylko w [ENTITY_persName_158] (policy change).\n\n2) Case #SUP-23127:\n   - pytanie o limit projektów w v3,\n   - [ENTITY_orgName_60] zwrócił fragmenty dokumentacji z v2 (max 5 projektów), podczas gdy w v3 jest 20.\n\nWygląda na to, że:\n- albo indeks zawiera stare wersje dokumentów,\n- albo filtr po “version”/“valid_to” nie działa tak, jak zakładaliśmy.\n\nNa razie poprosiłem team leadów, żeby:\n- traktowali odpowiedzi [ENTITY_orgName_60]-a jako “podpowiedź”, a nie źródło prawdy,\n- w szczególności w tematach [ENTITY_placeName_16] / [ENTITY_orgName_97].\n\nCzy możesz dać znać:\n- czy to jest pojedynczy bug, czy raczej systemowy problem z wersjonowaniem?\n- oraz jaki widzisz realny horyzont na poprawkę?\n\nJeśli trzeba, podeślę konkretne query_id z rag_query_log.\n\nPozdrawiam,\n[ENTITY_persName_78]\n\n--\n[ENTITY_persName_161]\nHead of Customer Support | AlphaCloud\n\n"
+  }
+}

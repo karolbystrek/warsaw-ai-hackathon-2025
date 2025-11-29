@@ -1,0 +1,38 @@
+{
+  "source_file": "MES-PLANOWANIE-PRODUKCJI.json",
+  "metadata": {
+    "summary": "Dyskusja o wymaganiach systemu MES dla obsługi zleceń produkcyjnych w [ENTITY_orgName_54].",
+    "client_name": "FactoryFlow.io",
+    "project_name": "MES Production Order Management",
+    "category": "Wymagania",
+    "participants": [
+      "[ENTITY_persName_99]",
+      "[ENTITY_persName_52]",
+      "[ENTITY_persName_100]",
+      "[ENTITY_persName_53]",
+      "[ENTITY_persName_101]",
+      "[ENTITY_persName_8]"
+    ],
+    "is_new_project": true,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "MVP nie obejmie śledzenia partii materiału, ale umożliwi późniejsze dodanie numerów partii.",
+        "by": "[ENTITY_persName_100]",
+        "date": "2025-01-19"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "System MES ma obsługiwać zlecenia produkcyjne z [ENTITY_orgName_54] z określonymi statusami.",
+      "Raportowanie czasu pracy na gniazdach produkcyjnych.",
+      "Rejestracja przestojów z przyczyną.",
+      "Import zleceń z [ENTITY_orgName_54] raz na 15 minut.",
+      "Eksport statusów zleceń z MES do ERP."
+    ]
+  },
+  "original_data": {
+    "subject": "MES – zakres obsługi zleceń produkcyjnych",
+    "context": "[[ENTITY_persName_99] - 2025-01-19T08:55:00]: Cześć [ENTITY_persName_52],\nzgodnie z ustaleniami:\n\n1. System MES ma obsługiwać:\n   - zlecenia produkcyjne z [ENTITY_orgName_54] (statusy: PLANNED, IN_PROGRESS, DONE, SCRAPPED),\n   - raportowanie czasu pracy na gniazdach produkcyjnych,\n   - rejestrację przestojów z przyczyną.\n\n2. Integracja:\n   - import zleceń z [ENTITY_orgName_54] raz na 15 minut,\n   - eksport statusów zleceń z MES do ERP.\n\nCzy na MVP potrzebujecie również śledzenia partii materiału (traceability), czy to temat na kolejną fazę?\n\n[ENTITY_persName_35]\n\n--\n[ENTITY_persName_99]\nImplementation Consultant | FactoryFlow.io\n[ENTITY_placeName_7].: +48 609 000 321\n\n[[ENTITY_persName_100] - 2025-01-19T09:32:00]: Cześć,\ntraceability jest ważne, ale nie na sam start.\nNa MVP:\n- wystarczy śledzenie na poziomie zlecenia,\n- ale chcemy mieć już w modelu danych możliwość późniejszego dodania numerów partii.\n\nRyzyko: jeśli teraz to całkowicie pominiemy, późniejsza migracja będzie droga.\n\n[ENTITY_persName_53]\n\n--\n[ENTITY_persName_100]\nKierownik [ENTITY_orgName_55]\n\n[[ENTITY_persName_101] - 2025-01-19T10:05:00]: Dodam z perspektywy utrzymania ruchu:\n- potrzebujemy katalogu przyczyn przestojów (np. awaria, brak materiału, brak operatora),\n- w przyszłości chcielibyśmy łączyć dane o przestojach z CMMS.\n\n[ENTITY_persName_8]\n\n"
+  }
+}

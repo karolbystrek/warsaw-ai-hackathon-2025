@@ -1,0 +1,27 @@
+{
+  "source_file": "JIRA-BANK.json",
+  "metadata": {
+    "summary": "Wewnętrzne spotkanie typu brown-bag na temat modeli churn i ich zastosowania w decyzjach biznesowych.",
+    "client_name": "Internal",
+    "project_name": "Knowledge Sharing",
+    "category": "Szkolenia",
+    "participants": [
+      "ENTITY_persName_86",
+      "ENTITY_persName_85"
+    ],
+    "is_new_project": false,
+    "deadlines": [
+      {
+        "date": "2025-04-18",
+        "description": "Brown-bag session on churn models"
+      }
+    ],
+    "decisions": [],
+    "tasks": [],
+    "client_requirements": []
+  },
+  "original_data": {
+    "subject": "Bez tematu",
+    "context": "[[ENTITY_persName_86] - 2025-04-09T12:27:00]: Cześć,\n\nrobimy luźne brown-bag session (wewnętrzne, nieformalna prezentacja przy lunchu):\n\nTemat: “Jak działają nasze modele churn? – od featurów do decyzji biznesowej”\nData: [ENTITY_date_1]-04-18, [ENTITY_time_2] [ENTITY_time_1]13:00\nForma: hybryda – sala “Barcelona” + Teams (stream)\n\nDla kogo:\n- PM, analitycy, ML inżynierowie,\n- wszyscy, którzy zadają (lub powinni zadawać) pytania:\n  - “co właściwie oznacza, że klient ma score 0,82?”\n\nPlan:\n- krótkie intro o ChurnPredictor-v3 (use case [ENTITY_orgName_28]),\n- jak czytać raporty z ML Monitoring (Model Health, drift, business metrics),\n- Q&A – pytania o edge-case’y, ograniczenia, plany na v4.\n\nNie ma obowiązkowej rejestracji,\nale mile widziana jest szybka odpowiedź “Tak/Nie”, żebyśmy wiedzieli, ile zamówić pizz 🍕\n\n[ENTITY_persName_85]\n\n"
+  }
+}

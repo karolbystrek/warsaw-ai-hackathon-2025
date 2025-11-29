@@ -1,0 +1,28 @@
+{
+  "source_file": "VBT-TELGO-LEGAL-RECORDINGS.json",
+  "metadata": {
+    "summary": "Dział prawny TelGO omawia poprawki do klauzul informacyjnych i retencji nagrań w kontekście ochrony danych telekomunikacyjnych oraz proponuje szybkie zmiany do wdrożenia.",
+    "client_name": "Internal",
+    "project_name": "VBT-BANKALFA",
+    "category": "Prawne",
+    "participants": [
+      "Dział Prawny TelGO",
+      "ENTITY_persName_28"
+    ],
+    "is_new_project": false,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Dopracować komunikat otwierający i dodać do IVR link do pełnej klauzuli.",
+        "by": "ENTITY_persName_28",
+        "date": "2025-04-12"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": []
+  },
+  "original_data": {
+    "subject": "[ENTITY_orgName_153] – klauzule informacyjne i retencja nagrań",
+    "context": "[Dział Prawny TelGO - 2025-04-12T09:30:00]: Dzień dobry,\n\npo przeglądzie scenariuszy [ENTITY_persName_30] mamy kilka punktów do doprecyzowania\nz perspektywy ochrony danych i prawa telekomunikacyjnego:\n\n1) Klauzula informacyjna:\n   - na ten moment klient słyszy:\n     - “Rozmowa jest nagrywana w celach jakościowych.”\n   - w rzeczywistości:\n     - przetwarzamy też nagrania w celu trenowania modeli [ENTITY_orgName_128].\n\n2) Retencja:\n   - prosimy o potwierdzenie:\n     - jak długo przechowywane są:\n       - surowe nagrania audio,\n       - transkrypcje tekstowe,\n       - logi [ENTITY_orgName_128] (intenty, encje).\n\n3) [ENTITY_persName_214]:\n   - czy jest przewidziany mechanizm pseudoanonimizacji przed użyciem nagrań\n     do trenowania modeli (np. usuwanie numerów telefonów, adresów itd.)?\n\nProszę o krótkie podsumowanie stanu faktycznego\noraz informację, co możemy względnie szybko skorygować w komunikatach.\n\nPozdrawiam,\nDział Prawny TelGO\n\n[[ENTITY_persName_28] - 2025-04-12T11:05:00]: Dzień dobry,\n\nstan obecny:\n\n1) Klauzula:\n   - faktycznie w komunikacie otwierającym mówimy tylko o “celach jakościowych”,\n   - natomiast w umowie + [ENTITY_orgName_161] mamy zapis:\n     - “poprawa jakości modeli rozpoznawania mowy i rozumienia języka naturalnego”.\n\n2) Retencja (po naszej stronie):\n   - surowe nagrania audio:\n     - 90 dni (po tym okresie automatyczne usuwanie),\n   - transkrypcje:\n     - 180 dni,\n   - logi [ENTITY_orgName_128] (intenty, encje, metadane):\n     - 12 miesięcy (bez danych umożliwiających identyfikację klienta).\n\n3) [ENTITY_persName_214]:\n   - przed użyciem nagrań do trenowania:\n     - przepuszczamy transkrypcje przez moduł PII-redaction:\n       - numer telefonu, PESEL, adresy e-mail, adresy fizyczne → maskowane,\n   - audio używamy tylko w formie fragmentów odseparowanych od metadanych klienta.\n\nRzeczy, które możemy zmienić szybko:\n- doprecyzować komunikat otwierający:\n  - np. “Rozmowa jest nagrywana w celach jakościowych oraz poprawy działania automatycznego asystenta.”\n- dodać do IVR link do pełnej klauzuli na stronie www.\n\nJeśli prześlecie sugerowane brzmienie klauzuli,\nnasz zespół może je wprowadzić w ciągu 1–2 sprintów wdrożeniowych.\n\n[ENTITY_persName_58]\n\n--\n[ENTITY_persName_28]\nProduct Manager – Telco Automation | SZPILEX.ai\n\n"
+  }
+}

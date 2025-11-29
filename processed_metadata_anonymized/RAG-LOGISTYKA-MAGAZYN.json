@@ -1,0 +1,36 @@
+{
+  "source_file": "RAG-LOGISTYKA-MAGAZYN.json",
+  "metadata": {
+    "summary": "Wątek dotyczy zakresu dokumentów magazynowych do indeksowania przez SZPILEX.ai, z wyłączeniem cenników i raportów z audytów BHP, oraz zawiera dodatkowe sugestie dokumentów do uwzględnienia.",
+    "client_name": "SZPILEX.ai",
+    "project_name": "RAG-CONTROLLING",
+    "category": "Wymagania",
+    "participants": [
+      "ENTITY_persName_132",
+      "ENTITY_persName_153",
+      "ENTITY_persName_154"
+    ],
+    "is_new_project": false,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Instrukcje przyjęcia towaru, procedury kompletacji i pakowania oraz zasady inwentaryzacji będą indeksowane przez SZPILEX.ai.",
+        "by": "ENTITY_persName_132",
+        "date": "2025-02-14"
+      },
+      {
+        "decision": "Nie indeksować cenników usług logistycznych, indywidualnych umów dla kluczowych klientów i raportów z audytów BHP.",
+        "by": "ENTITY_persName_153",
+        "date": "2025-02-14"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "SZPILEX.ai ma indeksować instrukcje przyjęcia towaru, procedury kompletacji i pakowania, zasady inwentaryzacji, instrukcje BHP, schematy oznaczeń stref, instrukcje obsługi wózków widłowych, zasady pracy w strefach wysokiego składowania oraz procedury na 'peak season'."
+    ]
+  },
+  "original_data": {
+    "subject": "RAG Logistyka – zakres dokumentów magazynowych",
+    "context": "[[ENTITY_persName_132] - 2025-02-14T09:00:00]: Cześć,\ndla [ENTITY_orgName_60]-a wspierającego operacje magazynowe proponuję indeksować:\n- instrukcje przyjęcia towaru (Inbound),\n- procedury kompletacji i pakowania ([ENTITY_persName_155]/Packing),\n- zasady inwentaryzacji,\n- instrukcje BHP na magazynie,\n- schematy oznaczeń stref (A/B/C, strefy chłodnicze, ADR itd.).\n\nCzy są jakieś dokumenty, których nie powinniśmy indeksować (np. specyficzne umowy z operatorami, cenniki)?\n\n[ENTITY_persName_58]\n\n--\n[ENTITY_persName_132]\nSolution Architect – [ENTITY_orgName_86] SZPILEX.ai\n\n[[ENTITY_persName_153] - 2025-02-14T09:52:00]: Cześć,\nnie indeksujcie:\n- cenników usług logistycznych,\n- indywidualnych [ENTITY_persName_5] dla kluczowych klientów,\n- raportów z audytów BHP.\n\nNatomiast ważne, żeby w indeksie były:\n- instrukcje obsługi wózków widłowych,\n- zasady pracy w strefach wysokiego składowania,\n- procedury przy \"peak season\" (Q4).\n\n[ENTITY_orgName_60] ma pomagać brygadzistom i pracownikom zmianowym w szybkim znalezieniu odpowiedzi na konkretne sytuacje operacyjne.\n\n[ENTITY_persName_29]\n\n[[ENTITY_persName_154] - 2025-02-14T10:30:00]: Dodałbym:\n- mapy magazynu z oznaczeniem stref,\n- template'y check-list przed rozpoczęciem zmiany,\n- procedury postępowania przy awarii skanera/kolektora danych.\n\nRyzyko: jeśli [ENTITY_orgName_60] poda starą wersję procedury, możemy mieć problem przy kontroli. Musimy zadbać o aktualność i wersjonowanie.\n\n[ENTITY_persName_121]\n\n"
+  }
+}

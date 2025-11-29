@@ -1,0 +1,28 @@
+{
+  "source_file": "KHB-SZPILEX-INTERNALWIKI.json",
+  "metadata": {
+    "summary": "Dyskusja na temat struktury przestrzeni i dostępu w KnowledgeHub dla SZPILEX.ai.",
+    "client_name": "Internal",
+    "project_name": "Knowledge Sharing",
+    "category": "Access Management",
+    "participants": [
+      "ENTITY_persName_91",
+      "CFO SZPILEX.ai"
+    ],
+    "is_new_project": false,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Ustalono, że ENG/PRODUCT/SALES/CS/HR będą miały dostęp 'read for all', a FINANCE zostanie podzielone na FINANCE-PUBLIC dostępne dla wszystkich i FINANCE-[ENTITY_orgName_53] dostępne tylko dla finansów i zarządu.",
+        "by": "ENTITY_persName_91",
+        "date": "2025-03-06"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": []
+  },
+  "original_data": {
+    "subject": "KnowledgeHub – struktura przestrzeni i uprawnienia (draft)",
+    "context": "[[ENTITY_persName_91] - 2025-03-06T09:00:00]: Cześć,\npropozycja struktury:\n\n- przestrzenie:\n  - ENG,\n  - PRODUCT,\n  - SALES,\n  - CS,\n  - HR,\n  - FINANCE.\n\n- domyślne zasady:\n  - każdy ma dostęp \"read\" do wszystkich przestrzeni,\n  - edycja tylko w ramach własnego działu.\n\nChcemy ułatwić cross-funkcyjną współpracę, stąd szeroki dostęp.\n\n[ENTITY_persName_14]\n\n--\n[ENTITY_persName_91]\nInternal Tools Lead | SZPILEX.ai\n\n[CFO SZPILEX.ai - 2025-03-06T09:35:00]: Cześć,\nogólnie kierunek mi się podoba, ale:\n\n- FINANCE:\n  - nie może być \"read for all\",\n  - część dokumentów (budżety, prognozy) jest wrażliwa.\n\nProponuję:\n- FINANCE:\n  - domyślnie tylko dla zespołu finansów + zarządu,\n  - reszta firmy widzi tylko kilka \"publicznych\" stron (np. polityka rozliczeń delegacji).\n\n[ENTITY_orgName_11]\n\n[[ENTITY_persName_91] - 2025-03-06T10:05:00]: Zgoda, doprecyzowuję:\n\n- ENG/PRODUCT/SALES/CS/HR:\n  - \"read for all\" jak w pierwotnej propozycji,\n- FINANCE:\n  - dwie strefy:\n    - FINANCE-PUBLIC (polityki, instrukcje) – dostęp dla wszystkich,\n    - FINANCE-[ENTITY_orgName_53] (budżety, prognozy) – tylko finanse + zarząd.\n\nCzyli zawężamy \"pełną\" transparentność tylko tam, gdzie faktycznie nie ma ryzyka.\n\n[ENTITY_persName_14]\n\n"
+  }
+}

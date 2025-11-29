@@ -1,0 +1,33 @@
+{
+  "source_file": "SYSTEM-SZKOLENIA-STACJONARNE.json",
+  "metadata": {
+    "summary": "Ustalono zakres funkcji dla wdrożenia systemu szkoleń TrainFlow, z priorytetem na moduł rejestracji i faktury.",
+    "client_name": "Internal",
+    "project_name": "Knowledge Sharing",
+    "category": "Projektowanie Systemu",
+    "participants": [
+      "ENTITY_persName_180",
+      "ENTITY_persName_181",
+      "ENTITY_persName_26",
+      "ENTITY_persName_121"
+    ],
+    "is_new_project": false,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Ankiety poszkoleniowe przeniesione na etap 2.",
+        "by": "ENTITY_persName_181",
+        "date": "2025-02-11"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Moduł rejestracji uczestników, lista obecności, oznaczanie statusów, generowanie faktur, eksport danych do systemu księgowego.",
+      "W pierwszej fazie najważniejsze są poprawne rozliczenia i listy obecności."
+    ]
+  },
+  "original_data": {
+    "subject": "[ENTITY_persName_182] – zakres funkcji na start",
+    "context": "[[ENTITY_persName_180] - 2025-02-11T08:50:00]: Dzień dobry,\nw ramach wdrożenia [ENTITY_persName_182] ustaliliśmy:\n\n- moduł rejestracji uczestników (www + ręczne dopisywanie),\n- lista obecności generowana automatycznie (PDF),\n- oznaczanie statusów: zapisany / potwierdzony / uczestniczył / nieobecny,\n- generowanie faktur dla firm zgłaszających pracowników,\n- eksport danych do systemu księgowego.\n\nCzy w pierwszej fazie potrzebujecie również ankiet poszkoleniowych, czy zostawiamy to na etap 2?\n\nPozdrawiam,\n[ENTITY_persName_26]\n\n--\n[ENTITY_persName_180]\nImplementation Specialist | TrainFlow\n\n[[ENTITY_persName_181] - 2025-02-11T09:25:00]: Dzień dobry,\nankiety możemy przenieść na etap 2.\n\nNa start ważniejsze są:\n- poprawne rozliczenia (faktury),\n- listy obecności i raporty dla naszych trenerów.\n\nRyzyko: jeśli coś \"urwa się\" między listą obecności a fakturą, będziemy mieć reklamacje.\n\n[ENTITY_persName_121]\n\n--\n[ENTITY_persName_181]\nDyrektor ds. [ENTITY_orgName_115]\n\n"
+  }
+}

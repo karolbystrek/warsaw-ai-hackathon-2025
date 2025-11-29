@@ -1,0 +1,38 @@
+{
+  "source_file": "EXP-GLOBETRADE-TRAVEL.json",
+  "metadata": {
+    "summary": "Dyskusja dotyczy ograniczeń pilotażu projektu GlobetTrade Travel, w tym limitów finansowych i obsługiwanych walut.",
+    "client_name": "Unknown",
+    "project_name": "Expensely Pilot Expansion",
+    "category": "Project Scoping",
+    "participants": [
+      "ENTITY_persName_60",
+      "ENTITY_persName_14",
+      "ENTITY_persName_61",
+      "ENTITY_EMAIL_44",
+      "ENTITY_orgName_41"
+    ],
+    "is_new_project": true,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Pilot będzie obsługiwał waluty: EUR, PLN, ENTITY_orgName_38, USD, ENTITY_orgName_40.",
+        "by": "ENTITY_persName_14",
+        "date": "2025-03-01"
+      },
+      {
+        "decision": "Założono funkcjonalności pilota: ograniczone regiony i 50 użytkowników.",
+        "by": "ENTITY_persName_63",
+        "date": "2025-03-01"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Rozszerzenie walut obsługiwanych przez system o USD i ENTITY_orgName_40."
+    ]
+  },
+  "original_data": {
+    "subject": "[ENTITY_persName_62] – zakres pilota (limity i waluty)",
+    "context": "[[ENTITY_persName_60] - 2025-03-01T09:00:00]: Cześć [ENTITY_persName_14],\nna pilota proponuję:\n\n- rozliczenia:\n  - tylko podróże [ENTITY_geogName_1],\n  - waluty: EUR, PLN, [ENTITY_orgName_38],\n  - kursy – średni [ENTITY_orgName_24] z dnia poprzedniego.\n\n- limity:\n  - nocleg: 120 EUR / noc,\n  - diety: wg tabeli wewnętrznej (zaimportujemy jako słownik).\n\nCzy na tej podstawie możemy ruszać?\n\n[ENTITY_persName_63]\n\n--\n[ENTITY_persName_60]\nImplementation Lead | Expensely.app\n\n[[ENTITY_persName_61] - 2025-03-01T09:42:00]: Cześć,\nmusimy rozszerzyć:\n\n- część zespołów lata do [ENTITY_placeName_5] i [ENTITY_geogName_2],\n- jeśli system nie obsłuży USD i [ENTITY_orgName_40] na starcie, pilot będzie \"kaleki\".\n\nPropozycja:\n- waluty: EUR, PLN, [ENTITY_orgName_38], USD, [ENTITY_orgName_40],\n- kursy:\n  - [ENTITY_orgName_39] (EUR),\n  - [ENTITY_orgName_24] (pozostałe),\n  - cache do 24 h.\n\n[ENTITY_persName_14]\n\n[[ENTITY_EMAIL_44] - 2025-03-01T10:10:00]: Cześć,\nz naszej strony OK na rozszerzenie walut, ale:\n\n- pilota i tak proponujemy ograniczyć do:\n  - jednego regionu ([ENTITY_geogName_3] + [ENTITY_orgName_42]),\n  - maks. 50 użytkowników.\n\nRyzyko: jeśli od razu wrzucimy cały świat, pilota nie ogarniemy.\n\n[ENTITY_orgName_41]\n\n[[ENTITY_persName_60] - 2025-03-01T10:45:00]: Podsumowanie:\n\n- funkcjonalnie:\n  - waluty: EUR, PLN, [ENTITY_orgName_38], USD, [ENTITY_orgName_40],\n  - kursy: [ENTITY_orgName_39] + [ENTITY_orgName_24], cache 24 h,\n- pilotażowo:\n  - tylko wybrane regiony i 50 użytkowników.\n\nCzyli wracamy do \"węższego\" pilota, ale z pełną obsługą walut ważnych dla biznesu.\n\n[ENTITY_persName_63]\n\n"
+  }
+}

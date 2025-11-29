@@ -1,0 +1,38 @@
+{
+  "source_file": "ELEARNING-PLATFORM-MVP.json",
+  "metadata": {
+    "summary": "Dyskusja na temat wprowadzenia metryk i systemu oceny dla platformy e-learningowej, włączając feedback od użytkowników i kryteria jakości kursów.",
+    "client_name": "Internal",
+    "project_name": "EdClass",
+    "category": "Wymagania",
+    "participants": [
+      "ENTITY_persName_44",
+      "ENTITY_persName_40",
+      "ENTITY_persName_45",
+      "ENTITY_persName_47"
+    ],
+    "is_new_project": false,
+    "deadlines": [],
+    "decisions": [
+      {
+        "decision": "Wprowadzenie oceny w skali 1-5 oraz pytań otwartych po każdym kursie.",
+        "by": "ENTITY_persName_40",
+        "date": "2025-02-21"
+      },
+      {
+        "decision": "Definicja metryk: CourseRating, CompletionRate, QuizScoreAvg, DropOffPoint oraz sygnału ryzyka dla kursów z oceną < 3,5 i completion < 50%.",
+        "by": "ENTITY_persName_40",
+        "date": "2025-02-21"
+      }
+    ],
+    "tasks": [],
+    "client_requirements": [
+      "Platforma musi mieć możliwość oceny kursów i zebrania feedbacku od uczestników.",
+      "Dodanie alertów dla kursów o średniej ocenie < 3,5 przez 3 miesiące."
+    ]
+  },
+  "original_data": {
+    "subject": "[ENTITY_orgName_32] – ocena kursów i feedback od uczestników",
+    "context": "[[ENTITY_persName_44] - 2025-02-21T09:05:00]: Cześć,\nżeby platforma dobrze się \"uczyła\" na podstawie zachowań użytkowników, proponuję:\n\n- po każdym kursie:\n  - ocena w skali 1–5,\n  - krótkie pytanie otwarte \"Co było najbardziej wartościowe?\",\n  - pytanie [ENTITY_orgName_34]: \"Na ile prawdopodobne jest, że polecisz ten kurs współpracownikowi?\".\n\n- w panelu admina:\n  - lista kursów z najniższą średnią oceną,\n  - kursy z wysoką oglądalnością, ale niskim ukończeniem (drop-off).\n\nJakie metryki są dla Was najważniejsze przy ocenie jakości szkoleń?\n\n[ENTITY_persName_40]\n\n--\n[ENTITY_persName_40] [ENTITY_placeName_4]\n[ENTITY_orgName_33]\n\n[[ENTITY_persName_45] - 2025-02-21T09:52:00]: Cześć,\nzależy nam szczególnie na:\n\n- % ukończeń kursu (completion rate),\n- średnim wyniku z quizów,\n- czasie spędzonym w module (czy ktoś \"przeklikał\" czy faktycznie oglądał).\n\nDodatkowo:\n- chcemy mieć alert, jeśli jakiś kurs przez 3 miesiące ma średnią ocenę < 3,5.\n\nTo będzie sygnał, że trzeba go poprawić lub wycofać.\n\n[ENTITY_persName_47]\n\n--\n[ENTITY_persName_45]\nTraining Program Manager | TrainingHub\n\n[[ENTITY_persName_44] - 2025-02-21T11:10:00]: OK,\nzdefiniujemy następujące encje w analityce:\n\n- CourseRating (średnia ocena, [ENTITY_orgName_34]),\n- CompletionRate (% użytkowników którzy ukończyli),\n- QuizScoreAvg,\n- DropOffPoint (najczęstszy moment przerwania kursu).\n\nDo tego:\n- codzienny raport e-mailem z listą kursów \"ryzykownych\" (średnia < 3,5, completion < 50%).\n\nRyzyko: zbyt wiele alertów → wprowadzimy progi, żeby nie spamować.\n\n[ENTITY_persName_40]\n\n"
+  }
+}
