@@ -6,9 +6,9 @@ from datetime import datetime
 class EmailMessageSchema(BaseModel):
     id: int = Field(..., example=1)
     thread_id: int = Field(..., example=10)
-    from_address: EmailStr = Field(..., example="sender@example.com")
-    to_address: List[EmailStr] = Field(..., example=["recipient1@example.com", "recipient2@example.com"])
-    cc_addresses: Optional[List[EmailStr]] = Field(None, example=["cc1@example.com"])
+    from_address: str = Field(..., example="sender@example.com")
+    to_address: str = Field(..., example=["recipient1@example.com", "recipient2@example.com"])
+    cc_addresses: Optional[str] = Field(None, example=["cc1@example.com"])
     date: datetime = Field(..., example="2025-11-29T17:45:00")
     topic: Optional[str] = Field(None, example="Meeting Notes")
     content: Optional[str] = Field(None, example="Here is the content of the email...")
