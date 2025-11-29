@@ -29,6 +29,7 @@ class EmailThread(Base):
     __tablename__ = "email_threads"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    identifiers: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+    metadata: Mapped[dict[str, str]] = mapped_column(JSON, nullable=True)
+    # identifiers: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
     started_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
     last_message_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)

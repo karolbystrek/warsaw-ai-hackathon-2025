@@ -34,7 +34,10 @@ queue = Queue("emails", connection=redis_conn)
     response_model=EmailMessageSchema,
     summary="Get email by ID",
 )
-async def get_email(email_id: int, db: AsyncSession = Depends(get_db)):
+async def get_email(
+        email_id: int,
+        db: AsyncSession = Depends(get_db)
+):
     email = await db.get(EmailMessage, email_id)
     if not email:
         raise HTTPException(status_code=404, detail="Email not found")
