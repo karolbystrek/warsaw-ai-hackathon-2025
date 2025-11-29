@@ -1,0 +1,30 @@
+from itertools import groupby
+from operator import attrgetter
+
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from backend.app.models import EmailMessage
+from backend.app.schemas.email import EmailMessageSchema
+from backend.app.schemas.thread import ThreadMessageSchema
+
+
+async def get_threads(
+        db: AsyncSession,
+        thread_ids: list[int]
+) -> list[ThreadMessageSchema]:
+    emails = await db.scalars(
+        select(EmailMessage).where(EmailMessage.thread_id.in_(thread_ids)).order_by(EmailMessage.thread_id,
+                                                                                           EmailMessage.date)
+    )
+    emails = emails.all()
+
+    threads: list[ThreadMessageSchema] = []
+    for thread_id, group in groupby(emails, key=attrgetter("thread_id")):
+        threads.append(
+            ThreadMessageSchema(
+                thread_id=thread_id,
+                emails=[EmailMessageSchema.from_orm(e) for e in group]
+            )
+        )
+    return threads

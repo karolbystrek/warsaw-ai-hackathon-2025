@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..database import get_db
 from ..models import EmailMessage
+from ..repos.thread_repo import get_threads
 from ..schemas.chat import ChatRequest, ChatResponse, ChatErrorResponse, ThreadResponse
 from ..schemas.email import EmailMessageSchema
 from ..schemas.thread import ThreadMessageSchema
@@ -54,20 +55,6 @@ async def ask_question(
                 success=False,
                 error="Nie znaleziono odpowiedzi. Spróbuj przeformułować pytanie."
             )
-
-        emails = await db.scalars(
-            select(EmailMessage).where(EmailMessage.thread_id.in_(result.thread_ids)).order_by(EmailMessage.thread_id, EmailMessage.date)
-        )
-        emails = emails.all()
-
-        threads: list[ThreadMessageSchema] = []
-        for thread_id, group in groupby(emails, key=attrgetter("thread_id")):
-            threads.append(
-                ThreadMessageSchema(
-                    thread_id=thread_id,
-                    emails=[EmailMessageSchema.from_orm(e) for e in group]
-                )
-            )
         
         # Przekształć RAGResponse na ChatResponse
         return ChatResponse(
@@ -81,7 +68,7 @@ async def ask_question(
                 }
                 for c in result.citations
             ],
-            threads=threads,  # Lista unikalnych thread_ids z kontekstu
+            threads=get_threads(db, [*result.thread_ids]),  # Lista unikalnych thread_ids z kontekstu
             success=True
         )
         
