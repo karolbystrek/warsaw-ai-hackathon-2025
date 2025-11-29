@@ -22,8 +22,7 @@ type ThreadModalProps = {
 };
 
 const ThreadModal = ({ open, onClose, thread, highlightText }: ThreadModalProps) => {
-  // Remove scrollRef as we will use class selector
-  // const scrollRef = useRef<HTMLSpanElement>(null);
+
 
   useEffect(() => {
     if (open && highlightText) {
@@ -125,15 +124,16 @@ const ThreadModal = ({ open, onClose, thread, highlightText }: ThreadModalProps)
           <CloseIcon />
         </IconButton>
       </DialogTitle>
-      <DialogContent dividers sx={{ p: 3, bgcolor: '#f5f5f5' }}>
-        {thread.emails.map((email: EmailMessage, index: number) => (
+      <DialogContent dividers className="thread-modal-content" sx={{ p: 3, bgcolor: 'background.default', border: 'none' }}>
+        {thread.emails.map((email: EmailMessage) => (
           <Paper
             key={email.id}
-            elevation={1}
+            variant="outlined"
             sx={{
               mb: 3,
               p: 3,
-              borderRadius: 2,
+              borderRadius: 3,
+              bgcolor: 'background.paper',
               border: '1px solid',
               borderColor: 'divider',
             }}
