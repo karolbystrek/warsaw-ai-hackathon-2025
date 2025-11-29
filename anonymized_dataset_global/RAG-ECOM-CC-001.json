@@ -1,0 +1,47 @@
+[
+  {
+    "from": "[ENTITY_persName_144] <[ENTITY_EMAIL_125]>",
+    "to": [
+      "[ENTITY_persName_146] <[ENTITY_EMAIL_124]>",
+      "[ENTITY_persName_145] <[ENTITY_EMAIL_123]>"
+    ],
+    "date": "2025-02-10T09:30:00",
+    "CC": null,
+    "topic": "[ENTITY_orgName_65] – wstępna propozycja architektury dla CC",
+    "content": "Cześć,\npropozycja architektury [ENTITY_orgName_65] dla [ENTITY_orgName_90]:\n- źródła: Zendesk KB, [ENTITY_placeName_6]/Operations, regulaminy PDF, FAQ z www,\n- wektorówka: PostgreSQL + pgvector,\n- embeddingi: text-embedding-3-large,\n- LLM: gpt-4.1-mini z warstwą moderacji.\n\nCzy taka kombinacja pokrywa Wasze potrzeby biznesowe i compliance?\n\n[ENTITY_persName_111]\n\n--\n[ENTITY_persName_144]\nSolution Architect | SZPILEX.ai"
+  },
+  {
+    "from": "[ENTITY_persName_146] <[ENTITY_EMAIL_124]>",
+    "to": [
+      "[ENTITY_persName_144] <[ENTITY_EMAIL_125]>"
+    ],
+    "date": "2025-02-10T11:02:00",
+    "CC": [
+      "[ENTITY_persName_145] <[ENTITY_EMAIL_123]>"
+    ],
+    "topic": "[ENTITY_orgName_65] – wstępna propozycja architektury dla CC",
+    "content": "[ENTITY_persName_56],\nz biznesowego punktu widzenia: tak, pod warunkiem że:\n- system będzie rozróżniał kraje ([ENTITY_placeName_10], DE, CZ) i dobierał treści wg kraju/języka,\n- będzie możliwość oznaczania artykułów jako “do wycofania” z datą ważności (np. stare promocje).\n\nRyzyko: agent poda klientowi nieaktualne warunki zwrotu. Musimy mieć flagę valid_from / valid_to na poziomie dokumentu w indeksie.\n\n[ENTITY_persName_61]\n\n--\n[ENTITY_persName_146]\nCustomer Service Director | eCom Client"
+  },
+  {
+    "from": "[ENTITY_persName_145] <[ENTITY_EMAIL_123]>",
+    "to": [
+      "[ENTITY_persName_144] <[ENTITY_EMAIL_125]>",
+      "[ENTITY_persName_146] <[ENTITY_EMAIL_124]>"
+    ],
+    "date": "2025-02-10T13:18:00",
+    "CC": null,
+    "topic": "[ENTITY_orgName_65] – wstępna propozycja architektury dla CC",
+    "content": "Cześć,\nod strony technicznej:\n- pgvector + text-embedding-3-large jest OK,\n- rozdzielimy kolekcje na: kb_pl, kb_de, kb_cz, policy_global,\n- wprowadzimy meta-dane: country, language, channel (chat/phone/email), valid_from, valid_to.\n\nZadanie po mojej stronie: draft schematu indeksu do [ENTITY_date_6].\n\n[ENTITY_persName_147]\n\n--\n[ENTITY_persName_145]\nBackend Engineer | SZPILEX.ai"
+  },
+  {
+    "from": "[ENTITY_persName_144] <[ENTITY_EMAIL_125]>",
+    "to": [
+      "[ENTITY_persName_145] <[ENTITY_EMAIL_123]>",
+      "[ENTITY_persName_146] <[ENTITY_EMAIL_124]>"
+    ],
+    "date": "2025-02-10T15:45:00",
+    "CC": null,
+    "topic": "[ENTITY_orgName_65] – wstępna propozycja architektury dla CC",
+    "content": "Dzięki,\njeszcze jedna decyzja: priorytet źródeł, gdy [ENTITY_orgName_65] znajdzie konflikt:\n1. regulaminy PDF (policy_global),\n2. Zendesk KB (zatwierdzone artykuły),\n3. Confluence/[ENTITY_geogName_4] (robocze procedury).\n\nJeśli dokumenty mają sprzeczne treści, odpowiedź ma wskazywać:\n“Na podstawie regulaminu X z dnia Y oraz artykułu KB Z...”.\n\nDodajmy to jako logikę w warstwie post-processing.\n\n[ENTITY_persName_111]"
+  }
+]

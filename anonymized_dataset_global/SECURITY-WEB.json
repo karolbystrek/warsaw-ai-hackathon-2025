@@ -1,0 +1,15 @@
+[
+  {
+    "from": "CloudSec Events <[ENTITY_EMAIL_143]>",
+    "to": [
+      "[ENTITY_EMAIL_115]"
+    ],
+    "date": "2025-04-01T07:45:00",
+    "CC": [
+      "[ENTITY_EMAIL_83]",
+      "[ENTITY_EMAIL_142]"
+    ],
+    "topic": "",
+    "content": "Szanowni Państwo,\n\nzapraszamy na bezpłatne wydarzenie online:\n\nCloud Security Day [ENTITY_date_1]\nData: [ENTITY_date_1]-[ENTITY_date_2]-07\nForma: konferencja online (stream + Q&A)\n\nW programie m.in.:\n- zarządzanie tożsamością i dostępem w środowiskach multi-cloud,\n- praktyczne podejścia do data residency w [ENTITY_orgName_23],\n- casy z wdrożeń security dla rozwiązań [ENTITY_orgName_117] (w tym [ENTITY_orgName_116]),\n- panel dyskusyjny z przedstawicielami dostawców chmury.\n\nUdział:\n- bezpłatny, wymagana wcześniejsza rejestracja,\n- możliwość otrzymania certyfikatu uczestnictwa.\n\nZachęcamy do zgłoszenia zespołów security / compliance / architektury.\n\nZ poważaniem,\n[ENTITY_orgName_115]"
+  }
+]

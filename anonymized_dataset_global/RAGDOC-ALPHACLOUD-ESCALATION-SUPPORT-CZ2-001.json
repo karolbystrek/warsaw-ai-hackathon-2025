@@ -1,0 +1,16 @@
+[
+  {
+    "from": "[ENTITY_persName_134] <[ENTITY_EMAIL_117]>",
+    "to": [
+      "[ENTITY_persName_162] <[ENTITY_EMAIL_137]>"
+    ],
+    "date": "2025-04-03T11:02:00",
+    "CC": [
+      "[ENTITY_persName_102] <[ENTITY_EMAIL_83]>",
+      "[ENTITY_EMAIL_136]",
+      "[ENTITY_EMAIL_116]"
+    ],
+    "topic": "[Eskalacja] RAG Docs – błędne odpowiedzi i stara dokumentacja",
+    "content": "Cześć [ENTITY_persName_121],\n\nprzejechaliśmy logi rag_query_log po Twoich przykładach i mamy pierwsze wnioski:\n\n- w obu case’ach [ENTITY_orgName_65] korzystał z dokumentów zaimportowanych PRZED wprowadzeniem pola valid_from/valid_to,\n- część starych plików billingowych ma version=NULL,\n  - przez to filtr “bierz tylko v3” w praktyce nie wykluczał ich z wyników.\n\nPlan po naszej stronie:\n\n1) Hotfix (dzisiaj):\n   - wykluczamy z indeksu dokumenty, gdzie:\n     - version IS NULL OR valid_to < now(),\n   - zawężamy [ENTITY_orgName_65]-a w panelu supportowym:\n     - domyślnie wyłączamy sekcję [ENTITY_placeName_16] (trzeba ją kliknięciem “rozwinąć”).\n\n2) Reindeksacja BILLING:\n   - pełny reimport plików billingowych tylko dla v3,\n   - wymuszenie ustawienia valid_from/valid_to na podstawie Waszego changelog’a.\n\n3) Jakość:\n   - po reindeksacji odpalimy test regression:\n     - zestaw ~100 pytań billingowych z oznaczoną prawdą,\n     - policzymy precision@3 i wyślemy raport.\n\nDo czasu zakończenia reindeksacji rekomenduję:\n- komunikat wewnętrzny: “W obszarze [ENTITY_placeName_16] RAG jest w fazie korekty – w razie wątpliwości opierajcie się na docs.alphacloud.com”.\n\nDam znać po zrobieniu [ENTITY_persName_163], kiedy będziemy gotowi z pełnym raportem.\n\n[ENTITY_persName_126]\n\n--\n[ENTITY_persName_134]\nProgram Manager | SZPILEX.ai\nDział: Product Delivery"
+  }
+]

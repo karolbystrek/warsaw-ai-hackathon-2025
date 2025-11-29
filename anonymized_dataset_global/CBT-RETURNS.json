@@ -1,0 +1,38 @@
+[
+  {
+    "from": "[ENTITY_persName_20] <[ENTITY_EMAIL_16]>",
+    "to": [
+      "[ENTITY_persName_21] <[ENTITY_EMAIL_15]>"
+    ],
+    "date": "2025-03-02T09:08:00",
+    "CC": [
+      "[ENTITY_EMAIL_14]"
+    ],
+    "topic": "[ENTITY_orgName_26] – automatyczna obsługa zwrotów (MVP)",
+    "content": "Cześć [ENTITY_persName_5],\npierwsza wersja założeń:\n\n- chatbot ma:\n  - przyjmować zgłoszenia zwrotu,\n  - automatycznie je akceptować, jeśli:\n    - mieści się w 30 dniach od dostawy,\n    - produkt nie jest z kategorii \"higiena\",\n  - generować etykietę nadawczą.\n\n- reklamacje:\n  - przekierowujemy do agenta (MVP).\n\nDzięki temu powinniśmy zdjąć z zespołu większość prostych zwrotów.\n\n[ENTITY_persName_12]\n\n--\n[ENTITY_persName_20]\nConversational CX Lead | SZPILEX.ai"
+  },
+  {
+    "from": "[ENTITY_persName_21] <[ENTITY_EMAIL_15]>",
+    "to": [
+      "[ENTITY_persName_20] <[ENTITY_EMAIL_16]>"
+    ],
+    "date": "2025-03-02T09:50:00",
+    "CC": [
+      "[ENTITY_EMAIL_14]"
+    ],
+    "topic": "[ENTITY_orgName_26] – automatyczna obsługa zwrotów (MVP)",
+    "content": "Cześć,\nco do zwrotów – super, ale:\n\n- mamy kilka \"trudniejszych\" kategorii:\n  - buty premium,\n  - kolekcje kapsułowe w krótkim dropie,\n- tam chcemy:\n  - ręcznie zatwierdzać zwrot (przynajmniej na początku),\n  - zwłaszcza w okresie tuż po premierze.\n\nCzyli:\n- automatyczna akceptacja tak, ale nie dla wszystkich kategorii.\n\n[ENTITY_persName_8]"
+  },
+  {
+    "from": "[ENTITY_persName_20] <[ENTITY_EMAIL_16]>",
+    "to": [
+      "[ENTITY_persName_21] <[ENTITY_EMAIL_15]>"
+    ],
+    "date": "2025-03-02T10:25:00",
+    "CC": [
+      "[ENTITY_EMAIL_14]"
+    ],
+    "topic": "[ENTITY_orgName_26] – automatyczna obsługa zwrotów (MVP)",
+    "content": "OK, doprecyzowuję MVP:\n\n- automatyczna akceptacja:\n  - tylko dla kategorii \"standardowych\",\n  - z wykluczeniem: higiena, buty premium, kolekcje kapsułowe.\n\n- pozostałe:\n  - chatbot zbiera dane i tworzy zgłoszenie,\n  - decyzja po stronie agenta.\n\nCzyli cofamy zakres \"pełnej automatyzacji\" i zostajemy przy częściowym modelu, bezpieczniejszym na start.\n\n[ENTITY_persName_12]"
+  }
+]

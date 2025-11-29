@@ -1,0 +1,13 @@
+[
+  {
+    "from": "Marketing SZPILEX.ai <[ENTITY_EMAIL_92]>",
+    "to": [
+      "[ENTITY_EMAIL_20]",
+      "[ENTITY_EMAIL_91]"
+    ],
+    "date": "2025-04-14T11:10:00",
+    "CC": null,
+    "topic": "",
+    "content": "Cześć,\n\nszukamy najlepszych “one-pagerów produktowych”,\nktóre możemy wykorzystywać na konferencjach i w spotkaniach z klientami.\n\nZasady konkursu:\n- format: 1 slajd (PowerPoint / Google Slides),\n- temat: wybrany produkt / moduł (np. voicebot, [ENTITY_orgName_65], monitoring ML),\n- odbiorca: osoba nietechniczna po stronie klienta (C-level, biznes).\n\nKryteria:\n- jasność przekazu,\n- wyjaśnienie “co z tego ma klient”,\n- minimalna ilość żargonu technicznego :)\n\nTermin:\n- do [ENTITY_date_1]-04-30,\n- slajdy wrzucamy do folderu w SharePoint: “Konkurs OnePager [ENTITY_date_1]”.\n\nNajlepsze 3 prace zostaną:\n- nagrodzone (bony zakupowe),\n- użyte jako wzorce w playbooku marketingowym.\n\nMarketing\nSZPILEX.ai"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "from": "[ENTITY_persName_141] <[ENTITY_EMAIL_122]>",
+    "to": [
+      "[ENTITY_persName_143] <[ENTITY_EMAIL_121]>"
+    ],
+    "date": "2025-02-18T09:00:00",
+    "CC": [
+      "[ENTITY_EMAIL_120]"
+    ],
+    "topic": "RAG Docs – zakres źródeł i polityka wersjonowania",
+    "content": "Cześć [ENTITY_persName_142],\nwstępne założenia:\n\n- źródła do [ENTITY_orgName_65]:\n  - oficjalna dokumentacja API (Markdown w repo),\n  - README bibliotek klienckich (Python/JS),\n  - artykuły \"how-to\" z [ENTITY_placeName_6].\n\n- polityka wersjonowania:\n  - indeksujemy tylko najnowszą wersję API (v3),\n  - starsze (v1, v2) ignorujemy w MVP.\n\nDzięki temu unikniemy chaosu w odpowiedziach.\n\n[ENTITY_persName_56]\n\n--\n[ENTITY_persName_141]\nStaff Product Engineer | SZPILEX.ai"
+  },
+  {
+    "from": "[ENTITY_persName_143] <[ENTITY_EMAIL_121]>",
+    "to": [
+      "[ENTITY_persName_141] <[ENTITY_EMAIL_122]>"
+    ],
+    "date": "2025-02-18T09:40:00",
+    "CC": [
+      "[ENTITY_EMAIL_120]"
+    ],
+    "topic": "RAG Docs – zakres źródeł i polityka wersjonowania",
+    "content": "Cześć,\nniestety rzeczywistość trochę nam komplikuje sprawę:\n\n- około 30% ruchu klientów nadal używa API v2,\n- mamy też kilku dużych klientów na v1, którzy migrują bardzo powoli.\n\nJeśli [ENTITY_orgName_65] będzie odpowiadał tylko dla v3:\n- support nadal utknie w starych wersjach.\n\nPropozycja:\n- wszystkie wersje w indeksie,\n- ale z bardzo wyraźną informacją: \"ta odpowiedź dotyczy v1/v2/v3\".\n\n[ENTITY_persName_55]"
+  },
+  {
+    "from": "[ENTITY_persName_141] <[ENTITY_EMAIL_122]>",
+    "to": [
+      "[ENTITY_persName_143] <[ENTITY_EMAIL_121]>"
+    ],
+    "date": "2025-02-18T10:20:00",
+    "CC": [
+      "[ENTITY_EMAIL_120]"
+    ],
+    "topic": "RAG Docs – zakres źródeł i polityka wersjonowania",
+    "content": "Masz rację, inaczej support nie odczuje ulgi.\n\nAktualizuję:\n- indeksujemy v1, v2, v3,\n- do każdego fragmentu dodajemy:\n  - api_version,\n  - deprecation_flag,\n- w odpowiedzi [ENTITY_orgName_65] zawsze:\n  - wskazuje wersję,\n  - jeśli wersja jest deprecated, sugeruje migrację na nowszą.\n\nCzyli zamiast \"tylko v3\" wracamy do pełnego spektrum wersji, ale z meta-danymi, które pozwolą trzymać porządek.\n\n[ENTITY_persName_56]"
+  }
+]

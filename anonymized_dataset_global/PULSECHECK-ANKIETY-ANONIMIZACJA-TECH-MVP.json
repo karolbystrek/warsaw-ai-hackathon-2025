@@ -1,0 +1,28 @@
+[
+  {
+    "from": "[ENTITY_persName_119] <[ENTITY_EMAIL_104]>",
+    "to": [
+      "[ENTITY_persName_122] <[ENTITY_EMAIL_103]>"
+    ],
+    "date": "2025-03-15T09:10:00",
+    "CC": [
+      "Dział IT <[ENTITY_EMAIL_102]>",
+      "Dział HR <[ENTITY_EMAIL_101]>"
+    ],
+    "topic": "PulseCheck – szczegóły anonimizacji technicznej",
+    "content": "Cześć [ENTITY_persName_121],\ntechniczne założenia anonimizacji:\n\n- nie zapisujemy adresów IP ani user-agentów przeglądarek,\n- token do ankiety jest jednorazowy, po użyciu \"spalany\",\n- odpowiedzi są przechowywane wyłącznie w formie zanonimizowanej (bez ID użytkownika).\n\nJednocześnie chcemy:\n- umożliwić filtrowanie wyników po dziale/lokalizacji/roli,\n- zachować minimalny próg odpowiedzi (5 osób).\n\nModel:\n- mapowanie \"użytkownik → grupa\" dzieje się w momencie wysyłki zaproszenia,\n- do bazy odpowiedzi trafia tylko: group_id + odpowiedzi.\n\nDaj znać, czy to spełnia Wasze wymagania IT/bezpieczeństwa.\n\n[ENTITY_persName_120]\n\n--\n[ENTITY_persName_119]\nCTO | PulseCheck.app"
+  },
+  {
+    "from": "Dział IT <[ENTITY_EMAIL_102]>",
+    "to": [
+      "[ENTITY_persName_119] <[ENTITY_EMAIL_104]>"
+    ],
+    "date": "2025-03-15T10:05:00",
+    "CC": [
+      "[ENTITY_persName_122] <[ENTITY_EMAIL_103]>",
+      "Dział HR <[ENTITY_EMAIL_101]>"
+    ],
+    "topic": "PulseCheck – szczegóły anonimizacji technicznej",
+    "content": "Cześć,\nz naszej strony ważne jest jeszcze:\n\n- szyfrowanie bazy danych (at rest),\n- regularne testy bezpieczeństwa (pentesty raz w roku),\n- możliwość wygenerowania logu dostępu administratorów systemu.\n\nPoza tym model anonimizacji wygląda poprawnie.\n\nIT [ENTITY_geogName_6]"
+  }
+]

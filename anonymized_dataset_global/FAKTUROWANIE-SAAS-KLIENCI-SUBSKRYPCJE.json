@@ -1,0 +1,22 @@
+[
+  {
+    "from": "[ENTITY_persName_64] <[ENTITY_EMAIL_46]>",
+    "to": [
+      "[ENTITY_persName_19] <[ENTITY_EMAIL_12]>"
+    ],
+    "date": "2025-02-10T09:15:00",
+    "CC": [
+      "[ENTITY_orgName_46]"
+    ],
+    "topic": "Billstream – model subskrypcji i rozliczenia cykliczne",
+    "content": "Cześć [ENTITY_persName_17],\npotrzebujemy doprecyzować model subskrypcji:\n\n- typy planów:\n  - Miesięczny (MRC),\n  - Roczny (z góry),\n  - Roczny (miesięczne raty).\n\n- rozliczenia:\n  - naliczanie cykliczne wg daty startu subskrypcji,\n  - proporcjonalne naliczanie przy upgrade/downgrade w trakcie okresu.\n\nCzy macie jakieś specyficzne przypadki, które musimy uwzględnić (np. okresy testowe, rabaty lojalnościowe)?\n\n[ENTITY_persName_65]\n\n--\n[ENTITY_persName_64]\nProduct Manager | Billstream"
+  },
+  {
+    "from": "",
+    "to": [],
+    "date": "2025-02-10T09:58:00",
+    "CC": null,
+    "topic": "",
+    "content": ""
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "from": "IT Operations SZPILEX.ai <[ENTITY_EMAIL_64]>",
+    "to": [
+      "[ENTITY_EMAIL_9]"
+    ],
+    "date": "2025-04-13T18:05:00",
+    "CC": null,
+    "topic": "",
+    "content": "Cześć,\n\ninformujemy o planowanej przerwie technicznej:\n\nSystemy:\n- JIRA (projects: VOICEBOT, RAG-DOC-ALPHA, ML-[ENTITY_orgName_56]-PLATFORM, itd.),\n- Confluence (wszystkie space’y).\n\nTermin:\n- [ENTITY_date_1]-04-19 (sobota), [ENTITY_time_2] [ENTITY_time_3]–14:00 CET.\n\nCel:\n- upgrade do najnowszej wersji,\n- porządki w uprawnieniach i integracjach [ENTITY_orgName_55].\n\nW czasie okna serwisowego:\n- nie będzie możliwości:\n  - edycji / tworzenia ticketów,\n  - edycji stron w [ENTITY_placeName_6],\n- systemy mogą być chwilowo całkowicie niedostępne.\n\nProsimy o uwzględnienie tego w planowaniu sprintów i rolloutów na ten weekend.\n\nPozdrawiamy,\nIT [ENTITY_geogName_4]\nSZPILEX.ai"
+  }
+]

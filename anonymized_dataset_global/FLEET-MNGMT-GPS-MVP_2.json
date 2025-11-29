@@ -1,0 +1,14 @@
+[
+  {
+    "from": "[ENTITY_persName_70] <[ENTITY_EMAIL_51]>",
+    "to": [
+      "[ENTITY_persName_66] <[ENTITY_EMAIL_50]>"
+    ],
+    "date": "2025-03-05T10:45:00",
+    "CC": [
+      "[ENTITY_persName_68] <[ENTITY_EMAIL_49]>"
+    ],
+    "topic": "System floty – potwierdzenie zakresu MVP (telemetria i GPS)",
+    "content": "Cześć,\nz mojej strony ważne jest jeszcze:\n\n- oznaczenie pojazdów z ładunkami wrażliwymi (ADR, chłodnia),\n- możliwość podglądu prędkości na trasie w formie \"heatmapy\" (czy kierowca jechał zbyt szybko),\n- eksport danych z trasy do CSV (na potrzeby analiz i ewentualnych reklamacji).\n\n[ENTITY_persName_73]\n\n--\n[ENTITY_persName_70]\nFleet Coordinator | PolTransLog"
+  }
+]

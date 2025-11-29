@@ -1,0 +1,13 @@
+[
+  {
+    "from": "[ENTITY_persName_86] <[ENTITY_EMAIL_63]>",
+    "to": [
+      "[ENTITY_EMAIL_20]",
+      "[ENTITY_EMAIL_61]"
+    ],
+    "date": "2025-04-11T16:10:00",
+    "CC": null,
+    "topic": "",
+    "content": "Cześć,\n\nrusza kolejna edycja naszego firmowego “Klubu książki produktowo-tech”.\n\nKsiążka na Q2:\n- “Inspired” – [ENTITY_persName_168] (wersja PL/EN, zależnie co kto ma pod ręką).\n\nFormat:\n- spotkanie raz w miesiącu (Teams),\n- omawiamy 2–3 rozdziały,\n- patrzymy na nasze projekty ([ENTITY_orgName_65], voicebot, monitoring ML)\n  przez pryzmat tego, co autor pisze o discovery/delivery.\n\nPierwsze spotkanie:\n- [ENTITY_date_1]-04-30, [ENTITY_time_2] [ENTITY_time_7]–18:00.\n\nNie ma formalnych zapisów,\nale jeśli chcesz być na liście do zaproszeń w kalendarzu,\nodpisz “ja” na tego maila.\n\n[ENTITY_persName_85]"
+  }
+]

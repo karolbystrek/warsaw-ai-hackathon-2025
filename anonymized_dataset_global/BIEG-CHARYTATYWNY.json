@@ -1,0 +1,12 @@
+[
+  {
+    "from": "[ENTITY_orgName_19]10]>",
+    "to": [
+      "[ENTITY_EMAIL_9]"
+    ],
+    "date": "2025-04-06T13:40:00",
+    "CC": null,
+    "topic": "",
+    "content": "Cześć,\n\nzbieramy zapisy do firmowej drużyny na:\n\nBieg Charytatywny “IT Run for Kids”\nData: [ENTITY_date_1]-[ENTITY_date_2]-11 (niedziela)\nDystans: 5 km (bieg) + 5 km (marsz nordic walking)\nMiejsce: [ENTITY_placeName_2], okolice [ENTITY_orgName_18]\n\nCel:\n- wsparcie fundacji finansującej zajęcia z programowania dla dzieci z domów dziecka.\n\nSzczegóły:\n- opłatę startową pokrywa firma,\n- uczestnicy dostaną:\n  - koszulkę techniczną z logo SZPILEX.ai,\n  - pakiet startowy od organizatorów.\n\nZapisy:\n- do [ENTITY_date_1]-04-25,\n- formularz w intranecie → kafelek “IT Run for Kids”.\n\nZapraszamy zarówno biegaczy, jak i osoby, które po prostu chcą przejść dystans spacerem :)\n\n[ENTITY_orgName_17]SZPILEX.ai"
+  }
+]

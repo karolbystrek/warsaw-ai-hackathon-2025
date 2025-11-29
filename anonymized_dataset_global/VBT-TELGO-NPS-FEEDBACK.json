@@ -1,0 +1,23 @@
+[
+  {
+    "from": "Zespół CX TelGO <[ENTITY_EMAIL_21]>",
+    "to": [
+      "[ENTITY_persName_29] <[ENTITY_EMAIL_22]>"
+    ],
+    "date": "2025-04-15T08:37:00",
+    "CC": [
+      "[ENTITY_persName_30] <[ENTITY_EMAIL_23]>",
+      "[ENTITY_EMAIL_179]"
+    ],
+    "topic": "[ENTITY_orgName_161] – spadek [ENTITY_orgName_36] po wdrożeniu MVP",
+    "content": "Cześć [ENTITY_persName_56],\n\nmamy pierwsze dane po 2 tygodniach od rollout’u [ENTITY_persName_28] (flow TECH_ISSUE):\n\n- [ENTITY_orgName_36] (voicebot-only) = -12\n- [ENTITY_orgName_36] (grupa kontrolna – konsultanci) = +5\n\nDominujące komentarze z ankiet:\n- “za długo nic się nie dzieje po podaniu numeru usługi”,\n- “bot na siłę namawia do resetu routera”,\n- “zbyt techniczny język – nie rozumiem, co on do mnie mówi”.\n\nDodatkowe obserwacje:\n- ~40% klientów kończy rozmowę zaraz po pierwszej propozycji reboot’u,\n- w przypadku, gdy jest już otwarte zgłoszenie w statusie “IN_PROGRESS”,\n  - voicebot i tak często wchodzi w pełny flow diagnostyczny zamiast skróconej ścieżki.\n\nChcielibyśmy:\n1) uprościć komunikaty (uniknąć żargonu typu “CPE”, “parametry linii”),\n2) skrócić albo “wypełnić” ciszę w czasie oczekiwania na wynik lineTest FAST,\n3) dodać prostszy “escape hatch” do konsultanta po pierwszej odmowie restartu routera.\n\nDaj proszę znać:\n- co z tego możemy zrobić szybkim configiem/scriptingiem, a co wymaga większej zmiany po Waszej stronie.\n\nPozdrawiamy,\nCX TelGO"
+  },
+  {
+    "from": "",
+    "to": [],
+    "date": "2025-04-15T10:05:00",
+    "CC": null,
+    "topic": "",
+    "content": ""
+  }
+]

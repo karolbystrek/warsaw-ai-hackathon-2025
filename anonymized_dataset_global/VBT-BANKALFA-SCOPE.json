@@ -1,0 +1,87 @@
+[
+  {
+    "from": "[ENTITY_persName_189] <[ENTITY_EMAIL_161]>",
+    "to": [
+      "[ENTITY_persName_192] <[ENTITY_EMAIL_160]>"
+    ],
+    "date": "2025-04-03T09:05:00",
+    "CC": [
+      "[ENTITY_persName_194] <[ENTITY_EMAIL_162]>",
+      "[ENTITY_persName_206] <[ENTITY_EMAIL_167]>"
+    ],
+    "topic": "[ENTITY_persName_191] – propozycja rozszerzonego MVP (obsługa + sprzedaż)",
+    "content": "Cześć [ENTITY_persName_13],\nzgodnie z naszym ostatnim warsztatem przesyłam podsumowanie rozszerzonego MVP:\n\n1. Zakres intencji:\n   - obsługowe:\n     a) saldo rachunku,\n     b) historia transakcji (30/90 dni),\n     c) blokada karty,\n     d) reset hasła do bankowości internetowej;\n   - sprzedażowe:\n     e) wstępna oferta karty kredytowej,\n     f) oferta konsolidacji kredytów.\n\n2. Kanały:\n   - infolinia IVR,\n   - callback z formularza na stronie (oddzwonienie z włączonym voicebotem).\n\n3. Języki:\n   - [ENTITY_placeName_10] (obowiązkowo),\n   - EN (tylko scenariusze obsługowe, sprzedaż PL-only).\n\nSzacujemy, że przy takim zakresie MVP potrzebujemy ~14 tygodni od startu developmentu.\n\nDaj proszę znać, czy na tej podstawie możemy \"zamrażać\" zakres i wchodzić w szczegółową analizę, czy jeszcze coś zmieniamy.\n\nPozdrawiam,\n[ENTITY_persName_190]\n\n--\n[ENTITY_persName_189]\nProject Manager | SZPILEX.ai\nDział: Banking & Conversational AI\nTel.: +48 600 111 222"
+  },
+  {
+    "from": "[ENTITY_persName_192] <[ENTITY_EMAIL_160]>",
+    "to": [
+      "[ENTITY_persName_189] <[ENTITY_EMAIL_161]>"
+    ],
+    "date": "2025-04-03T11:18:00",
+    "CC": [
+      "[ENTITY_persName_194] <[ENTITY_EMAIL_162]>"
+    ],
+    "topic": "[ENTITY_persName_191] – propozycja rozszerzonego MVP (obsługa + sprzedaż)",
+    "content": "Cześć [ENTITY_persName_193],\nmusimy niestety wrzucić kubeł zimnej wody – po wczorajszym komitecie inwestycyjnym:\n\n- budżet na [ENTITY_date_1] został obcięty o ok. 30%,\n- [ENTITY_orgName_11] jasno powiedział, że część sprzedażowa może być \"nice to have\", ale nie w pierwszym rolloutcie.\n\nPropozycja z naszej strony:\n- na MVP zostawmy WYŁĄCZNIE scenariusze obsługowe (saldo, transakcje, blokada, reset hasła),\n- wątek sprzedażowy (karta kredytowa + konsolidacja) przesuwamy na \"Phase 2\".\n\nWiem, że to trochę rozlatuje pierwotny plan, ale realnie inaczej projekt może w ogóle nie przejść.\n\n[ENTITY_persName_13]\n\n--\n[ENTITY_persName_192]\nTribe Lead – Bankowość Detaliczna | [ENTITY_orgName_132]"
+  },
+  {
+    "from": "[ENTITY_persName_189] <[ENTITY_EMAIL_161]>",
+    "to": [
+      "[ENTITY_persName_192] <[ENTITY_EMAIL_160]>"
+    ],
+    "date": "2025-04-03T13:02:00",
+    "CC": [
+      "[ENTITY_persName_194] <[ENTITY_EMAIL_162]>",
+      "[ENTITY_persName_206] <[ENTITY_EMAIL_167]>"
+    ],
+    "topic": "[ENTITY_persName_191] – propozycja rozszerzonego MVP (obsługa + sprzedaż)",
+    "content": "Cześć [ENTITY_persName_13],\nrozumiem – takie życie projektów :)\n\nProponuję więc zmodyfikowany MVP:\n\n1. Zakres:\n   - zostawiamy 4 intencje obsługowe (saldo, historia, blokada, reset hasła),\n   - dokładamy JEDEN prosty scenariusz sprzedażowy: \"zostaw numer – oddzwonimy z ofertą karty kredytowej\" (bez pełnego scoringu po stronie voicebota).\n\n2. Czas:\n   - obsługa: 10 tygodni,\n   - prosty lead capture dla sprzedaży: +2 tygodnie (równolegle, więc łącznie ok. 12 tygodni).\n\n3. Budżet:\n   - po naszej stronie to redukuje koszt o ok. 25% względem pierwotnego planu.\n\nTaki kompromis daje Wam chociaż minimalny \"hook\" sprzedażowy w MVP, bez pełnego modułu sprzedaży.\n\n[ENTITY_persName_190]"
+  },
+  {
+    "from": "[ENTITY_persName_194] <[ENTITY_EMAIL_162]>",
+    "to": [
+      "[ENTITY_persName_189] <[ENTITY_EMAIL_161]>",
+      "[ENTITY_persName_192] <[ENTITY_EMAIL_160]>"
+    ],
+    "date": "2025-04-03T14:20:00",
+    "CC": null,
+    "topic": "[ENTITY_persName_191] – propozycja rozszerzonego MVP (obsługa + sprzedaż)",
+    "content": "Cześć,\nz mojej perspektywy (compliance):\n\n- pełne scenariusze sprzedażowe (kredyt, konsolidacja) oznaczają:\n  - KYC,\n  - archiwizację nagrań,\n  - dodatkowe zgody i klauzule.\n\nNatomiast:\n- prosty scenariusz \"zostaw numer, oddzwonimy\" to w zasadzie lead capture, co jest dużo prostsze w obsłudze prawnej.\n\nZ tego względu jestem bardziej po stronie propozycji [ENTITY_persName_207] (obsługa + bardzo prosty lejek sprzedażowy).\n\n[ENTITY_persName_77]\n\n--\n[ENTITY_persName_194]\n[ENTITY_orgName_135]"
+  },
+  {
+    "from": "",
+    "to": [],
+    "date": "2025-04-04T09:05:00",
+    "CC": null,
+    "topic": "",
+    "content": ""
+  },
+  {
+    "from": "[ENTITY_persName_192] <[ENTITY_EMAIL_160]>",
+    "to": [
+      "Marketing [ENTITY_orgName_145];; [ENTITY_persName_189] <[ENTITY_EMAIL_161]>"
+    ],
+    "date": "2025-04-04T10:12:00",
+    "CC": [
+      "[ENTITY_persName_194] <[ENTITY_EMAIL_162]>"
+    ],
+    "topic": "[ENTITY_persName_191] – koniecznie scenariusze cross-sell (!)",
+    "content": "Cześć,\ndoceniam Waszą perspektywę, ale:\n- [ENTITY_orgName_11] jasno obciął CAPEX na [ENTITY_date_1],\n- pełne scenariusze sprzedażowe to dodatkowe scope + ryzyko prawne.\n\nProponuję:\n- na MVP robimy TYLKO obsługę, ale zostawiamy w architekturze \"hook\" pod przyszły cross-sell,\n- w Q4 robimy osobny business case na moduł sprzedaży (wtedy już z danymi o przejętym ruchu z infolinii).\n\n[ENTITY_persName_190] – da się to tak zaprojektować, żeby w przyszłości dołożyć cross-sell bez przepisywania połowy systemu?\n\n[ENTITY_persName_13]"
+  },
+  {
+    "from": "",
+    "to": [],
+    "date": "2025-04-04T11:03:00",
+    "CC": null,
+    "topic": "",
+    "content": ""
+  },
+  {
+    "from": "",
+    "to": [],
+    "date": "2025-04-04T12:30:00",
+    "CC": null,
+    "topic": "",
+    "content": ""
+  }
+]

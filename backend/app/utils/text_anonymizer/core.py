@@ -1,29 +1,20 @@
 import re
 import spacy
-from typing import List, Dict, Tuple
+from typing import List, Dict, Tuple, Optional
 
-nlp = spacy.load("pl_core_news_lg") # changed from en_core_web_sm to pl_core_news_lg
+nlp = spacy.load("pl_core_news_lg")
 
 def recognize_entities(text: str) -> List[Dict]:
     """
     Identifies various types of entities in a given text using NER and regex for URLs.
-
-    Args:
-        text: The text to be processed.
-
-    Returns:
-        A list of dictionaries, where each dictionary represents an entity and contains the following keys:
-        - type: The type of entity (e.g., "PERSON", "ORGANIZATION", "LOCATION", "PHONE", "EMAIL", "URL", "PRODUCT").
-        - start: The starting index of the entity in the text.
-        - end: The ending index of the entity in the text.
-        - text: The original text of the entity.
     """
     doc = nlp(text)
     entities = []
 
     # NER-based entity recognition
     for ent in doc.ents:
-        if ent.label_ not in ["MONEY"]:
+        # Exclude MONEY and DATE entities from being picked up by NER
+        if ent.label_ not in ["MONEY", "DATE"]:
             entity = {
                 "type": ent.label_,
                 "start": ent.start_char,
@@ -55,41 +46,76 @@ def recognize_entities(text: str) -> List[Dict]:
 
     return entities
 
-def anonymize(text: str) -> Tuple[str, Dict[str, str]]:
+def anonymize(text: str, global_map: Optional[Dict[str, str]] = None) -> Tuple[str, Dict[str, str]]:
     """
-    Anonymizes the given text by replacing identified entities with placeholders.
-
+    Anonymizes the given text using a global mapping strategy.
+    
     Args:
         text: The text to be anonymized.
-
+        global_map: A dictionary mapping ORIGINAL entity text to PLACEHOLDER (reverse of typical map).
+                    e.g. {"Jan Kowalski": "[ENTITY_persName_1]"}
+                    If None, starts fresh.
+    
     Returns:
-        A tuple containing the anonymized text and the anonymization map.
+        A tuple containing:
+        1. The anonymized text.
+        2. The UPDATED global map (original -> placeholder).
     """
-    entities = recognize_entities(text)
-    anonymization_map = {}
+    if global_map is None:
+        global_map = {}
+        
+    # Create a reverse lookup for counting (placeholder prefix -> count)
+    # We need to know the next index for each entity type.
+    # e.g. "ENTITY_persName" -> 5
     entity_counters = {}
-    for entity in reversed(entities):  # Process entities from end to start
-        entity_type = entity['type']
-        if entity_type not in entity_counters:
-            entity_counters[entity_type] = 1
+    
+    # Initialize counters based on existing global_map
+    for original, placeholder in global_map.items():
+        # Extract type and index from placeholder: [ENTITY_TYPE_INDEX]
+        # Regex to parse [ENTITY_persName_123]
+        match = re.match(r"\[ENTITY_(.+)_\d+\]", placeholder)
+        if match:
+            e_type = match.group(1)
+            # Find the number at the end
+            num_match = re.search(r"_(\d+)\]$", placeholder)
+            if num_match:
+                idx = int(num_match.group(1))
+                if e_type not in entity_counters:
+                    entity_counters[e_type] = idx
+                else:
+                    entity_counters[e_type] = max(entity_counters[e_type], idx)
+
+    entities = recognize_entities(text)
+    
+    # We process entities from end to start to preserve indices during replacement
+    for entity in reversed(entities):
+        original_text = entity["text"]
+        entity_type = entity["type"]
+        
+        # Check if this specific text is already mapped
+        if original_text in global_map:
+            placeholder = global_map[original_text]
         else:
+            # New entity, increment counter
+            if entity_type not in entity_counters:
+                entity_counters[entity_type] = 0
+            
             entity_counters[entity_type] += 1
-        placeholder = f"[ENTITY_{entity_type}_{entity_counters[entity_type]}]"
-        anonymization_map[placeholder] = entity["text"]
+            new_index = entity_counters[entity_type]
+            
+            placeholder = f"[ENTITY_{entity_type}_{new_index}]"
+            global_map[original_text] = placeholder
+        
+        # Replace in text
         text = text[: entity["start"]] + placeholder + text[entity["end"] :]
-    return text, anonymization_map
+        
+    return text, global_map
 
 def deanonymize(anonymized_text: str, anonymization_map: Dict[str, str]) -> str:
     """
-    Restores the original text by replacing placeholders with their corresponding original entities.
-
-    Args:
-        anonymized_text: The anonymized text.
-        anonymization_map: A dictionary that maps placeholders to their corresponding original entities.
-
-    Returns:
-        The de-anonymized text.
+    Restores the original text.
+    anonymization_map here is expected to be Placeholder -> Original.
     """
-    for placeholder, original_text in anonymization_map.items():
-        anonymized_text = anonymized_text.replace(placeholder, original_text)
+    for original, placeholder in anonymization_map.items():
+        anonymized_text = anonymized_text.replace(placeholder, original)
     return anonymized_text

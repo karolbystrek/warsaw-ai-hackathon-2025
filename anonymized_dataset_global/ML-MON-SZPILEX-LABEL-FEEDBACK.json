@@ -1,0 +1,23 @@
+[
+  {
+    "from": "",
+    "to": [],
+    "date": "2025-04-05T10:40:00",
+    "CC": null,
+    "topic": "",
+    "content": ""
+  },
+  {
+    "from": "[ENTITY_persName_87] <[ENTITY_EMAIL_82]>",
+    "to": [
+      "[ENTITY_orgName_68] [ENTITY_orgName_67][ENTITY_EMAIL_61]>"
+    ],
+    "date": "2025-04-05T12:02:00",
+    "CC": [
+      "[ENTITY_EMAIL_60]",
+      "[ENTITY_EMAIL_84]"
+    ],
+    "topic": "Re: ML Monitoring – feedback od agentów jako etykiety",
+    "content": "Cześć,\n\nz mojego punktu widzenia to jest dokładnie brakujący element między “surowymi logami” a “jakością modelu”.\n\nPropozycja docelowa:\n\n1) RAW:\n   - feedback_events lądują w S3:\n     - s3://ml-monitoring-feedback/{model}/{yyyy}/{MM}/{dd}/events.parquet\n\n2) AGGREGATES:\n   - w ml_monitoring dodamy tabelę:\n     - model_feedback_daily(\n         model_name,\n         version,\n         date,\n         feedback_type,\n         count_events,\n         correction_rate,      -- np. % przypadków, gdzie intent został poprawiony\n         slice_key             -- kanał / kraj / segment\n       )\n\n3) Dashboard:\n   - w “Model Health” dorzucimy panel:\n     - “Agent feedback”:\n       - correction_rate,\n       - % “not helpful” dla [ENTITY_orgName_65].\n\n[ENTITY_placeName_9] możemy:\n- zacząć od logowania eventów w S3 + prosty job agregujący raz dziennie,\n- dopiero potem dobudować “ładny” dashboard.\n\nTo jest w mojej ocenie część ML Monitoring,\nbo bez tego będziemy wiecznie zgadywać jakość pośrednio z driftu i rozkładów predykcji.\n\n[ENTITY_persName_88]\n\n--\n[ENTITY_persName_87]\nProduct Manager – Data & ML | SZPILEX.ai"
+  }
+]

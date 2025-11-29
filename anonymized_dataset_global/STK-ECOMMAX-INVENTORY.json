@@ -1,0 +1,37 @@
+[
+  {
+    "from": "[ENTITY_persName_175] <[ENTITY_EMAIL_149]>",
+    "to": [
+      "[ENTITY_persName_178] <[ENTITY_EMAIL_148]>"
+    ],
+    "date": "2025-02-02T09:12:00",
+    "CC": [
+      "[ENTITY_EMAIL_147]"
+    ],
+    "topic": "StockPilot – rezerwacje stanów i backorder",
+    "content": "Cześć [ENTITY_persName_177],\npropozycja logiki:\n\n- zamówienie klienta:\n  - jeśli stan >= zamówiona ilość → rezerwujemy towar,\n  - jeśli stan < zamówiona ilość → blokujemy zamówienie (brak możliwości złożenia).\n\n- nie obsługujemy backorderów w MVP (dużo komplikacji logistycznych).\n\nDaje to prosty model, łatwy do wdrożenia w 6 tygodni.\n\n[ENTITY_persName_176]\n\n--\n[ENTITY_persName_175]\nProduct Owner | StockPilot.io"
+  },
+  {
+    "from": "[ENTITY_persName_178] <[ENTITY_EMAIL_148]>",
+    "to": [
+      "[ENTITY_persName_175] <[ENTITY_EMAIL_149]>"
+    ],
+    "date": "2025-02-02T10:00:00",
+    "CC": [
+      "[ENTITY_EMAIL_147]"
+    ],
+    "topic": "StockPilot – rezerwacje stanów i backorder",
+    "content": "Cześć,\nniestety to \"nie przejdzie\":\n\n- w modzie sezonowej:\n  - część towaru mamy \"w drodze\",\n  - chcemy przyjmować zamówienia nawet jeśli stan magazynowy = 0, ale jest potwierdzenie dostawy.\n\nCzyli:\n- backorder jest dla nas krytyczny.\n\n[ENTITY_persName_177]"
+  },
+  {
+    "from": "[ENTITY_persName_175] <[ENTITY_EMAIL_149]>",
+    "to": [
+      "[ENTITY_persName_178] <[ENTITY_EMAIL_148]>",
+      "[ENTITY_EMAIL_147]"
+    ],
+    "date": "2025-02-02T10:42:00",
+    "CC": null,
+    "topic": "StockPilot – rezerwacje stanów i backorder",
+    "content": "OK, to obracamy logikę:\n\n- wprowadzamy:\n  - stan magazynowy (on hand),\n  - stan w dostawie (inbound),\n  - próg \"ile możemy sprzedać na backorder\" per produkt.\n\nNowy model:\n- jeśli on hand >= ilość → standardowa rezerwacja,\n- jeśli on hand < ilość, ale on hand + inbound >= ilość → zamówienie przyjęte jako backorder, z komunikatem \"wysyłka po dacie X\",\n- jeśli on hand + inbound < ilość → zamówienie blokowane.\n\nNa MVP proponuję:\n- backorder tylko dla wybranych kategorii (np. buty, kurtki).\n\n[ENTITY_persName_176]"
+  }
+]

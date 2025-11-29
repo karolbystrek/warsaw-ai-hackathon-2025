@@ -1,0 +1,38 @@
+[
+  {
+    "from": "[ENTITY_persName_74] <[ENTITY_EMAIL_53]>",
+    "to": [
+      "[ENTITY_persName_68] <[ENTITY_EMAIL_49]>"
+    ],
+    "date": "2025-03-07T08:55:00",
+    "CC": [
+      "[ENTITY_orgName_49] <[ENTITY_EMAIL_52]>"
+    ],
+    "topic": "System floty – model przeglądów i alertów serwisowych",
+    "content": "Cześć [ENTITY_persName_71],\nmusimy doprecyzować model obsługi serwisu w systemie:\n\nPropozycja:\n- dla każdego pojazdu trzymamy:\n  - datę ostatniego przeglądu,\n  - przebieg przy ostatnim przeglądzie,\n  - typ przeglądu (okresowy, gwarancyjny, dodatkowy),\n- alerty:\n  - zbliżający się przegląd po czasie (np. 30 dni przed terminem),\n  - zbliżający się przegląd po przebiegu (np. 2000 km przed przebiegiem granicznym).\n\nDo tego:\n- rejestr zleceń serwisowych (co było zrobione, kiedy, w jakim warsztacie),\n- możliwość dołączania faktur/scanów (PDF).\n\nCzy taki model odpowiada Waszym procesom?\n\n[ENTITY_persName_75]\n\n--\n[ENTITY_persName_74]\nBusiness Analyst | FleetMind.io\nDział: Product & Delivery"
+  },
+  {
+    "from": "Dział Serwisu Floty <[ENTITY_EMAIL_52]>",
+    "to": [
+      "[ENTITY_persName_74] <[ENTITY_EMAIL_53]>"
+    ],
+    "date": "2025-03-07T09:40:00",
+    "CC": [
+      "[ENTITY_persName_68] <[ENTITY_EMAIL_49]>"
+    ],
+    "topic": "System floty – model przeglądów i alertów serwisowych",
+    "content": "Cześć,\nz perspektywy serwisu:\n\n- potrzebujemy jeszcze:\n  - klasyfikacji zleceń: opony, hamulce, silnik, blacharka itd.,\n  - informacji, czy zdarzenie wynikało z eksploatacji, czy z winy kierowcy (przydatne do polityki kosztów).\n\nAlerty:\n- fajnie, gdyby pojawiał się też alert przy \"dziwnych\" wzorcach – np. nagły skok zużycia paliwa (może wskazywać na nieszczelność / kradzież).\n\nSerwis Floty"
+  },
+  {
+    "from": "[ENTITY_persName_68] <[ENTITY_EMAIL_49]>",
+    "to": [
+      "[ENTITY_persName_74] <[ENTITY_EMAIL_53]>"
+    ],
+    "date": "2025-03-07T10:05:00",
+    "CC": [
+      "[ENTITY_orgName_49] <[ENTITY_EMAIL_52]>"
+    ],
+    "topic": "System floty – model przeglądów i alertów serwisowych",
+    "content": "Cześć,\nz mojej strony ważne jest jeszcze:\n\n- raport: \"które pojazdy generują najwyższe koszty serwisu\",\n- możliwość oznaczenia pojazdu jako \"kandydat do wymiany\" po przekroczeniu określonego progu kosztów.\n\nRyzyko: bez takiego widoku będziemy za późno wymieniać auta.\n\n[ENTITY_persName_36]"
+  }
+]

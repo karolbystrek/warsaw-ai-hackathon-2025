@@ -1,0 +1,36 @@
+[
+  {
+    "from": "[ENTITY_persName_102] <[ENTITY_EMAIL_83]>",
+    "to": [
+      "[ENTITY_persName_134] <[ENTITY_EMAIL_117]>"
+    ],
+    "date": "2025-05-05T09:12:00",
+    "CC": [
+      "[ENTITY_EMAIL_132]",
+      "[ENTITY_EMAIL_115]"
+    ],
+    "topic": "RAG Docs – rozjazd deklaracji sprzedaży ze scope’em MVP",
+    "content": "Cześć [ENTITY_persName_124],\n\nmamy małe “zamieszanie” po ostatnim [ENTITY_orgName_95] z dużym klientem [ENTITY_persName_158] (AcmeCorp).\n\nHandlowiec ([ENTITY_persName_13]) w prezentacji sprzedażowej pokazał slajd, na którym:\n- w roadmapie na Q3 znalazł się punkt:\n  - “[ENTITY_orgName_65] obejmuje: public docs + help center + ticket history + fragmenty logów”.\n\nProblem:\n- w naszych ustaleniach MVP + Etap 2:\n  - ticket history i logi są OUT (ze względu na PII / [ENTITY_orgName_94] / [ENTITY_orgName_87]),\n  - a [ENTITY_placeName_6] i tak jeszcze nie wyszło z pilota.\n\nKlient już się “zakochał” w wizji:\n- agent zadaje pytanie,\n- [ENTITY_orgName_65] widzi wszystko: dokumentację, tickety, logi,\n- “jeden asystent do wszystkiego”.\n\nZanim powiem [ENTITY_persName_157], że się zagalopował:\n- chciałbym wiedzieć, co jest REALNE:\n  - czy w ogóle bierzemy tickets/logs jako potencjalne źródła (np. w [ENTITY_date_9]),\n  - czy to jest dla Was “deal-breaker” z perspektywy architektury i security.\n\n[ENTITY_persName_8]\n\n--\n[ENTITY_persName_102]\nVP Product | AlphaCloud"
+  },
+  {
+    "from": "[ENTITY_persName_156] <[ENTITY_EMAIL_131]>",
+    "to": [
+      "[ENTITY_persName_102] <[ENTITY_EMAIL_83]>",
+      "[ENTITY_persName_134] <[ENTITY_EMAIL_117]>"
+    ],
+    "date": "2025-05-05T09:29:00",
+    "CC": [
+      "[ENTITY_EMAIL_132]"
+    ],
+    "topic": "Re: RAG Docs – rozjazd deklaracji sprzedaży ze scope’em MVP",
+    "content": "Cześć,\n\nod razu mea culpa z mojej strony – na slajdzie wpisałem:\n- “ticket history + fragmenty logów”,\nbazując na tym, że:\n- “docelowo” chcemy tam dojść, a nie, że to już jest przyklepane na Q3.\n\nKlient zrozumiał to raczej jako:\n- “coś, co się pojawi po MVP, jeszcze w tym roku”.\n\nNie chcę, żeby wyszło, że ich “naciągnęliśmy”,\nwięc jeśli powiecie, że to realnie dopiero 2026 albo wcale,\nto:\n- ja biorę na siebie wytłumaczenie, że:\n  - “security & privacy” są ważniejsze niż roadmapa.\n\n[ENTITY_persName_13]"
+  },
+  {
+    "from": "",
+    "to": [],
+    "date": "2025-05-05T10:02:00",
+    "CC": null,
+    "topic": "",
+    "content": ""
+  }
+]

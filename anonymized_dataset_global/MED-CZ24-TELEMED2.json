@@ -1,0 +1,26 @@
+[
+  {
+    "from": "dr [ENTITY_persName_98] <[ENTITY_EMAIL_76]>",
+    "to": [
+      "[ENTITY_persName_97] <[ENTITY_EMAIL_77]>"
+    ],
+    "date": "2025-02-14T09:30:00",
+    "CC": [
+      "[ENTITY_EMAIL_75]"
+    ],
+    "topic": "MediLine – zakres wizyt telemedycznych (MVP)",
+    "content": "Dzień dobry,\nco do typów wizyt – zgoda.\n\nNatomiast:\n- nie chcemy automatycznego wystawiania recept na bazie samych notatek,\n- lekarze i tak muszą to świadomie kliknąć.\n\nProszę:\n- zostawić generowanie e-recepty/e-skierowania jako akcję po stronie lekarza (przycisk),\n- dopiero wtedy dane trafiają do P1.\n\n[ENTITY_persName_98]"
+  },
+  {
+    "from": "[ENTITY_persName_97] <[ENTITY_EMAIL_77]>",
+    "to": [
+      "dr [ENTITY_persName_98] <[ENTITY_EMAIL_76]>"
+    ],
+    "date": "2025-02-14T10:05:00",
+    "CC": [
+      "[ENTITY_EMAIL_75]"
+    ],
+    "topic": "MediLine – zakres wizyt telemedycznych (MVP)",
+    "content": "Rozumiem, cofamy więc automatyzację o jeden krok:\n\n- system:\n  - podpowiada lekarzowi dane pacjenta i historię leków,\n  - proponuje szkic recepty na podstawie szablonu wizyty,\n- lekarz:\n  - musi ręcznie zatwierdzić wystawienie (lub poprawić).\n\nW praktyce:\n- wracamy do bardziej \"manualnego\" modelu,\n- ale nadal skracamy czas wypisywania dokumentów.\n\n[ENTITY_persName_73]"
+  }
+]

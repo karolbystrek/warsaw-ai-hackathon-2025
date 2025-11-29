@@ -1,0 +1,106 @@
+[
+  {
+    "from": "[ENTITY_persName_1] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_7] <[ENTITY_EMAIL_2]>"
+    ],
+    "date": "2025-02-17T09:10:00",
+    "CC": [
+      "[ENTITY_persName_6] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_EMAIL_4]"
+    ],
+    "topic": "[ENTITY_orgName_5] – automatyczny scoring kandydatów (propozycja zakresu)",
+    "content": "Cześć [ENTITY_persName_5],\nzgodnie z obietnicą – wstępna propozycja modułu automatycznego scoringu:\n\n- scoring 0–100 oparty o:\n  - dopasowanie kompetencji do oferty (na podstawie CV i słów kluczowych),\n  - doświadczenie w latach,\n  - znajomość języków,\n- ATS:\n  - sortuje kandydatów wg wyniku,\n  - sugeruje \"shortlistę\" dla rekrutera.\n\nZakładamy, że scoring jest tylko REKOMENDACJĄ, a ostateczna decyzja należy do rekrutera.\n\nDaj znać, czy to jest kierunek, który Wam odpowiada.\n\n[ENTITY_persName_2]\n\n--\n[ENTITY_persName_1]\nProduct Manager | SoftTalent.ai"
+  },
+  {
+    "from": "[ENTITY_persName_6] <[ENTITY_EMAIL_1]>",
+    "to": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_3]>"
+    ],
+    "date": "2025-02-17T10:02:00",
+    "CC": [
+      "[ENTITY_persName_7] <[ENTITY_EMAIL_2]>",
+      "[ENTITY_EMAIL_4]"
+    ],
+    "topic": "[ENTITY_orgName_5] – automatyczny scoring kandydatów (propozycja zakresu)",
+    "content": "Cześć,\nz HR-owego punktu widzenia:\n- super, że scoring nam pomaga, ale:\n  - boimy się \"czarnej skrzynki\",\n  - jest ryzyko nieuświadomionych [ENTITY_orgName_9] (wiek, płeć, uczelnia).\n\nChciałabym:\n- możliwość wyłączenia scoringu dla określonych rekrutacji (np. programy stażowe),\n- wgląd w to, które czynniki miały największy wpływ na wynik (taki \"explainability light\").\n\n[ENTITY_persName_10]\n\n--\n[ENTITY_persName_6]\nHR [ENTITY_orgName_7] HRcloud"
+  },
+  {
+    "from": "Dział Prawny HRcloud <[ENTITY_EMAIL_4]>",
+    "to": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_3]>",
+      "[ENTITY_persName_6] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_persName_7] <[ENTITY_EMAIL_2]>"
+    ],
+    "date": "2025-02-17T11:15:00",
+    "CC": null,
+    "topic": "[ENTITY_orgName_5] – automatyczny scoring kandydatów (propozycja zakresu)",
+    "content": "Dzień dobry,\nz perspektywy prawnej:\n\n- musimy bardzo uważać na:\n  - potencjalną dyskryminację algorytmiczną,\n  - obowiązek informowania kandydata o zautomatyzowanym profilowaniu (RODO).\n\nRekomendacja:\n- na start NIE wprowadzać automatycznego odrzucania kandydatów na podstawie scoringu,\n- scoring tylko jako wsparcie rekrutera,\n- [ENTITY_orgName_5] musi umożliwiać proces \"bez scoringu\" (np. pełna lista kandydatów w random order).\n\n[ENTITY_orgName_10]"
+  },
+  {
+    "from": "[ENTITY_persName_7] <[ENTITY_EMAIL_2]>",
+    "to": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_3]>"
+    ],
+    "date": "2025-02-17T12:05:00",
+    "CC": [
+      "[ENTITY_persName_6] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_EMAIL_4]"
+    ],
+    "topic": "[ENTITY_orgName_5] – automatyczny scoring kandydatów (propozycja zakresu)",
+    "content": "Cześć,\nbiorąc pod uwagę powyższe:\n\n- na MVP rezygnujemy z \"twardego\" scoringu 0–100,\n- zostawmy:\n  - tagi dopasowania (np. \"wysokie / średnie / niskie\"),\n  - filtry kompetencji,\n  - opcjonalne sortowanie wg dopasowania, które rekruter może włączyć albo nie.\n\nMówiąc wprost: odchodzimy od automatycznego rankingu, bardziej w stronę \"asystenta wyszukiwania\".\n\n[ENTITY_persName_8]\n\n--\n[ENTITY_persName_7]\nHead of Recruitment | HRcloud"
+  },
+  {
+    "from": "[ENTITY_persName_1] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_persName_7] <[ENTITY_EMAIL_2]>",
+      "[ENTITY_persName_6] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_EMAIL_4]"
+    ],
+    "date": "2025-02-17T13:20:00",
+    "CC": null,
+    "topic": "[ENTITY_orgName_5] – automatyczny scoring kandydatów (propozycja zakresu)",
+    "content": "Cześć,\nOK, przebudowuję założenia:\n\n- MVP:\n  - brak punktowego scoringu,\n  - w zamian \"match level\" (low/medium/high) z prostym wyjaśnieniem (np. \"spełnia 3/4 wymaganych technologii\"),\n  - filtry + sortowanie według match level.\n\n- później (Etap 2):\n  - możemy wrócić do tematu scoringu, jeśli zobaczycie, że to Wam faktycznie pomaga.\n\nCzyli de facto cofamy się do bardziej \"wyjaśnialnego\" rozwiązania.\n\n[ENTITY_persName_2]"
+  },
+  {
+    "from": "[ENTITY_orgName_11] HRcloud <[ENTITY_EMAIL_5]>",
+    "to": [
+      "[ENTITY_persName_7] <[ENTITY_EMAIL_2]>",
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_3]>"
+    ],
+    "date": "2025-02-20T09:40:00",
+    "CC": [
+      "[ENTITY_persName_6] <[ENTITY_EMAIL_1]>"
+    ],
+    "topic": "[ENTITY_orgName_5] – efektywność rekrutacji i automatyzacja",
+    "content": "Cześć,\npo ostatnim przeglądzie [ENTITY_orgName_12] rekrutacyjnych:\n- liczba otwartych ról rośnie,\n- time-to-hire nam się wydłuża.\n\nZastanawiam się, czy rezygnacja z pełnego scoringu nie jest pójściem za bardzo \"w bezpieczną stronę\".\nChciałbym, żeby:\n\n- chociaż część ról (np. masowe rekrutacje do call center) mogła korzystać z mocniejszej automatyzacji.\n\nCzy da się:\n- w wybranych procesach jednak włączyć \"twardszy\" scoring, ale z bardzo prostą logiką i pełną transparentnością?\n\n[ENTITY_orgName_11]"
+  },
+  {
+    "from": "[ENTITY_persName_1] <[ENTITY_EMAIL_3]>",
+    "to": [
+      "[ENTITY_orgName_11] HRcloud <[ENTITY_EMAIL_5]>",
+      "[ENTITY_persName_7] <[ENTITY_EMAIL_2]>"
+    ],
+    "date": "2025-02-20T10:30:00",
+    "CC": [
+      "[ENTITY_persName_6] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_EMAIL_4]"
+    ],
+    "topic": "[ENTITY_orgName_5] – efektywność rekrutacji i automatyzacja",
+    "content": "Cześć,\nproponuję kompromis:\n\n- dla ról \"masowych\" (call center, junior backoffice):\n  - scoring 0–100, ALE:\n    - oparty tylko o jasne kryteria (np. \"tak/nie\" dla wymagań),\n    - rekruter nadal widzi wszystkich kandydatów, scoring tylko zmienia kolejność listy.\n\n- dla ról \"unikatowych\":\n  - zostajemy przy match level (low/medium/high).\n\nDodatkowo:\n- w UI pokażemy, co wpływa na wynik (np. \"brak wymaganej technologii X\").\n\nTo jest trochę powrót do pierwotnego pomysłu, ale w wąskim zakresie, z większą transparentnością.\n\n[ENTITY_persName_2]"
+  },
+  {
+    "from": "[ENTITY_persName_7] <[ENTITY_EMAIL_2]>",
+    "to": [
+      "[ENTITY_persName_1] <[ENTITY_EMAIL_3]>",
+      "[ENTITY_orgName_11] HRcloud <[ENTITY_EMAIL_5]>"
+    ],
+    "date": "2025-02-20T11:15:00",
+    "CC": [
+      "[ENTITY_persName_6] <[ENTITY_EMAIL_1]>",
+      "[ENTITY_EMAIL_4]"
+    ],
+    "topic": "[ENTITY_orgName_5] – finalny zakres scoringu",
+    "content": "OK, ustalmy:\n\n- MVP:\n  - match level (low/medium/high) dla wszystkich ról,\n  - dodatkowo scoring 0–100 TYLKO dla ról masowych, z prostym, wyjaśnialnym algorytmem,\n- brak automatycznego odrzucania kandydatów,\n- pełna transparentność czynników scoringu w UI.\n\nCzyli:\n- koncept scoringu wraca częściowo (masówki),\n- dla reszty zostajemy przy \"bezpieczniejszym\" modelu.\n\nJeśli wszyscy są OK, możemy traktować to jako finalny zakres.\n\n[ENTITY_persName_8]"
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "from": "[ENTITY_persName_102] <[ENTITY_EMAIL_83]>",
+    "to": [
+      "[ENTITY_persName_87] <[ENTITY_EMAIL_82]>"
+    ],
+    "date": "2025-04-22T16:20:00",
+    "CC": [
+      "[ENTITY_EMAIL_61]",
+      "[ENTITY_EMAIL_60]"
+    ],
+    "topic": "ML Monitoring – widok dla zarządu (high-level)",
+    "content": "Cześć [ENTITY_persName_88],\n\npo ostatnim demo platformy ML Monitoring mam prośbę z poziomu zarządu AlphaCloud.\n\nObecnie:\n- widzimy sporo technicznych metryk ([ENTITY_orgName_63], rozkłady predykcji itp.),\n- ale brakuje jednego, “zarządowego” widoku, który:\n  - łączy “zdrowie” modeli z [ENTITY_orgName_12] biznesowymi.\n\nPotrzeby:\n- raz w tygodniu chcemy mieć:\n  - prostą tabelę “Model → Status → Wpływ na biznes”,\n  - np.:\n    - IntentClassifier-v4 → YELLOW → “spadek dokładności w kanale VOICE, wzrost średniego [ENTITY_orgName_62] o 12%”,\n    - ChurnPredictor-v3 → GREEN → “stabilny, brak istotnego driftu, churn_rate w normie”.\n\nCzy z perspektywy Waszego modelu danych:\n- bylibyście w stanie dodać do model_stats_daily:\n  - jeszcze jeden poziom agregacji, który łączy:\n    - traffic volume + model metrics + business_metric_value\n  - i z tego wyprowadzić “traffic-weighted Model Health score”?\n\nNie potrzebujemy od razu rozbudowanego narzędzia BI,\nbardziej prosty dashboard, który:\n- pokazuje trend tygodniowy,\n- sygnalizuje, gdzie model zaczyna “ciążyć” na [ENTITY_orgName_12].\n\nDaj znać, co jest realne w ramach obecnego MVP, a co byłoby już “Etapem 2”.\n\n[ENTITY_persName_8]\n\n--\n[ENTITY_persName_102]\nVP Product | AlphaCloud"
+  }
+]

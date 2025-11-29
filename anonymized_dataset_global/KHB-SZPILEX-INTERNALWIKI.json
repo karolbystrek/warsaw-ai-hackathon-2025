@@ -1,0 +1,36 @@
+[
+  {
+    "from": "[ENTITY_persName_91] <[ENTITY_EMAIL_69]>",
+    "to": [
+      "[ENTITY_EMAIL_68]"
+    ],
+    "date": "2025-03-06T09:00:00",
+    "CC": null,
+    "topic": "KnowledgeHub – struktura przestrzeni i uprawnienia (draft)",
+    "content": "Cześć,\npropozycja struktury:\n\n- przestrzenie:\n  - ENG,\n  - PRODUCT,\n  - SALES,\n  - CS,\n  - HR,\n  - FINANCE.\n\n- domyślne zasady:\n  - każdy ma dostęp \"read\" do wszystkich przestrzeni,\n  - edycja tylko w ramach własnego działu.\n\nChcemy ułatwić cross-funkcyjną współpracę, stąd szeroki dostęp.\n\n[ENTITY_persName_13]\n\n--\n[ENTITY_persName_91]\nInternal Tools Lead | SZPILEX.ai"
+  },
+  {
+    "from": "CFO SZPILEX.ai <[ENTITY_EMAIL_70]>",
+    "to": [
+      "[ENTITY_persName_91] <[ENTITY_EMAIL_69]>"
+    ],
+    "date": "2025-03-06T09:35:00",
+    "CC": [
+      "[ENTITY_EMAIL_68]"
+    ],
+    "topic": "KnowledgeHub – struktura przestrzeni i uprawnienia (draft)",
+    "content": "Cześć,\nogólnie kierunek mi się podoba, ale:\n\n- FINANCE:\n  - nie może być \"read for all\",\n  - część dokumentów (budżety, prognozy) jest wrażliwa.\n\nProponuję:\n- FINANCE:\n  - domyślnie tylko dla zespołu finansów + zarządu,\n  - reszta firmy widzi tylko kilka \"publicznych\" stron (np. polityka rozliczeń delegacji).\n\n[ENTITY_orgName_11]"
+  },
+  {
+    "from": "[ENTITY_persName_91] <[ENTITY_EMAIL_69]>",
+    "to": [
+      "CFO SZPILEX.ai <[ENTITY_EMAIL_70]>"
+    ],
+    "date": "2025-03-06T10:05:00",
+    "CC": [
+      "[ENTITY_EMAIL_68]"
+    ],
+    "topic": "KnowledgeHub – struktura przestrzeni i uprawnienia (draft)",
+    "content": "Zgoda, doprecyzowuję:\n\n- ENG/PRODUCT/SALES/CS/HR:\n  - \"read for all\" jak w pierwotnej propozycji,\n- FINANCE:\n  - dwie strefy:\n    - FINANCE-PUBLIC (polityki, instrukcje) – dostęp dla wszystkich,\n    - FINANCE-[ENTITY_orgName_59] (budżety, prognozy) – tylko finanse + zarząd.\n\nCzyli zawężamy \"pełną\" transparentność tylko tam, gdzie faktycznie nie ma ryzyka.\n\n[ENTITY_persName_13]"
+  }
+]

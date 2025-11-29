@@ -1,0 +1,30 @@
+[
+  {
+    "from": "[ENTITY_persName_159] <[ENTITY_EMAIL_134]>",
+    "to": [
+      "[ENTITY_EMAIL_133]"
+    ],
+    "date": "2025-02-08T09:25:00",
+    "CC": [
+      "[ENTITY_EMAIL_64]"
+    ],
+    "topic": "RAG Security – zakres i wersjonowanie polityk",
+    "content": "Cześć,\nbudujemy [ENTITY_orgName_65] dla działu bezpieczeństwa. Zakres na start:\n- polityka haseł,\n- polityka dostępu zdalnego,\n- procedury incydentów bezpieczeństwa,\n- standardy hardeningu systemów,\n- wytyczne dot. przetwarzania danych w chmurze.\n\nChcemy, żeby odpowiedzi [ENTITY_orgName_65] zawsze wskazywały:\n- wersję dokumentu,\n- datę obowiązywania,\n- status (draft/approved/deprecated).\n\nCzy są dokumenty, których nie powinniśmy indeksować (np. wewnętrzne raporty z incydentów)?\n\n[ENTITY_persName_49]\n\n--\n[ENTITY_persName_159]\nSecurity Product Owner | SZPILEX.ai\nDział: Cybersecurity"
+  },
+  {
+    "from": "",
+    "to": [],
+    "date": "2025-02-08T10:10:00",
+    "CC": null,
+    "topic": "",
+    "content": ""
+  },
+  {
+    "from": "",
+    "to": [],
+    "date": "2025-02-08T11:45:00",
+    "CC": null,
+    "topic": "",
+    "content": ""
+  }
+]

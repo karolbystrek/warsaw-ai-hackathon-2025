@@ -1,0 +1,25 @@
+[
+  {
+    "from": "[ENTITY_persName_52] <[ENTITY_EMAIL_37]>",
+    "to": [
+      "[ENTITY_persName_48] <[ENTITY_EMAIL_38]>"
+    ],
+    "date": "2025-02-06T09:32:00",
+    "CC": [
+      "[ENTITY_persName_51] <[ENTITY_EMAIL_36]>"
+    ],
+    "topic": "[ENTITY_orgName_38] – zakres monitoringu energii (wstępny)",
+    "content": "Cześć,\npo rozmowie z utrzymaniem ruchu:\n\n- 1 minuta to za rzadko przy naszych pikach (włączenie dużych pras),\n- potrzebujemy:\n  - 15-sekundowego próbkowania na linii A,\n  - 30-sekundowego na linii B/C.\n\nRyzyko: inaczej nie wyłapiemy krótkich \"strzałów\", przez które płacimy za wyższą moc zamówioną.\n\n[ENTITY_persName_53]\n\n--\n[ENTITY_persName_52]\n[ENTITY_orgName_39] MetalPro"
+  },
+  {
+    "from": "[ENTITY_persName_48] <[ENTITY_EMAIL_38]>",
+    "to": [
+      "[ENTITY_persName_52] <[ENTITY_EMAIL_37]>",
+      "[ENTITY_persName_51] <[ENTITY_EMAIL_36]>"
+    ],
+    "date": "2025-02-06T10:05:00",
+    "CC": null,
+    "topic": "[ENTITY_orgName_38] – zakres monitoringu energii (wstępny)",
+    "content": "OK, możemy zejść z interwałem, ale:\n\n- przy 15 sekundach na linii A:\n  - rośnie wolumen danych ~4x,\n  - potrzebujemy większego bucketingu w dashboardach (np. widok co 5 minut, szczegóły \"on demand\").\n\nProponuję kompromis:\n- MVP:\n  - zbieramy co 15 sek. (A) i 30 sek. (B/C),\n  - dashboard domyślnie pokazuje agregaty minutowe,\n- tryb \"analiza szczegółowa\":\n  - możliwość zejścia do 15 sek., ale tylko dla ostatnich 48 godzin, żeby nie zabijać performance.\n\n[ENTITY_persName_49]"
+  }
+]
