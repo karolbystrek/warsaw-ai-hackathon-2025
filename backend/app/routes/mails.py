@@ -16,6 +16,7 @@ from ..schemas.default import Post, LimitedResponse
 from ..schemas.email import Email, EmailMessageSchema
 from ..schemas.status import StatusSchema
 from ..utils.data_parser import parse_email_text
+from ..utils.mail_unfucker import deanonymize_mails
 from ..utils.task import process_emails
 from ..utils.text_anonymizer.core import anonymize
 
@@ -119,11 +120,13 @@ async def get_all_emails(
     count = await db.scalar(count_query)
     result = await db.execute(query)
     emails = result.scalars().all()
+    emails = [EmailMessageSchema.model_validate(email.to_dict()) for email in emails]
+    emails = await deanonymize_mails(db, emails)
     return LimitedResponse(
         offset=offset,
         limit=limit,
         total_count=count,
-        content=[*emails]
+        content=emails
     )
 
 
