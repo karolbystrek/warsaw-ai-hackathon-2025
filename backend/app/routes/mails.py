@@ -1,5 +1,5 @@
 from sqlalchemy.exc import IntegrityError
-
+import logging
 import redis
 from fastapi import APIRouter, Depends, Query, File, UploadFile, HTTPException
 from rq import Queue
@@ -26,6 +26,7 @@ router = APIRouter(
 redis_conn = Redis.from_url(settings.redis_url)
 
 queue = Queue("emails", connection=redis_conn)
+logger = logging.getLogger("m2k")
 
 
 @router.get(
@@ -38,10 +39,12 @@ async def get_email(
         email_id: int,
         db: AsyncSession = Depends(get_db)
 ):
+    logger.info(f"Fetching email with ID: {email_id}")
     email = await db.scalar(
         select(EmailMessage).where(EmailMessage.id == email_id & EmailMessage.processed)
     )
     if email is None:
+        logger.warning(f"Email with ID {email_id} not found")
         raise HTTPException(status_code=404, detail="Email not found")
     return email
 
@@ -58,6 +61,7 @@ async def get_emails_by_thread(
         limit: int = Query(default=1000, ge=0),
         db: AsyncSession = Depends(get_db)
 ):
+    logger.info(f"Fetching emails for thread ID: {thread_id}")
     count_query = select(func.count()).select_from(EmailMessage).where(EmailMessage.thread_id == thread_id)
     query = select(EmailMessage).where(EmailMessage.thread_id == thread_id & EmailMessage.processed).offset(offset).limit(limit)
     count = await db.scalar(count_query)
@@ -82,6 +86,7 @@ async def get_all_emails(
         limit: int = Query(default=1000, ge=0),
         db: AsyncSession = Depends(get_db)
 ):
+    logger.info("Fetching all emails")
     count_query = select(func.count()).select_from(EmailMessage).where(EmailMessage.processed)
     query = select(EmailMessage).where(EmailMessage.processed).offset(offset).limit(limit)
     count = await db.scalar(count_query)
@@ -109,6 +114,7 @@ async def upload_emails(
         files: list[UploadFile] = File(...),
         db: AsyncSession = Depends(get_db),
 ):
+    logger.info(f"Starting email upload. Received {len(files)} files.")
     saved_messages = []
     thread_ids = []
 
@@ -118,6 +124,7 @@ async def upload_emails(
 
         # parse_email_text zwraca listę Email (Pydantic)
         parsed_emails: list[Email] = parse_email_text(content)
+        logger.info(f"Parsed {len(parsed_emails)} emails from file: {file.filename}")
 
         thread = EmailThread()
         db.add(thread)
@@ -151,8 +158,11 @@ async def upload_emails(
 
         if email_ids:
             queue.enqueue(process_emails, email_ids)
+            logger.info(f"Enqueued {len(email_ids)} emails for processing.")
 
+        logger.info(f"Successfully saved {len(saved_messages)} emails.")
         return {"status": "ok", "inserted": len(saved_messages)}
     except IntegrityError as e:
+        logger.error(f"Database integrity error during email upload: {str(e)}")
         await db.rollback()
         raise ValueError(f"Database error: {str(e)}")
