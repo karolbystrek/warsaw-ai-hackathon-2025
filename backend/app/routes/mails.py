@@ -198,14 +198,7 @@ async def upload_emails(
         await db.flush()  # Flush żeby dostać ID
         
         # Teraz możemy pobrać ID po flush
-        await db.flush()  # Flush żeby dostać ID
-        
-        # Teraz możemy pobrać ID po flush
         email_ids = [email.id for email in saved_messages]
-        
-        await db.commit()  # Commit do bazy
-
-        # Enqueue AFTER commit, żeby worker miał dane
         
         await db.commit()  # Commit do bazy
 
