@@ -71,8 +71,8 @@ async def get_thread_all(
         query = query.where(EmailThread.__mapper__.c[search_by].ilike(search_term))
 
     elif search_by is not None:
-        count_query = count_query.where(EmailThread.__mapper__.c[search_by])
-        query = query.where(EmailThread.__mapper__.c[search_by])
+        count_query = count_query.where(EmailThread.__mapper__.c[search_by].isnot(None))
+        query = query.where(EmailThread.__mapper__.c[search_by].isnot(None))
 
     threads = await db.scalars(query)
     threads = threads.all()

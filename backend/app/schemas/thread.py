@@ -13,7 +13,7 @@ class ThreadMessageSchema(BaseModel):
     client_name: str | None = Field(None)
     category: str | None = Field(None)
     summary: str | None = Field(None)
-    decisions: list[dict[str, str]] = Field(examples=[[
+    decisions: list[dict[str, str]] | None = Field(None, examples=[[
       {
         "decision": "Opłata startowa jest pokrywana przez firmę.",
         "by": "Unknown",
