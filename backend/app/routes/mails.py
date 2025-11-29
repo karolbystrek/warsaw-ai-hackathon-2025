@@ -87,7 +87,7 @@ async def upload_emails(
         )).all()
 
         for email in emails:
-            queue.enqueue(process_email, email)
+            queue.enqueue(process_email, email.id)
 
         return {"status": "ok", "inserted": len(saved_messages)}
     except IntegrityError as e:
