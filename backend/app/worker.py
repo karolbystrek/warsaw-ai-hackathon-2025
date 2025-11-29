@@ -16,6 +16,9 @@ listen = ["emails"]
 conn = redis.from_url(settings.redis_url)
 
 if __name__ == "__main__":
+    from backend.app.logger import setup_logging
+    setup_logging()
+
     # Map queues to Redis connection
     queues = [Queue(name, connection=conn) for name in listen]
 

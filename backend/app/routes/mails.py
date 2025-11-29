@@ -1,4 +1,4 @@
-from sqlite3 import IntegrityError
+from sqlalchemy.exc import IntegrityError
 
 import redis
 from fastapi import APIRouter, Depends, Query, File, UploadFile
@@ -15,7 +15,7 @@ from ..models import EmailMessage, EmailThread
 from ..schemas.default import Post
 from ..schemas.email import Email
 from ..utils.data_parser import parse_email_text
-from ..utils.task import process_email
+from ..utils.task import process_emails
 
 router = APIRouter(
     prefix="/mails",
@@ -78,16 +78,14 @@ async def upload_emails(
             saved_messages.append(new_email)
 
     try:
-        await db.flush()
         db.add_all(saved_messages)
+        await db.flush()
+
+        email_ids = [email.id for email in saved_messages]
         await db.commit()
 
-        emails = (await db.scalars(
-            select(EmailMessage).where(EmailMessage.id.in_(thread_ids))
-        )).all()
-
-        for email in emails:
-            queue.enqueue(process_email, email.id)
+        if email_ids:
+            queue.enqueue(process_emails, email_ids)
 
         return {"status": "ok", "inserted": len(saved_messages)}
     except IntegrityError as e:

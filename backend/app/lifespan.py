@@ -8,8 +8,11 @@ from .database import sessionmanager
 logger = logging.getLogger('uvicorn.error')
 
 
+from .logger import setup_logging
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    setup_logging()
     await sessionmanager.init_db()
     if settings.debug:
         logger.critical("DEBUG MODE IS ON")
