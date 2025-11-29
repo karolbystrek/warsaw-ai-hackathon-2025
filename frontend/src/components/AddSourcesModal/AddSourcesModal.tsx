@@ -24,7 +24,7 @@ type AddSourcesModalProps = {
 
 const AddSourcesModal = ({ open, onClose }: AddSourcesModalProps) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const { uploadFiles, isUploading, uploadProgress, isSuccess, reset } = useUploadSources();
+  const { uploadFiles, isUploading, isSuccess, reset } = useUploadSources();
 
   // Auto-close when success
 
@@ -63,9 +63,10 @@ const AddSourcesModal = ({ open, onClose }: AddSourcesModalProps) => {
   };
 
   const handleClose = () => {
-    if (!isUploading) {
-      onClose();
+    if (isUploading) {
+      reset();
     }
+    onClose();
   };
 
   return (
@@ -88,7 +89,6 @@ const AddSourcesModal = ({ open, onClose }: AddSourcesModalProps) => {
         <IconButton 
           onClick={handleClose} 
           className="add-sources-close-button"
-          disabled={isUploading}
         >
           <CloseIcon />
         </IconButton>
