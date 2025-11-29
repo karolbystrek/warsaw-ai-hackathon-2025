@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Box, CssBaseline, ThemeProvider } from '@mui/material';
-import LeftPanel from './components/LeftPanel';
-import MainPanel from './components/MainPanel';
-import RightPanel from './components/RightPanel';
+import LeftPanel from './components/LeftPanel/LeftPanel';
+import MainPanel from './components/MainPanel/MainPanel';
+import RightPanel from './components/RightPanel/RightPanel';
 import { theme } from './theme';
 
 function App() {
@@ -26,16 +26,19 @@ function App() {
           gap: 2, // Gap between islands
         }}
       >
-        <LeftPanel isOpen={isLeftOpen} width={LEFT_PANEL_WIDTH} />
-        
-        <MainPanel 
-          isLeftOpen={isLeftOpen} 
-          isRightOpen={isRightOpen} 
-          onToggleLeft={() => setIsLeftOpen(!isLeftOpen)} 
-          onToggleRight={() => setIsRightOpen(!isRightOpen)} 
+        <LeftPanel 
+          isOpen={isLeftOpen} 
+          width={LEFT_PANEL_WIDTH} 
+          onToggle={() => setIsLeftOpen(!isLeftOpen)}
         />
         
-        <RightPanel isOpen={isRightOpen} width={RIGHT_PANEL_WIDTH} />
+        <MainPanel />
+        
+        <RightPanel 
+          isOpen={isRightOpen} 
+          width={RIGHT_PANEL_WIDTH} 
+          onToggle={() => setIsRightOpen(!isRightOpen)}
+        />
       </Box>
     </ThemeProvider>
   );

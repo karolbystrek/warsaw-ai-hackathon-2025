@@ -34,7 +34,6 @@ export const theme = createTheme({
       styleOverrides: {
         root: {
           backgroundImage: 'none',
-          border: 'none', // Ensure no borders by default
         },
         rounded: {
           borderRadius: 24, // Rounded corners for cards
