@@ -14,7 +14,6 @@ type UploadResponse = {
 };
 
 export const useUploadSources = () => {
-  const [uploadProgress, setUploadProgress] = useState(0);
   const [isPolling, setIsPolling] = useState(false);
   const pollInterval = useRef<ReturnType<typeof setInterval> | null>(null);
   const processingIds = useRef<number[]>([]);
@@ -34,9 +33,6 @@ export const useUploadSources = () => {
       const data: UploadStatus = await response.json();
       
       if (data.total_count > 0) {
-        const progress = Math.min(Math.round((data.processed / data.total_count) * 100), 100);
-        setUploadProgress(progress);
-        
         if (data.processed === data.total_count) {
           stopPolling();
         }
@@ -49,7 +45,6 @@ export const useUploadSources = () => {
   const startPolling = (ids: number[]) => {
     processingIds.current = ids;
     setIsPolling(true);
-    setUploadProgress(0);
     // Initial check
     checkStatus();
     // Start interval
@@ -102,12 +97,17 @@ export const useUploadSources = () => {
     },
   });
 
+  const reset = () => {
+    stopPolling();
+    mutation.reset();
+  };
+
   return {
     uploadFiles: mutation.mutate,
     isUploading: mutation.isPending || isPolling,
     isError: mutation.isError,
     error: mutation.error,
-    isSuccess: mutation.isSuccess && !isPolling && uploadProgress === 100,
-    uploadProgress,
+    isSuccess: mutation.isSuccess && !isPolling,
+    reset,
   };
 };

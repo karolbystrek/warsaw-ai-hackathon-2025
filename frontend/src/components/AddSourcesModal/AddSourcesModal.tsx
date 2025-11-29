@@ -7,7 +7,7 @@ import {
   Box, 
   Alert,
   Collapse,
-  LinearProgress
+  CircularProgress
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { useFileUpload } from '../../hooks/useFileUpload';
@@ -24,17 +24,20 @@ type AddSourcesModalProps = {
 
 const AddSourcesModal = ({ open, onClose }: AddSourcesModalProps) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const { uploadFiles, isUploading, uploadProgress, isSuccess } = useUploadSources();
+  const { uploadFiles, isUploading, uploadProgress, isSuccess, reset } = useUploadSources();
 
   // Auto-close when success
+
   useEffect(() => {
     if (isSuccess) {
       const timer = setTimeout(() => {
         onClose();
-      }, 1000); // Give user a moment to see 100%
+        // Reset state after closing
+        setTimeout(reset, 300);
+      }, 1000);
       return () => clearTimeout(timer);
     }
-  }, [isSuccess, onClose]);
+  }, [isSuccess, onClose, reset]);
 
   const handleUpload = (files: File[]) => {
     uploadFiles(files);
@@ -114,11 +117,11 @@ const AddSourcesModal = ({ open, onClose }: AddSourcesModalProps) => {
 
         {isUploading ? (
           <Box sx={{ width: '100%', mt: 4, mb: 4, textAlign: 'center' }}>
+            <CircularProgress size={40} sx={{ mb: 2 }} />
             <Typography variant="h6" gutterBottom>
-              Processing files... {uploadProgress}%
+              Processing files...
             </Typography>
-            <LinearProgress variant="determinate" value={uploadProgress} sx={{ height: 10, borderRadius: 5 }} />
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
+            <Typography variant="body2" color="text.secondary">
               Please wait while we process your documents.
             </Typography>
           </Box>
