@@ -68,7 +68,7 @@ async def ask_question(
                 }
                 for c in result.citations
             ],
-            threads=get_threads(db, [*result.thread_ids]),  # Lista unikalnych thread_ids z kontekstu
+            threads=await get_threads(db, [int(tid) for tid in result.thread_ids if tid.isdigit()]),  # Lista unikalnych thread_ids z kontekstu
             success=True
         )
         

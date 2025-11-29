@@ -90,11 +90,9 @@ export const useUploadSources = () => {
       return response.json() as Promise<UploadResponse>;
     },
     onSuccess: (data) => {
-      console.log('Upload success, starting polling for IDs:', data.email_ids);
       if (data.email_ids && data.email_ids.length > 0) {
         startPolling(data.email_ids);
       } else {
-        // Fallback if no IDs returned (shouldn't happen with new backend)
         startPolling([]); 
       }
     },
