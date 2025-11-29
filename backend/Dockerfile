@@ -34,6 +34,7 @@ RUN apt-get install pkg-config libxml2-dev libxmlsec1-dev libxmlsec1-openssl -y
 COPY ./backend/requirements.txt /code/backend/requirements.txt
 
 RUN pip install --no-cache-dir --upgrade -r /code/backend/requirements.txt
+RUN python -m spacy download pl_core_news_lg
 
 ENV CI_COMMIT_SHA=$CI_COMMIT_SHA
 ENV CI_COMMIT_SHORT_SHA=$CI_COMMIT_SHORT_SHA
