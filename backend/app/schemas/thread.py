@@ -21,8 +21,8 @@ class ThreadMessageSchema(BaseModel):
       }
     ]])
 
-    started_at: Optional[datetime] = Field(...)
-    last_message_at: Optional[datetime] = Field(...)
+    started_at: Optional[datetime] = Field(None)
+    last_message_at: Optional[datetime] = Field(None)
 
     class Config:
         from_attributes = True

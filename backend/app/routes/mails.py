@@ -3,7 +3,7 @@ import logging
 import redis
 from fastapi import APIRouter, Depends, Query, File, UploadFile, HTTPException
 from rq import Queue
-from sqlalchemy import select, func
+from sqlalchemy import select, func, and_
 from sqlalchemy.ext.asyncio import AsyncSession
 from starlette import status
 from redis import Redis
@@ -70,7 +70,7 @@ async def get_email(
 ):
     logger.info(f"Fetching email with ID: {email_id}")
     email = await db.scalar(
-        select(EmailMessage).where(EmailMessage.id == email_id & EmailMessage.processed)
+        select(EmailMessage).where(and_(EmailMessage.id == email_id, EmailMessage.processed))
     )
     if email is None:
         logger.warning(f"Email with ID {email_id} not found")
@@ -92,7 +92,7 @@ async def get_emails_by_thread(
 ):
     logger.info(f"Fetching emails for thread ID: {thread_id}")
     count_query = select(func.count()).select_from(EmailMessage).where(EmailMessage.thread_id == thread_id)
-    query = select(EmailMessage).where(EmailMessage.thread_id == thread_id & EmailMessage.processed).offset(offset).limit(limit)
+    query = select(EmailMessage).where(and_(EmailMessage.thread_id == thread_id, EmailMessage.processed)).offset(offset).limit(limit)
     count = await db.scalar(count_query)
     result = await db.execute(query)
     emails = result.scalars().all()

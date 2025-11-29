@@ -7,7 +7,7 @@ from sqlalchemy.exc import IntegrityError
 import redis
 from fastapi import APIRouter, Depends, Query, File, UploadFile, HTTPException
 from rq import Queue
-from sqlalchemy import select, func
+from sqlalchemy import select, func, and_
 from sqlalchemy.ext.asyncio import AsyncSession
 from starlette import status
 from redis import Redis
@@ -42,7 +42,7 @@ async def get_thread(
         db: AsyncSession = Depends(get_db)
 ):
     emails = await db.scalars(
-        select(EmailMessage).where(EmailMessage.thread_id == thread_id & EmailMessage.processed).order_by(EmailMessage.date)
+        select(EmailMessage).where(and_(EmailMessage.thread_id == thread_id, EmailMessage.processed)).order_by(EmailMessage.date)
     )
     return ThreadMessageSchema(
         thread_id=thread_id,

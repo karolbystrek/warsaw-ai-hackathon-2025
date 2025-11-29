@@ -26,9 +26,8 @@ from backend.app.database import Base
 
 
 class SearchBy(str, enum.Enum):
-    PROJECTS = "projects"
-    CLIENTS = "clients"
-    DEADLINE = "deadlines"
+    PROJECTS = "project_name"
+    CLIENTS = "client_name"
     SUMMARY = "summary"
     CATEGORY = "category"
 

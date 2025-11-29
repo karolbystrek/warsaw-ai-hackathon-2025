@@ -25,13 +25,13 @@ async def get_threads(
                                                                                            EmailMessage.date)
     )
     emails = emails.all()
-
-    unfucked_emails = await deanonymize_mails(db, emails)
+    unfucked_emails = emails
+    # unfucked_emails = await deanonymize_mails(db, emails)
 
     threads: list[ThreadMessageSchema] = []
     for thread_id, group in groupby(unfucked_emails, key=attrgetter("thread_id")):
         thread = thread_map.get(thread_id)
-        identifiers = thread.identifiers or {}
+        identifiers = thread.metadata_ or {}
 
         threads.append(
             ThreadMessageSchema(
