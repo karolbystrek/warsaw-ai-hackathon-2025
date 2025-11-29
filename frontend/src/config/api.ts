@@ -17,6 +17,7 @@ export const API_ENDPOINTS = {
 
   CHAT: {
     SEND_MESSAGE: `${API_BASE_URL}/chat`,
+    ASK: `${API_BASE_URL}/api/chat/ask`,
     // GET_HISTORY: (conversationId: string) => `${API_BASE_URL}/chat/${conversationId}/history`,
   },
 } as const;
