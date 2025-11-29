@@ -36,4 +36,16 @@ build/
 
 ### macOS ###
 .DS_Store
+
+### Python ###
+__pycache__/
+*.py[cod]
+*$py.class
 .venv/
+venv/
+ENV/
+env/
+*.egg-info/
+.coverage
+htmlcov/
+.pytest_cache/
