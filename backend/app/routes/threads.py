@@ -1,5 +1,6 @@
 from itertools import groupby
 from operator import attrgetter
+from typing import Optional
 
 from sqlalchemy.exc import IntegrityError
 
@@ -15,6 +16,7 @@ from rq import Queue
 from ..config import settings
 from ..database import get_db
 from ..models import EmailMessage, EmailThread
+from ..models.thread import SearchBy
 from ..schemas.default import Post, LimitedResponse
 from ..schemas.email import Email, EmailMessageSchema
 from ..schemas.thread import ThreadMessageSchema
@@ -51,18 +53,28 @@ async def get_thread(
     "",
     tags=[],
     response_model=LimitedResponse[ThreadMessageSchema],
-    summary="Get all threads",
+    summary="Get all threads with search",
 )
 async def get_thread_all(
+        # search_by: Optional[SearchBy] = Query(default=None),
+        search_term: str = Query(default=None),
         offset: int = Query(default=0, ge=0),
         limit: int = Query(default=1000, ge=0),
         db: AsyncSession = Depends(get_db)
 ):
     count_query = select(func.count()).select_from(EmailMessage).where(EmailMessage.processed)
+    query = select(EmailMessage).where(EmailMessage.processed).order_by(EmailMessage.thread_id, EmailMessage.date)
+
+    # if search_by is not None and search_term is not None:
+    #     count_query.where(EmailMessage.__mapper__.c[search_by].ilike(search_term))
+    #     query.where(EmailMessage.__mapper__.c[search_by].ilike(search_term))
+    #
+    # elif search_by is not None:
+    #     count_query.where(EmailMessage.__mapper__.c[search_by])
+    #     query.where(EmailMessage.__mapper__.c[search_by])
+
+    emails = await db.scalars(query)
     count = await db.scalar(count_query)
-    emails = await db.scalars(
-        select(EmailMessage).where(EmailMessage.processed).order_by(EmailMessage.thread_id, EmailMessage.date)
-    )
     emails = emails.all()
 
     threads: list[ThreadMessageSchema] = []
@@ -80,3 +92,15 @@ async def get_thread_all(
         total_count=count,
         content=threads
     )
+
+
+@router.get(
+    "",
+    tags=[],
+    response_model=list[str],
+    summary="Get all threads with search",
+)
+async def get_categories_all(
+        db: AsyncSession = Depends(get_db)
+):
+    ...

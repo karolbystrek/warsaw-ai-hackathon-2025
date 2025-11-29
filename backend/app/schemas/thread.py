@@ -9,6 +9,20 @@ from backend.app.schemas.email import EmailMessageSchema
 class ThreadMessageSchema(BaseModel):
     thread_id: int = Field(..., example=10)
     emails: list[EmailMessageSchema] = Field(...)
+    project_name: str | None = Field(None)
+    client_name: str | None = Field(None)
+    category: str | None = Field(None)
+    summary: str | None = Field(None)
+    decisions: dict[str, str] = Field(examples=[[
+      {
+        "decision": "Opłata startowa jest pokrywana przez firmę.",
+        "by": "Unknown",
+        "date": "2025-04-25"
+      }
+    ]])
+
+    started_at: Optional[datetime] = Field(...)
+    last_message_at: Optional[datetime] = Field(...)
 
     class Config:
         from_attributes = True
