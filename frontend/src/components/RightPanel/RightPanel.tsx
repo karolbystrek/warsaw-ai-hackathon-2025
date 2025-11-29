@@ -32,28 +32,27 @@ const RightPanel = ({ isOpen, width, onToggle, onResize }: RightPanelProps) => {
   return (
     <Paper
       elevation={0}
-      className={`right-panel-container ${!isOpen ? 'collapsed' : ''}`}
+      className={`right-panel-container right-panel-paper ${!isOpen ? 'collapsed' : ''}`}
       sx={{ 
         width: currentWidth,
-        position: 'relative',
       }}
     >
       {isOpen && <div className="resizer-handle-left" onMouseDown={handleMouseDown} />}
       
       {isOpen ? (
-        <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-          <Box className="right-panel-header" sx={{ justifyContent: 'space-between' }}>
+        <Box className="right-panel-content-container">
+          <Box className="right-panel-header right-panel-header-container">
             <Typography variant="h6">Studio</Typography>
             <IconButton onClick={onToggle} color="inherit">
               <Icon baseClassName="material-symbols-outlined">dock_to_right</Icon>
             </IconButton>
           </Box>
-          <Box sx={{ flex: 1 }}>
+          <Box className="right-panel-body">
             {/* Empty content as requested */}
           </Box>
         </Box>
       ) : (
-        <Box sx={{ display: 'flex', justifyContent: 'center', p: 2 }}>
+        <Box className="right-panel-collapsed-container">
           <IconButton onClick={onToggle} color="inherit">
             <Icon baseClassName="material-symbols-outlined">dock_to_right</Icon>
           </IconButton>

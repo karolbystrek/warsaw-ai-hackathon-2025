@@ -7,7 +7,7 @@ type LeftPanelHeaderProps = {
 
 const LeftPanelHeader = ({ isOpen, onToggle }: LeftPanelHeaderProps) => {
   return (
-    <Box className="left-panel-header" sx={{ justifyContent: isOpen ? 'space-between' : 'center', display: 'flex', alignItems: 'center' }}>
+    <Box className={`left-panel-header ${isOpen ? 'expanded' : 'collapsed'}`}>
       {isOpen && (
         <Typography variant="h6" className="left-panel-title">
           Sources

@@ -36,34 +36,22 @@ const LeftPanel = ({ isOpen, width, onToggle, onResize }: LeftPanelProps) => {
     <>
       <Paper
         elevation={0}
-        className={`left-panel-container ${!isOpen ? 'collapsed' : ''}`}
+        className={`left-panel-container left-panel-paper ${!isOpen ? 'collapsed' : ''}`}
         sx={{ 
           width: currentWidth,
-          position: 'relative',
         }}
       >
         <LeftPanelHeader isOpen={isOpen} onToggle={onToggle} />
         
         {isOpen ? (
           <>
-            <Box sx={{ p: 2 }}>
+            <Box className="left-panel-button-container">
               <Button
                 fullWidth
                 variant="outlined"
                 startIcon={<Icon baseClassName="material-symbols-outlined">add</Icon>}
                 onClick={() => setIsModalOpen(true)}
-                sx={{
-                  borderRadius: 28,
-                  textTransform: 'none',
-                  color: 'inherit',
-                  borderColor: 'rgba(255, 255, 255, 0.12)',
-                  justifyContent: 'center',
-                  py: 1,
-                  '&:hover': {
-                    borderColor: 'rgba(255, 255, 255, 0.3)',
-                    backgroundColor: 'rgba(255, 255, 255, 0.04)'
-                  }
-                }}
+                className="left-panel-add-button"
               >
                 Add sources
               </Button>
@@ -74,8 +62,8 @@ const LeftPanel = ({ isOpen, width, onToggle, onResize }: LeftPanelProps) => {
             <div className="resizer-handle-right" onMouseDown={handleMouseDown} />
           </>
         ) : (
-          <Box sx={{ mt: 1, display: 'flex', justifyContent: 'center' }}>
-            <IconButton size="small" onClick={() => setIsModalOpen(true)} sx={{ color: 'inherit' }}>
+          <Box className="left-panel-collapsed-button-container">
+            <IconButton size="small" onClick={() => setIsModalOpen(true)} className="left-panel-collapsed-icon-button">
               <Icon baseClassName="material-symbols-outlined">add_circle</Icon>
             </IconButton>
           </Box>

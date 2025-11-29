@@ -22,7 +22,7 @@ const MainPanel = () => {
       </Box>
 
       {/* Content Area */}
-      <Box className="main-panel-content" sx={{ p: 0, overflow: 'hidden' }}>
+      <Box className="main-panel-content main-panel-content-area">
         <ChatInterface />
       </Box>
     </Paper>

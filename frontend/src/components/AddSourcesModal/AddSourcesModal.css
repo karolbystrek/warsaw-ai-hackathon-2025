@@ -1,0 +1,50 @@
+.add-sources-modal-paper {
+  background-color: #1E1E1E !important;
+  color: white !important;
+  border-radius: 24px !important; /* 3 * 8px */
+  background-image: none !important;
+  max-width: 800px !important;
+}
+
+.add-sources-modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.7) !important;
+}
+
+.add-sources-header {
+  padding: 8px 16px 8px 24px; /* p: 1, pl: 3, pr: 2, pt: 2 -> 8px 16px 8px 24px roughly */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.add-sources-title {
+  font-weight: 500 !important;
+}
+
+.add-sources-close-button {
+  color: white !important;
+}
+
+.add-sources-content {
+  padding: 32px !important; /* p: 4 */
+}
+
+.add-sources-alert {
+  margin-bottom: 16px !important; /* mb: 2 */
+  background-color: rgba(211, 47, 47, 0.1) !important;
+  color: #ffcdd2 !important;
+}
+
+.add-sources-alert .MuiAlert-icon {
+  color: #ef5350 !important;
+}
+
+.add-sources-supported-types {
+  margin-top: 16px !important; /* mt: 2 */
+  color: #9AA0A6 !important;
+  text-align: center;
+}
+
+.add-sources-highlight {
+  color: #8AB4F8;
+}

@@ -11,6 +11,7 @@ import {
 import CloseIcon from '@mui/icons-material/Close';
 import { useFileUpload } from '../../hooks/useFileUpload';
 import FileUploadArea from './FileUploadArea';
+import './AddSourcesModal.css';
 
 const allowedExtensions = ['.txt'];
 
@@ -50,35 +51,27 @@ const AddSourcesModal = ({ open, onClose }: AddSourcesModalProps) => {
       maxWidth="md"
       fullWidth
       PaperProps={{
-        sx: {
-          bgcolor: '#1E1E1E', // Dark background matching the image
-          color: 'white',
-          borderRadius: 3,
-          backgroundImage: 'none',
-          maxWidth: '800px'
-        }
+        className: 'add-sources-modal-paper'
       }}
       BackdropProps={{
-        sx: {
-          backgroundColor: 'rgba(0, 0, 0, 0.7)', // Darkened background
-        }
+        className: 'add-sources-modal-backdrop'
       }}
     >
-      <Box sx={{ p: 1, display: 'flex', justifyContent: 'space-between', alignItems: 'center', pl: 3, pr: 2, pt: 2 }}>
-        <Typography variant="h5" component="div" sx={{ fontWeight: 500 }}>
+      <Box className="add-sources-header">
+        <Typography variant="h5" component="div" className="add-sources-title">
           Add sources
         </Typography>
-        <IconButton onClick={onClose} sx={{ color: 'white' }}>
+        <IconButton onClick={onClose} className="add-sources-close-button">
           <CloseIcon />
         </IconButton>
       </Box>
 
-      <DialogContent sx={{ p: 4 }}>
+      <DialogContent className="add-sources-content">
         <Collapse in={!!error}>
           <Alert 
             severity="error" 
             onClose={resetError}
-            sx={{ mb: 2, bgcolor: 'rgba(211, 47, 47, 0.1)', color: '#ffcdd2', '& .MuiAlert-icon': { color: '#ef5350' } }}
+            className="add-sources-alert"
           >
             {error}
           </Alert>
@@ -101,8 +94,8 @@ const AddSourcesModal = ({ open, onClose }: AddSourcesModalProps) => {
           onBrowseClick={onBrowseClick}
         />
 
-        <Typography variant="caption" display="block" sx={{ mt: 2, color: '#9AA0A6', textAlign: 'center' }}>
-          Supported file types: <Box component="span" sx={{ color: '#8AB4F8' }}>{allowedExtensions.join(', ')}</Box>
+        <Typography variant="caption" display="block" className="add-sources-supported-types">
+          Supported file types: <Box component="span" className="add-sources-highlight">{allowedExtensions.join(', ')}</Box>
         </Typography>
       </DialogContent>
     </Dialog>

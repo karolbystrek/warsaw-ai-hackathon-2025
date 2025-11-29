@@ -1,30 +1,21 @@
-import { useState } from 'react';
 import { Box, CssBaseline, ThemeProvider } from '@mui/material';
 import LeftPanel from './components/LeftPanel/LeftPanel';
 import MainPanel from './components/MainPanel/MainPanel';
 import RightPanel from './components/RightPanel/RightPanel';
 import { theme } from './theme';
-
-const MIN_PANEL_WIDTH = 200;
-const MAX_PANEL_WIDTH = 600;
+import { useLayout } from './hooks/useLayout';
 
 function App() {
-  const [isLeftOpen, setIsLeftOpen] = useState(true);
-  const [isRightOpen, setIsRightOpen] = useState(true);
-  const [leftPanelWidth, setLeftPanelWidth] = useState(280);
-  const [rightPanelWidth, setRightPanelWidth] = useState(360);
-
-  const handleLeftResize = (newWidth: number) => {
-    if (newWidth >= MIN_PANEL_WIDTH && newWidth <= MAX_PANEL_WIDTH) {
-      setLeftPanelWidth(newWidth);
-    }
-  };
-
-  const handleRightResize = (newWidth: number) => {
-    if (newWidth >= MIN_PANEL_WIDTH && newWidth <= MAX_PANEL_WIDTH) {
-      setRightPanelWidth(newWidth);
-    }
-  };
+  const {
+    isLeftOpen,
+    isRightOpen,
+    leftPanelWidth,
+    rightPanelWidth,
+    handleLeftResize,
+    handleRightResize,
+    toggleLeftPanel,
+    toggleRightPanel
+  } = useLayout();
 
   return (
     <ThemeProvider theme={theme}>
@@ -36,14 +27,14 @@ function App() {
           width: '100vw', 
           overflow: 'hidden',
           bgcolor: 'background.default',
-          p: 2, // Padding around the whole app to float the islands
-          gap: 2, // Gap between islands
+          p: 2,
+          gap: 2,
         }}
       >
         <LeftPanel 
           isOpen={isLeftOpen} 
           width={leftPanelWidth} 
-          onToggle={() => setIsLeftOpen(!isLeftOpen)}
+          onToggle={toggleLeftPanel}
           onResize={handleLeftResize}
         />
         
@@ -52,7 +43,7 @@ function App() {
         <RightPanel 
           isOpen={isRightOpen} 
           width={rightPanelWidth} 
-          onToggle={() => setIsRightOpen(!isRightOpen)}
+          onToggle={toggleRightPanel}
           onResize={handleRightResize}
         />
       </Box>

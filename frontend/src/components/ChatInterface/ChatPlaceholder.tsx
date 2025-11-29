@@ -11,7 +11,7 @@ const ChatPlaceholder = ({ onOpenModal }: ChatPlaceholderProps) => {
       <Box className="chat-placeholder-icon-container" onClick={onOpenModal}>
         <CloudUploadIcon className="chat-placeholder-icon" />
       </Box>
-      <Typography variant="h4" sx={{ fontWeight: 400, color: '#E3E3E3' }}>
+      <Typography variant="h4" className="chat-placeholder-text">
         Add sources to get started
       </Typography>
     </Box>

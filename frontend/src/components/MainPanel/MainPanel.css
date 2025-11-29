@@ -32,3 +32,8 @@
   align-items: center;
   justify-content: center;
 }
+
+.main-panel-content-area {
+  padding: 0 !important;
+  overflow: hidden !important;
+}
