@@ -1,9 +1,19 @@
 """Chat API endpoints - połączenie z frontendem"""
+from itertools import groupby
+from operator import attrgetter
+
 from fastapi import APIRouter, HTTPException, Depends
 from typing import Union
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from ..database import get_db
+from ..models import EmailMessage
 from ..schemas.chat import ChatRequest, ChatResponse, ChatErrorResponse, ThreadResponse
+from ..schemas.email import EmailMessageSchema
+from ..schemas.thread import ThreadMessageSchema
 from ..services.rag_service import RAGService
 from ..database import get_db
 
@@ -23,7 +33,8 @@ def get_rag_service(db: AsyncSession = Depends(get_db)) -> RAGService:
 )
 async def ask_question(
     request: ChatRequest,
-    rag_service: RAGService = Depends(get_rag_service)
+    rag_service: RAGService = Depends(get_rag_service),
+    db: AsyncSession = Depends(get_db)
 ):
     """
     Główny endpoint dla chatu.
@@ -43,6 +54,20 @@ async def ask_question(
                 success=False,
                 error="Nie znaleziono odpowiedzi. Spróbuj przeformułować pytanie."
             )
+
+        emails = await db.scalars(
+            select(EmailMessage).where(EmailMessage.thread_id.in_(result.thread_ids)).order_by(EmailMessage.thread_id, EmailMessage.date)
+        )
+        emails = emails.all()
+
+        threads: list[ThreadMessageSchema] = []
+        for thread_id, group in groupby(emails, key=attrgetter("thread_id")):
+            threads.append(
+                ThreadMessageSchema(
+                    thread_id=thread_id,
+                    emails=[EmailMessageSchema.from_orm(e) for e in group]
+                )
+            )
         
         # Przekształć RAGResponse na ChatResponse
         return ChatResponse(
@@ -56,7 +81,7 @@ async def ask_question(
                 }
                 for c in result.citations
             ],
-            thread_ids=result.thread_ids,  # Lista unikalnych thread_ids z kontekstu
+            threads=threads,  # Lista unikalnych thread_ids z kontekstu
             success=True
         )
         

@@ -61,7 +61,7 @@ async def get_thread_all(
     count_query = select(func.count()).select_from(EmailMessage).where(EmailMessage.processed)
     count = await db.scalar(count_query)
     emails = await db.scalars(
-        select(EmailMessage).where(EmailMessage.processed).order_by(Email.thread_id, EmailMessage.date)
+        select(EmailMessage).where(EmailMessage.processed).order_by(EmailMessage.thread_id, EmailMessage.date)
     )
     emails = emails.all()
 

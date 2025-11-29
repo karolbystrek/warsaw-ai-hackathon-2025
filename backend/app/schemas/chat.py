@@ -2,6 +2,8 @@
 from typing import List, Optional
 from pydantic import BaseModel, Field
 
+from backend.app.schemas.thread import ThreadMessageSchema
+
 
 class ChatRequest(BaseModel):
     """Request do endpointa /api/chat/ask"""
@@ -20,7 +22,7 @@ class ChatResponse(BaseModel):
     """Response z endpointa /api/chat/ask"""
     answer: str = Field(..., description="Odpowiedź asystenta")
     citations: List[Citation] = Field(default_factory=list, description="Lista cytatów")
-    thread_ids: List[str] = Field(default_factory=list, description="Lista unikalnych ID wątków z kontekstu")
+    threads: list[ThreadMessageSchema] = Field(description="Lista unikalnych wątków")
     success: bool = Field(True, description="Czy operacja się powiodła")
 
 
