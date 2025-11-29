@@ -19,6 +19,7 @@ from ..utils.data_parser import parse_email_text
 from ..utils.mail_unfucker import deanonymize_mails
 from ..utils.task import process_emails
 from ..utils.text_anonymizer.core import anonymize
+from ..utils.text_anonymizer.core import anonymize
 
 router = APIRouter(
     prefix="/mails",
@@ -164,7 +165,15 @@ async def upload_emails(
         thread_ids.append(thread.id)
 
         # Zapisz ORYGINALNE emaile do bazy (przed anonimizacją)
+        # Zapisz ORYGINALNE emaile do bazy (przed anonimizacją)
         for email in parsed_emails:
+            # Konwertuj listy to/cc na stringi
+            to_list = email.to if isinstance(email.to, list) else ([email.to] if email.to else [])
+            to_val = ", ".join(to_list)
+            
+            cc_list = email.cc if isinstance(email.cc, list) else ([email.cc] if email.cc else [])
+            cc_val = ", ".join(cc_list)
+            
             # Konwertuj listy to/cc na stringi
             to_list = email.to if isinstance(email.to, list) else ([email.to] if email.to else [])
             to_val = ", ".join(to_list)
@@ -177,7 +186,13 @@ async def upload_emails(
                 from_address=email.from_ or "",
                 to_address=to_val,
                 cc_addresses=cc_val,
+                from_address=email.from_ or "",
+                to_address=to_val,
+                cc_addresses=cc_val,
                 date=email.date,
+                topic=email.topic or "",
+                content=email.content or "",
+                processed=False  # Oznacz jako nieprzetworzone
                 topic=email.topic or "",
                 content=email.content or "",
                 processed=False  # Oznacz jako nieprzetworzone
@@ -189,7 +204,14 @@ async def upload_emails(
         await db.flush()  # Flush żeby dostać ID
         
         # Teraz możemy pobrać ID po flush
+        await db.flush()  # Flush żeby dostać ID
+        
+        # Teraz możemy pobrać ID po flush
         email_ids = [email.id for email in saved_messages]
+        
+        await db.commit()  # Commit do bazy
+
+        # Enqueue AFTER commit, żeby worker miał dane
         
         await db.commit()  # Commit do bazy
 
@@ -204,4 +226,7 @@ async def upload_emails(
         logger.error(f"Database integrity error during email upload: {str(e)}")
         await db.rollback()
         raise ValueError(f"Database error: {str(e)}")
+    except Exception as e:
+        await db.rollback()
+        raise HTTPException(status_code=500, detail=f"Upload error: {str(e)}")
 
