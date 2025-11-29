@@ -39,5 +39,3 @@ class EmailMessage(Base):
     date: Mapped[datetime] = mapped_column(DateTime, nullable=False)
     topic: Mapped[Optional[str]] = mapped_column(String(500))
     content: Mapped[Optional[str]] = mapped_column(Text)
-
-    identifiers: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
