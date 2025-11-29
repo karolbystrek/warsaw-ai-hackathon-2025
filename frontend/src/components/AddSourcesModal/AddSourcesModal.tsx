@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useEffect } from 'react';
 import { 
   Dialog, 
   DialogContent, 
@@ -7,8 +7,7 @@ import {
   Box, 
   Alert,
   Collapse,
-  CircularProgress,
-  Backdrop
+  LinearProgress
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { useFileUpload } from '../../hooks/useFileUpload';
@@ -25,10 +24,19 @@ type AddSourcesModalProps = {
 
 const AddSourcesModal = ({ open, onClose }: AddSourcesModalProps) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const { uploadFiles, isUploading } = useUploadSources();
+  const { uploadFiles, isUploading, uploadProgress, isSuccess } = useUploadSources();
+
+  // Auto-close when success
+  useEffect(() => {
+    if (isSuccess) {
+      const timer = setTimeout(() => {
+        onClose();
+      }, 1000); // Give user a moment to see 100%
+      return () => clearTimeout(timer);
+    }
+  }, [isSuccess, onClose]);
 
   const handleUpload = (files: File[]) => {
-    console.log('Uploading files:', files.map(f => f.name));
     uploadFiles(files);
   };
 
@@ -84,18 +92,6 @@ const AddSourcesModal = ({ open, onClose }: AddSourcesModalProps) => {
       </Box>
 
       <DialogContent className="add-sources-content" sx={{ position: 'relative' }}>
-        <Backdrop
-          sx={{ 
-            color: '#fff', 
-            zIndex: (theme) => theme.zIndex.drawer + 1,
-            position: 'absolute',
-            borderRadius: 1
-          }}
-          open={isUploading}
-        >
-          <CircularProgress color="inherit" />
-        </Backdrop>
-
         <Collapse in={!!error}>
           <Alert 
             severity="error" 
@@ -116,17 +112,31 @@ const AddSourcesModal = ({ open, onClose }: AddSourcesModalProps) => {
           disabled={isUploading}
         />
 
-        <FileUploadArea
-          isDragging={isDragging}
-          handleDragOver={handleDragOver}
-          handleDragLeave={handleDragLeave}
-          handleDrop={handleDrop}
-          onBrowseClick={onBrowseClick}
-        />
+        {isUploading ? (
+          <Box sx={{ width: '100%', mt: 4, mb: 4, textAlign: 'center' }}>
+            <Typography variant="h6" gutterBottom>
+              Processing files... {uploadProgress}%
+            </Typography>
+            <LinearProgress variant="determinate" value={uploadProgress} sx={{ height: 10, borderRadius: 5 }} />
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
+              Please wait while we process your documents.
+            </Typography>
+          </Box>
+        ) : (
+          <FileUploadArea
+            isDragging={isDragging}
+            handleDragOver={handleDragOver}
+            handleDragLeave={handleDragLeave}
+            handleDrop={handleDrop}
+            onBrowseClick={onBrowseClick}
+          />
+        )}
 
-        <Typography variant="caption" display="block" className="add-sources-supported-types">
-          Supported file types: <Box component="span" className="add-sources-highlight">{allowedExtensions.join(', ')}</Box>
-        </Typography>
+        {!isUploading && (
+          <Typography variant="caption" display="block" className="add-sources-supported-types">
+            Supported file types: <Box component="span" className="add-sources-highlight">{allowedExtensions.join(', ')}</Box>
+          </Typography>
+        )}
       </DialogContent>
     </Dialog>
   );

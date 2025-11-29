@@ -5,7 +5,7 @@ export const API_ENDPOINTS = {
   
   MAIL: {
     UPLOAD: `${API_BASE_URL}/mails`,
-    UPLOAD_STATUS: `${API_BASE_URL}/mails/upload-status`,
+    UPLOAD_STATUS: `${API_BASE_URL}/mails/status`,
     GET_BY_ID: (id: string) => `${API_BASE_URL}/mails/${id}`,
     GET_BY_THREAD_ID: (threadId: string) => `${API_BASE_URL}/mails/thread/${threadId}`,
     GET_ALL: `${API_BASE_URL}/mails`,

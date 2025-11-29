@@ -32,6 +32,31 @@ logger = logging.getLogger("m2k")
 
 
 @router.get(
+    "/status",
+    tags=[],
+    response_model=StatusSchema,
+    summary="Get status",
+)
+async def get_status(
+        ids: list[int] = Query(default=None),
+        db: AsyncSession = Depends(get_db)
+):
+    count_query = select(func.count()).select_from(EmailMessage)
+    query = select(func.count()).select_from(EmailMessage).where(EmailMessage.processed)
+    
+    if ids:
+        count_query = count_query.where(EmailMessage.id.in_(ids))
+        query = query.where(EmailMessage.id.in_(ids))
+        
+    count = await db.scalar(count_query)
+    processed = await db.scalar(query)
+    return StatusSchema(
+        processed=processed,
+        total_count=count
+    )
+
+
+@router.get(
     "/{email_id}",
     tags=[],
     response_model=EmailMessageSchema,
@@ -171,27 +196,9 @@ async def upload_emails(
             logger.info(f"Enqueued {len(email_ids)} emails for processing.")
 
         logger.info(f"Successfully saved {len(saved_messages)} emails.")
-        return {"status": "ok", "inserted": len(saved_messages)}
+        return {"status": "ok", "inserted": len(saved_messages), "email_ids": email_ids}
     except IntegrityError as e:
         logger.error(f"Database integrity error during email upload: {str(e)}")
         await db.rollback()
         raise ValueError(f"Database error: {str(e)}")
 
-
-@router.get(
-    "status",
-    tags=[],
-    response_model=StatusSchema,
-    summary="Get status",
-)
-async def get_status(
-        db: AsyncSession = Depends(get_db)
-):
-    count_query = select(func.count()).select_from(EmailMessage)
-    query = select(func.count()).select_from(EmailMessage).where(EmailMessage.processed)
-    count = await db.scalar(count_query)
-    processed = await db.scalar(query)
-    return StatusSchema(
-        processed=processed,
-        total_count=count
-    )
