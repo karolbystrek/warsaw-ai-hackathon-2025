@@ -1,0 +1,26 @@
+import type { EmailMessage } from './chat';
+
+export type ThreadDecision = {
+  decision: string;
+  by: string;
+  date: string;
+};
+
+export type Thread = {
+  thread_id: number;
+  emails: EmailMessage[];
+  project_name: string | null;
+  client_name: string | null;
+  category: string | null;
+  summary: string | null;
+  decisions: ThreadDecision[];
+  started_at: string | null;
+  last_message_at: string | null;
+};
+
+export type LimitedResponse<T> = {
+  offset: number;
+  limit: number;
+  total_count: number;
+  content: T[];
+};
