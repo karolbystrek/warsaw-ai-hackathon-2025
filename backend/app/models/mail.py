@@ -39,3 +39,5 @@ class EmailMessage(Base):
     date: Mapped[datetime] = mapped_column(DateTime, nullable=False)
     topic: Mapped[Optional[str]] = mapped_column(String(500))
     content: Mapped[Optional[str]] = mapped_column(Text)
+
+    processed: Mapped[bool] = mapped_column(default=False)
