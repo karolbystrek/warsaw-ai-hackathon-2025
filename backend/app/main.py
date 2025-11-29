@@ -5,6 +5,8 @@ from fastapi.openapi.docs import get_swagger_ui_html
 from starlette.responses import RedirectResponse, HTMLResponse
 from starlette.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
+import redis.asyncio as redis
+from rq import Worker, Queue
 
 from .config import settings
 from .lifespan import lifespan
@@ -26,3 +28,14 @@ app.add_middleware(
 async def root():
     response = RedirectResponse(url="/docs.html")
     return response
+
+listen = ["emails"]
+
+conn = redis.from_url(settings.redis_url)
+
+if __name__ == "__main__":
+    # Map queues to Redis connection
+    queues = [Queue(name, connection=conn) for name in listen]
+
+    worker = Worker(queues)
+    worker.work()

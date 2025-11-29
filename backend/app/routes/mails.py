@@ -1,4 +1,6 @@
+import redis
 from fastapi import APIRouter, Depends, Query, File, UploadFile
+from rq import Queue
 from sqlalchemy.ext.asyncio import AsyncSession
 from starlette import status
 
@@ -7,6 +9,7 @@ from ..models import EmailMessage
 from ..schemas.default import Post
 from ..schemas.email import Email
 from ..utils.data_parser import parse_email_text
+from ..utils.task import process_email
 
 router = APIRouter(
     prefix="/mails",
@@ -14,7 +17,7 @@ router = APIRouter(
     responses={},
 )
 
-
+redis_conn = redis.from_url("redis://127.0.0.1:6379")
 queue = Queue("emails", connection=redis_conn)
 
 @router.post(
@@ -59,6 +62,8 @@ async def upload_emails(
 
             db.add(new_email)
             saved_messages.append(new_email)
+
+            queue.enqueue(process_email, email)
 
     await db.commit()
 
