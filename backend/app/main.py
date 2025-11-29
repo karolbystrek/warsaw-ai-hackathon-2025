@@ -28,5 +28,3 @@ app.add_middleware(
 async def root():
     response = RedirectResponse(url="/docs.html")
     return response
-
-
