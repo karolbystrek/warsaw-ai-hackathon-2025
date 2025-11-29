@@ -4,6 +4,10 @@ import MainPanel from './components/MainPanel/MainPanel';
 import RightPanel from './components/RightPanel/RightPanel';
 import { theme } from './theme';
 import { useLayout } from './hooks/useLayout';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import './App.css';
+
+const queryClient = new QueryClient();
 
 function App() {
   const {
@@ -18,19 +22,10 @@ function App() {
   } = useLayout();
 
   return (
-    <ThemeProvider theme={theme}>
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider theme={theme}>
       <CssBaseline />
-      <Box 
-        sx={{ 
-          display: 'flex', 
-          height: '100vh', 
-          width: '100vw', 
-          overflow: 'hidden',
-          bgcolor: 'background.default',
-          p: 2,
-          gap: 2,
-        }}
-      >
+      <Box className="app">
         <LeftPanel 
           isOpen={isLeftOpen} 
           width={leftPanelWidth} 
@@ -48,6 +43,7 @@ function App() {
         />
       </Box>
     </ThemeProvider>
+    </QueryClientProvider>
   );
 }
 

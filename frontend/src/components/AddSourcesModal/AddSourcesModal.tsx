@@ -6,10 +6,13 @@ import {
   Typography, 
   Box, 
   Alert,
-  Collapse
+  Collapse,
+  CircularProgress,
+  Backdrop
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { useFileUpload } from '../../hooks/useFileUpload';
+import { useUploadSources } from '../../hooks/useUploadSources';
 import FileUploadArea from './FileUploadArea';
 import './AddSourcesModal.css';
 
@@ -22,9 +25,11 @@ type AddSourcesModalProps = {
 
 const AddSourcesModal = ({ open, onClose }: AddSourcesModalProps) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const { uploadFiles, isUploading } = useUploadSources();
 
   const handleUpload = (files: File[]) => {
     console.log('Uploading files:', files.map(f => f.name));
+    uploadFiles(files);
   };
 
   const {
@@ -41,13 +46,21 @@ const AddSourcesModal = ({ open, onClose }: AddSourcesModalProps) => {
   });
 
   const onBrowseClick = () => {
-    fileInputRef.current?.click();
+    if (!isUploading) {
+      fileInputRef.current?.click();
+    }
+  };
+
+  const handleClose = () => {
+    if (!isUploading) {
+      onClose();
+    }
   };
 
   return (
     <Dialog 
       open={open} 
-      onClose={onClose}
+      onClose={handleClose}
       maxWidth="md"
       fullWidth
       PaperProps={{
@@ -61,12 +74,28 @@ const AddSourcesModal = ({ open, onClose }: AddSourcesModalProps) => {
         <Typography variant="h5" component="div" className="add-sources-title">
           Add sources
         </Typography>
-        <IconButton onClick={onClose} className="add-sources-close-button">
+        <IconButton 
+          onClick={handleClose} 
+          className="add-sources-close-button"
+          disabled={isUploading}
+        >
           <CloseIcon />
         </IconButton>
       </Box>
 
-      <DialogContent className="add-sources-content">
+      <DialogContent className="add-sources-content" sx={{ position: 'relative' }}>
+        <Backdrop
+          sx={{ 
+            color: '#fff', 
+            zIndex: (theme) => theme.zIndex.drawer + 1,
+            position: 'absolute',
+            borderRadius: 1
+          }}
+          open={isUploading}
+        >
+          <CircularProgress color="inherit" />
+        </Backdrop>
+
         <Collapse in={!!error}>
           <Alert 
             severity="error" 
@@ -84,6 +113,7 @@ const AddSourcesModal = ({ open, onClose }: AddSourcesModalProps) => {
           style={{ display: 'none' }}
           accept=".txt"
           multiple
+          disabled={isUploading}
         />
 
         <FileUploadArea
