@@ -5,10 +5,20 @@ from pydantic import BaseModel, Field
 from backend.app.schemas.thread import ThreadMessageSchema
 
 
+class Citation(BaseModel):
+    """Cytat ze źródła"""
+    source_file: str = Field(..., description="Nazwa pliku źródłowego")
+    thread_id: str = Field(..., description="ID wątku emailowego (bez .json)")
+    exact_quote: str = Field(..., description="Dokładny cytat z tekstu")
+    explanation: str = Field(..., description="Wyjaśnienie kontekstu cytatu")
+
+
 class ConversationMessage(BaseModel):
     """Pojedyncza wiadomość w historii konwersacji"""
     role: str = Field(..., description="Rola: 'user' lub 'assistant'")
     content: str = Field(..., description="Treść wiadomości")
+    citations: Optional[List[Citation]] = Field(None, description="Lista cytatów (dla wiadomości asystenta)")
+    threads: Optional[List[ThreadMessageSchema]] = Field(None, description="Lista wątków (dla wiadomości asystenta)")
 
 
 class ChatRequest(BaseModel):
@@ -19,13 +29,6 @@ class ChatRequest(BaseModel):
         description="Historia poprzednich wiadomości w tej konwersacji"
     )
 
-
-class Citation(BaseModel):
-    """Cytat ze źródła"""
-    source_file: str = Field(..., description="Nazwa pliku źródłowego")
-    thread_id: str = Field(..., description="ID wątku emailowego (bez .json)")
-    exact_quote: str = Field(..., description="Dokładny cytat z tekstu")
-    explanation: str = Field(..., description="Wyjaśnienie kontekstu cytatu")
 
 
 class ChatResponse(BaseModel):

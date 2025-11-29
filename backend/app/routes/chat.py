@@ -48,10 +48,17 @@ async def ask_question(
     """
     try:
         # Konwertuj ConversationMessage na Dict dla RAG Service
-        conversation_history = [
-            {"role": msg.role, "content": msg.content}
-            for msg in request.conversation_history
-        ]
+        conversation_history = []
+        for msg in request.conversation_history:
+            content = msg.content
+            # Jeśli wiadomość ma cytaty, dodaj je do treści dla kontekstu
+            if msg.citations:
+                citations_text = "\n\nCytowane źródła:"
+                for c in msg.citations:
+                    citations_text += f"\n- {c.source_file}: {c.exact_quote}"
+                content += citations_text
+            
+            conversation_history.append({"role": msg.role, "content": content})
         
         # Wywołaj RAG z historią konwersacji
         result = await rag_service.ask(request.question, conversation_history)

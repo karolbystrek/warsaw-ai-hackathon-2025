@@ -60,12 +60,22 @@ export const useChat = (): UseChatReturn => {
     addMessage(userMessage);
 
     try {
+      const conversationHistory = messages.map(msg => ({
+        role: msg.role,
+        content: msg.content,
+        citations: msg.citations,
+        threads: msg.threads
+      }));
+
       const response = await fetch(API_ENDPOINTS.CHAT.ASK, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ question: content }),
+        body: JSON.stringify({ 
+          question: content,
+          conversation_history: conversationHistory
+        }),
       });
 
       if (!response.ok) {
