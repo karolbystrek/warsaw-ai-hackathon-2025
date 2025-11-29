@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from backend.app.models import EmailMessage
 from backend.app.schemas.email import EmailMessageSchema
 from backend.app.schemas.thread import ThreadMessageSchema
-from backend.app.utils.mail_unfucker import deanonymize_mail
+from backend.app.utils.mail_unfucker import deanonymize_mails
 
 
 async def get_threads(
@@ -20,7 +20,7 @@ async def get_threads(
     )
     emails = emails.all()
     
-    unfucked_emails = await deanonymize_mail(db, emails)
+    unfucked_emails = await deanonymize_mails(db, emails)
 
     threads: list[ThreadMessageSchema] = []
     for thread_id, group in groupby(unfucked_emails, key=attrgetter("thread_id")):
