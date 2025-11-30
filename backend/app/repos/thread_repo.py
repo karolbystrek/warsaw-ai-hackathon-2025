@@ -1,3 +1,5 @@
+import ast
+import json
 from itertools import groupby
 from operator import attrgetter
 
@@ -25,8 +27,8 @@ async def get_threads(
                                                                                            EmailMessage.date)
     )
     emails = emails.all()
-    unfucked_emails = emails
-    # unfucked_emails = await deanonymize_mails(db, emails)
+
+    unfucked_emails = await deanonymize_mails(db, emails)
 
     threads: list[ThreadMessageSchema] = []
     for thread_id, group in groupby(unfucked_emails, key=attrgetter("thread_id")):
@@ -36,12 +38,12 @@ async def get_threads(
         threads.append(
             ThreadMessageSchema(
                 thread_id=thread_id,
-                project_name=identifiers.get("project_name", None),
-                client_name=identifiers.get("client_name", None),
-                category=identifiers.get("category", None),
-                summary=identifiers.get("summary", None),
-                decisions=identifiers.get("decisions", None),
-                emails=[EmailMessageSchema.from_orm(e) for e in group]
+                project_name=thread.project_name,
+                client_name=thread.client_name,
+                category=thread.category,
+                summary=thread.summary,
+                decisions=ast.literal_eval(decisions_str) if (decisions_str := identifiers.get("_llm_decisions", None)) else [],
+                emails=[e for e in group]
             )
         )
     return threads

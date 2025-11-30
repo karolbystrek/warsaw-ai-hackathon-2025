@@ -81,13 +81,7 @@ async def get_thread(
         thread_id: int,
         db: AsyncSession = Depends(get_db)
 ):
-    emails = await db.scalars(
-        select(EmailMessage).where(and_(EmailMessage.thread_id == thread_id, EmailMessage.processed)).order_by(EmailMessage.date)
-    )
-    return ThreadMessageSchema(
-        thread_id=thread_id,
-        emails=[*emails]
-    )
+    return next(iter(await get_threads(db, [thread_id])))
 
 
 @router.get(
@@ -148,8 +142,8 @@ async def get_projects_all(
     projects = set()
 
     for t in threads:
-        if t.metadata_ and "project" in t.metadata_:
-            projects.add(t.metadata_["project"])
+        if t.metadata_ and "_llm_project" in t.metadata_:
+            projects.add(t.metadata_["_llm_project"])
 
     return sorted(projects)
 
@@ -171,7 +165,7 @@ async def get_threads_by_project(
 ):
     # Find matching thread IDs
     query = select(EmailThread).where(
-        EmailThread.metadata_["project"].as_string() == project_name
+        EmailThread.metadata_["_llm_project"].as_string() == project_name
     )
 
     threads = await db.scalars(query)
@@ -206,7 +200,7 @@ async def closest_deadline(
 
     with_deadlines = [
         t for t in threads
-        if t.metadata_ and "deadline" in t.metadata_
+        if t.metadata_ and "_llm_deadlines" in t.metadata_
     ]
 
     if not with_deadlines:
@@ -215,7 +209,9 @@ async def closest_deadline(
     # convert ISO string → datetime
     from datetime import datetime
     with_deadlines.sort(
-        key=lambda x: datetime.fromisoformat(x.metadata_["deadline"])
+        key=lambda x: min(
+            datetime.fromisoformat(d) for d in x.metadata_["_llm_deadlines"]
+        )
     )
 
     closest = with_deadlines[0]
@@ -241,7 +237,7 @@ async def closest_decision(
 
     with_decisions = [
         t for t in threads
-        if t.metadata_ and "decision_date" in t.metadata_
+        if t.metadata_ and "_llm_decision" in t.metadata_
     ]
 
     if not with_decisions:
@@ -250,7 +246,7 @@ async def closest_decision(
     from datetime import datetime
     with_decisions.sort(
         key=lambda x: datetime.fromisoformat(
-            x.metadata_["decision_date"]
+            x.metadata_["_llm_decision"]["decision_date"]
         )
     )
 
