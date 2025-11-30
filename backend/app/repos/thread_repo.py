@@ -1,16 +1,20 @@
 import ast
 import json
 from itertools import groupby
+import logging
 from operator import attrgetter
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.app.models import EmailMessage, EmailThread
+from backend.app.models.anonymizer_mapping import AnonymizerMapping
 from backend.app.schemas.email import EmailMessageSchema
 from backend.app.schemas.thread import ThreadMessageSchema
 from backend.app.utils.mail_unfucker import deanonymize_mails
+from backend.app.utils.text_anonymizer.core import deanonymize
 
+logger = logging.getLogger("m2k")
 
 async def get_threads(
         db: AsyncSession,
@@ -33,8 +37,29 @@ async def get_threads(
     threads: list[ThreadMessageSchema] = []
     for thread_id, group in groupby(unfucked_emails, key=attrgetter("thread_id")):
         thread = thread_map.get(thread_id)
+
         identifiers = thread.metadata_ or {}
 
+        anonymization_map = await db.scalars(
+            select(AnonymizerMapping)
+        )
+        anonymization_map = {obj.entity: obj.name for obj in anonymization_map}
+
+        # ...existing code...
+        decisions_str = identifiers.get("_llm_decisions")
+
+        if decisions_str:
+            de_anon_des = deanonymize(decisions_str, anonymization_map)
+            logger.info(de_anon_des)
+            try:
+                parsed = ast.literal_eval(de_anon_des)
+            except Exception:
+                parsed = de_anon_des
+        else:
+            parsed = []
+            
+
+        
         threads.append(
             ThreadMessageSchema(
                 thread_id=thread_id,
@@ -42,7 +67,7 @@ async def get_threads(
                 client_name=thread.client_name,
                 category=thread.category,
                 summary=thread.summary,
-                decisions=ast.literal_eval(decisions_str) if (decisions_str := identifiers.get("_llm_decisions", None)) else [],
+                decisions=parsed,
                 emails=[e for e in group]
             )
         )
