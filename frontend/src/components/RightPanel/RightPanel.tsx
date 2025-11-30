@@ -51,7 +51,6 @@ const RightPanel = ({ isOpen, width, onToggle, onResize }: RightPanelProps) => {
   };
 
   const handleMouseMove = (e: MouseEvent) => {
-    // Calculate width from the right side of the screen
     const newWidth = window.innerWidth - e.clientX;
     onResize(newWidth);
   };

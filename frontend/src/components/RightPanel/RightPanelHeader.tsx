@@ -60,7 +60,6 @@ const RightPanelHeader = ({ selectedView, onViewChange, onToggle }: RightPanelHe
         <MenuItem value="Projects">Projects</MenuItem>
         <MenuItem value="Clients">Clients</MenuItem>
         <MenuItem value="Category">Category</MenuItem>
-        <MenuItem value="Summary">Summary</MenuItem>
       </Select>
       <IconButton onClick={onToggle} color="inherit">
         <Icon baseClassName="material-symbols-outlined">dock_to_right</Icon>
