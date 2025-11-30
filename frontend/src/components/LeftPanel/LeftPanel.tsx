@@ -1,7 +1,18 @@
-import { Box, Paper, Chip, Stack } from '@mui/material';
+import { 
+  Box, 
+  Paper, 
+  Typography, 
+  CircularProgress, 
+  FormControl, 
+  Select, 
+  MenuItem, 
+  InputLabel,
+  type SelectChangeEvent
+} from '@mui/material';
 import LeftPanelHeader from './LeftPanelHeader';
 import './LeftPanel.css';
-import { useState } from 'react';
+import { useCategories } from '../../hooks/useCategories';
+import { ItemRenderer } from './ItemRenderers';
 
 type LeftPanelProps = {
   isOpen: boolean;
@@ -13,9 +24,15 @@ type LeftPanelProps = {
 const LeftPanel = ({ isOpen, width, onToggle, onResize }: LeftPanelProps) => {
   const COLLAPSED_WIDTH = 60;
   const currentWidth = isOpen ? width : COLLAPSED_WIDTH;
-  const [selectedChip, setSelectedChip] = useState<string | null>(null);
-
-  const chips = ['decisions', 'clients_requirements', 'tasks', 'deadlines'];
+  
+  const { 
+    categories, 
+    selectedCategory, 
+    setSelectedCategory, 
+    items, 
+    loading,
+    error 
+  } = useCategories();
 
   const handleMouseDown = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -32,8 +49,8 @@ const LeftPanel = ({ isOpen, width, onToggle, onResize }: LeftPanelProps) => {
     document.removeEventListener('mouseup', handleMouseUp);
   };
 
-  const handleChipClick = (chip: string) => {
-    setSelectedChip(prev => prev === chip ? null : chip);
+  const handleCategoryChange = (event: SelectChangeEvent) => {
+    setSelectedCategory(event.target.value as string);
   };
 
   return (
@@ -49,27 +66,52 @@ const LeftPanel = ({ isOpen, width, onToggle, onResize }: LeftPanelProps) => {
         
         {isOpen && (
           <>
-            <Box sx={{ px: 2, py: 1 }}>
-              <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', gap: 1 }}>
-                {chips.map((chip) => (
-                  <Chip
-                    key={chip}
-                    label={chip.replace('_', ' ')}
-                    onClick={() => handleChipClick(chip)}
-                    variant={selectedChip === chip ? "filled" : "outlined"}
-                    color={selectedChip === chip ? "primary" : "default"}
-                    sx={{ 
-                      textTransform: 'capitalize',
-                      '&:hover': {
-                        backgroundColor: selectedChip === chip ? 'primary.dark' : 'rgba(0, 0, 0, 0.04)'
-                      }
-                    }}
-                  />
-                ))}
-              </Stack>
+            <Box sx={{ px: 2, py: 2 }}>
+              <FormControl fullWidth size="small">
+                <InputLabel id="category-select-label">Category</InputLabel>
+                <Select
+                  labelId="category-select-label"
+                  id="category-select"
+                  value={selectedCategory || ''}
+                  label="Category"
+                  onChange={handleCategoryChange}
+                  sx={{ borderRadius: 2, textTransform: 'capitalize' }}
+                >
+                  {categories.map((category) => (
+                    <MenuItem key={category} value={category} sx={{ textTransform: 'capitalize' }}>
+                      {category.replace('_', ' ')}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
             </Box>
-            <Box className="left-panel-content">
-              {/* Content will go here */}
+            
+            <Box className="left-panel-content" sx={{ flex: 1, overflowY: 'auto', px: 2, pb: 2 }}>
+              {loading && (
+                <Box sx={{ display: 'flex', justifyContent: 'center', p: 4 }}>
+                  <CircularProgress size={24} />
+                </Box>
+              )}
+
+              {error && (
+                <Typography color="error" variant="body2" sx={{ p: 2 }}>
+                  {error}
+                </Typography>
+              )}
+
+              {!loading && !error && selectedCategory && items.length === 0 && (
+                <Typography variant="body2" color="text.secondary" sx={{ p: 2, textAlign: 'center' }}>
+                  No items found.
+                </Typography>
+              )}
+
+              {!loading && !error && selectedCategory && items.length > 0 && (
+                <Box>
+                  {items.map((item, index) => (
+                    <ItemRenderer key={index} item={item} category={selectedCategory} />
+                  ))}
+                </Box>
+              )}
             </Box>
             <div className="resizer-handle-right" onMouseDown={handleMouseDown} />
           </>

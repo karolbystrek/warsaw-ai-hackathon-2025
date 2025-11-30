@@ -2,7 +2,7 @@ import ast
 import logging
 from itertools import groupby
 from operator import attrgetter
-from typing import Optional
+from typing import Optional, Any
 
 from sqlalchemy.exc import IntegrityError
 
@@ -302,10 +302,14 @@ async def get_grouped_by_categories(
     return [cat_map.get(c) for c in categories if c in cat_map]
 
 
+from typing import Optional, Any
+
+# ... (existing imports)
+
 @router.get(
     "/grouped",
     tags=[],
-    response_model=list[str],
+    response_model=list[Any],
     summary="Get all threads grouped by a field (SearchBy)",
 )
 async def get_grouped_by(
@@ -344,6 +348,6 @@ async def get_grouped_by(
         if t.metadata_ is not None:
             key = cat_map[search_by]
             if key in t.metadata_:
-                groups.append(str(t.metadata_[key]))
+                groups.append(t.metadata_[key])
 
     return groups

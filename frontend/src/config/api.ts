@@ -15,6 +15,8 @@ export const API_ENDPOINTS = {
     GET_BY_ID: (threadId: string) => `${API_BASE_URL}/threads/${threadId}`,
     GET_ALL: `${API_BASE_URL}/threads`,
     GET_GROUPED: `${API_BASE_URL}/threads/grouped`,
+    GET_CATEGORIES: `${API_BASE_URL}/grouped/categories`,
+    GET_GROUPED_ITEMS: `${API_BASE_URL}/grouped`,
   },
 
   CHAT: {
