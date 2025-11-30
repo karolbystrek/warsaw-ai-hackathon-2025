@@ -285,18 +285,10 @@ async def get_grouped_by_categories(
         categories.update(t.metadata_.keys() if t.metadata_ is not None else "")
 
     cat_map = {
-          "_llm_summary": "summary",
-          "_llm_client": "client_name",
-          "_llm_project": "project_name",
-          "_llm_category": "category",
-          "_llm_participants": "participants",
-          # "_llm_is_new_project": "is_new_project",
           "_llm_deadlines": "deadlines",
           "_llm_decisions": "decisions",
           "_llm_tasks": "tasks",
           "_llm_requirements": "requirements",
-          # "_original_subject": "_original_subject",
-          # "_emails_count": "_emails_count"
         }
 
     return [cat_map.get(c) for c in categories if c in cat_map]
@@ -330,24 +322,26 @@ async def get_grouped_by(
     groups = list()
 
     cat_map = {
-        "summary": "_llm_summary" ,
-        "client_name": "_llm_client" ,
-        "project_name": "_llm_project" ,
-        "category": "_llm_category" ,
-        "participants": "_llm_participants" ,
-        "is_new_project": "_llm_is_new_project" ,
         "deadlines": "_llm_deadlines" ,
         "decisions": "_llm_decisions" ,
         "tasks": "_llm_tasks" ,
         "requirements": "_llm_requirements" ,
-        "_original_subject": "_original_subject" ,
-         "_emails_count": "_emails_count"
     }
 
     for t in threads:
         if t.metadata_ is not None:
             key = cat_map[search_by]
             if key in t.metadata_:
-                groups.append(t.metadata_[key])
+                val = t.metadata_[key]
+                # Attempt to parse stringified Python objects (e.g. "['a', 'b']")
+                if isinstance(val, str):
+                    try:
+                        stripped = val.strip()
+                        if (stripped.startswith('[') and stripped.endswith(']')) or \
+                           (stripped.startswith('{') and stripped.endswith('}')):
+                            val = ast.literal_eval(val)
+                    except (ValueError, SyntaxError):
+                        pass
+                groups.append(val)
 
     return groups

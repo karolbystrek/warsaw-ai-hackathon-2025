@@ -132,24 +132,7 @@ export const ItemRenderer: React.FC<ItemRendererProps> = ({ item, category }) =>
     );
   }
 
-  // 4. Participants
-  if (category === 'participants') {
-     // Expected: ['Name 1', 'Name 2']
-     const participants = asArray(item);
-     return (
-       <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mb: 1 }}>
-         {participants.map((p: any, i: number) => (
-           <Chip 
-             key={i} 
-             icon={<PersonIcon fontSize="small" />} 
-             label={String(p)} 
-             size="small" 
-             variant="outlined" 
-           />
-         ))}
-       </Box>
-     );
-  }
+
 
   // 5. Requirements
   if (category === 'requirements') {
