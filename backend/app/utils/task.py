@@ -74,6 +74,7 @@ def process_emails(email_ids: list[int]):
                 
                 # Zanonimizuj każdy email w wątku
                 for idx, email in enumerate(thread_emails, 1):
+                    thread_anonymization_map = thread_anonymization_map_old.copy()
                     logger.info(f"[THREAD {thread_id}] Anonymizing email {idx}/{len(thread_emails)} (ID: {email.id})")
                     
                     # Anonimizuj każde pole osobno
@@ -115,16 +116,16 @@ def process_emails(email_ids: list[int]):
                 # Odwróć mapę: Placeholder -> Original (do zapisania w metadata_)
                 reverse_map = {v: k for k, v in thread_anonymization_map.items()}
                 logger.info(f"[THREAD {thread_id}] Reverse mapping created: {len(reverse_map)} placeholders")
-                
 
                 try:
                     # Dodaj tylko te, których jeszcze nie ma
                     new_count = 0
                     for placeholder, original in reverse_map.items():
                         if placeholder not in thread_anonymization_map_old.values():
+                            thread_anonymization_map_old[original] = placeholder
                             session.add(AnonymizerMapping(entity=placeholder, name=original))
                             new_count += 1
-
+                    await session.flush()
                     logger.info(f"[THREAD {thread_id}] Queued {new_count} new anonymizer mappings for insert")
                 except Exception as e:
                     logger.warning(f"[THREAD {thread_id}] Error while saving anonymizer mappings: {e}")
