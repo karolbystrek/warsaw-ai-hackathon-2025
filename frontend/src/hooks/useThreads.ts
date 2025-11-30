@@ -22,7 +22,6 @@ export const useThreads = (searchBy: SearchBy = SearchBy.PROJECTS) => {
         }
 
         const data: GroupedThreadResponse = await response.json();
-        console.log(data);
         setGroupedThreads(data);
         setError(null);
       } catch (err) {
