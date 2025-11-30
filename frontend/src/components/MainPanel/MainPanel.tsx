@@ -67,7 +67,7 @@ const MainPanel = ({ selectedGroup }: MainPanelProps) => {
               animation: 'gradient-shift 3s ease'
             }}
           >
-            {selectedGroup ? selectedGroup.value : 'Select a project to start'}
+            {selectedGroup ? selectedGroup.value : 'Select a project'}
           </Typography>
         </Box>
         

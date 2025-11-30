@@ -75,11 +75,20 @@ export const ItemRenderer: React.FC<ItemRendererProps> = ({ item, category }) =>
                     {task?.task || String(task)}
                   </Typography>
                   {task?.owner && (
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, mt: 1 }}>
-                      <PersonIcon fontSize="inherit" color="action" />
-                      <Typography variant="caption" color="text.secondary">
-                        {task.owner}
-                      </Typography>
+                    <Box sx={{ mt: 1 }}>
+                      <Chip 
+                        icon={<PersonIcon style={{ fontSize: '1rem' }} />} 
+                        label={task.owner} 
+                        size="small" 
+                        sx={{ 
+                          height: 24, 
+                          fontSize: '0.75rem',
+                          bgcolor: 'rgba(66, 133, 244, 0.1)',
+                          color: '#8ab4f8',
+                          border: '1px solid rgba(66, 133, 244, 0.2)',
+                          '& .MuiChip-icon': { color: '#8ab4f8' }
+                        }} 
+                      />
                     </Box>
                   )}
                 </Box>
@@ -113,7 +122,13 @@ export const ItemRenderer: React.FC<ItemRendererProps> = ({ item, category }) =>
                           label={decision.by} 
                           size="small" 
                           variant="outlined" 
-                          sx={{ height: 20, fontSize: '0.7rem' }} 
+                          sx={{ 
+                            height: 20, 
+                            fontSize: '0.7rem',
+                            bgcolor: 'rgba(66, 133, 244, 0.1)',
+                            color: '#8ab4f8',
+                            borderColor: 'rgba(66, 133, 244, 0.3)'
+                          }} 
                         />
                       )}
                       {decision?.date && (

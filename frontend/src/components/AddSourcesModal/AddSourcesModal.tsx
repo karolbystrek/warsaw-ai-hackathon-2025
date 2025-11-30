@@ -8,7 +8,8 @@ import {
   Alert,
   Collapse,
   CircularProgress,
-  Icon
+  Icon,
+  Button
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { useFileUpload } from '../../hooks/useFileUpload';
@@ -35,17 +36,8 @@ const AddSourcesModal = ({ open, onClose }: AddSourcesModalProps) => {
     if (isSuccess && !triggeredRef.current) {
       triggerRefresh();
       triggeredRef.current = true;
-      const timer = setTimeout(() => {
-        onClose();
-        // Reset state after closing
-        setTimeout(() => {
-          reset();
-          triggeredRef.current = false;
-        }, 300);
-      }, 1500); // Increased to 1.5s to give user time to read
-      return () => clearTimeout(timer);
     }
-  }, [isSuccess, onClose, reset, triggerRefresh]);
+  }, [isSuccess, triggerRefresh]);
 
   const handleUpload = (files: File[]) => {
     uploadFiles(files);
@@ -71,9 +63,8 @@ const AddSourcesModal = ({ open, onClose }: AddSourcesModalProps) => {
   };
 
   const handleClose = () => {
-    if (isUploading) {
-      reset();
-    }
+    reset();
+    triggeredRef.current = false;
     onClose();
   };
 
@@ -139,9 +130,20 @@ const AddSourcesModal = ({ open, onClose }: AddSourcesModalProps) => {
             <Typography variant="h6" gutterBottom>
               Upload Complete!
             </Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
               Your sources have been successfully added.
             </Typography>
+            <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center' }}>
+              <Button 
+                variant="outlined" 
+                onClick={() => {
+                  reset();
+                  triggeredRef.current = false;
+                }}
+              >
+                Upload more
+              </Button>
+            </Box>
           </Box>
         ) : (
           <FileUploadArea
