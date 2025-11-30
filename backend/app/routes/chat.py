@@ -10,13 +10,15 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..database import get_db
-from ..models import EmailMessage
+from ..models import EmailMessage, AnonymizerMapping
 from ..repos.thread_repo import get_threads
 from ..schemas.chat import ChatRequest, ChatResponse, ChatErrorResponse, ThreadResponse
 from ..schemas.email import EmailMessageSchema
 from ..schemas.thread import ThreadMessageSchema
 from ..services.rag_service import RAGService
 from ..database import get_db
+from ..utils.text_anonymizer import anonymize
+from ..utils.text_anonymizer.core import unfuck_with_or_without_braces
 
 router = APIRouter(prefix="/chat", tags=["chat"])
 
@@ -68,6 +70,13 @@ async def ask_question(
                 history_entry["content"] = msg.content + citations_text
             
             conversation_history.append(history_entry)
+
+        # Fuck question
+        anonymization_map = await db.scalars(
+            select(AnonymizerMapping)
+        )
+        anonymization_map = {obj.entity: obj.name for obj in anonymization_map}
+        request.question, _ = anonymize(request.question, anonymization_map)
         
         print(f"[Chat] Otrzymano pytanie: '{request.question}'")
         print(f"[Chat] Historia konwersacji: {len(conversation_history)} wiadomości (z cytatami)")
@@ -83,13 +92,13 @@ async def ask_question(
         
         # Przekształć RAGResponse na ChatResponse
         return ChatResponse(
-            answer=result.answer_text,
+            answer=unfuck_with_or_without_braces(result.answer_text, anonymization_map),
             citations=[
                 {
                     "source_file": c.source_file,
                     "thread_id": c.thread_id,
-                    "exact_quote": c.exact_quote,
-                    "explanation": c.explanation
+                    "exact_quote": unfuck_with_or_without_braces(c.exact_quote, anonymization_map),
+                    "explanation": unfuck_with_or_without_braces(c.explanation, anonymization_map)
                 }
                 for c in result.citations
             ],

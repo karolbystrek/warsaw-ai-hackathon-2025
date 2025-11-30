@@ -142,5 +142,5 @@ def unfuck_with_or_without_braces(anonymized_text: str, anonymization_map: Dict[
         if not isinstance(original, str):
             continue
         anonymized_text = anonymized_text.replace(placeholder, original)
-        anonymized_text = anonymized_text.replace(placeholder[1:-1], original)
+        # anonymized_text = anonymized_text.replace(placeholder[1:-1], original) # TODO uncomment???
     return anonymized_text
