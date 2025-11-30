@@ -36,7 +36,7 @@ async def deanonymize_mails(
     anonymization_map = await db.scalars(
         select(AnonymizerMapping)
     )
-    anonymization_map = {obj.name: obj.entity for obj in anonymization_map}
+    anonymization_map = {obj.entity: obj.name for obj in anonymization_map}
     
     for email in emails:
         # 3. Deanonymize fields

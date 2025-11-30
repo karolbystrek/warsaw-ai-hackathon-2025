@@ -1,3 +1,4 @@
+import logging
 from itertools import groupby
 from operator import attrgetter
 from typing import Optional
@@ -30,6 +31,7 @@ router = APIRouter(
     responses={},
 )
 
+logger = logging.getLogger("m2k")
 
 @router.get(
     "/threads/grouped",
@@ -53,6 +55,7 @@ async def get_threads_grouped(
     # Extract IDs to fetch emails
     thread_ids = [t.id for t in threads]
     enriched_threads = await get_threads(db, thread_ids)
+    logger.info(enriched_threads[0].model_dump())
 
     # Map thread.id -> enriched schema (for fast lookup)
     enriched_map = {t.thread_id: t for t in enriched_threads}
