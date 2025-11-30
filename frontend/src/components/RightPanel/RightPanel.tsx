@@ -1,6 +1,7 @@
 import { Paper, Box, IconButton, Icon } from '@mui/material';
 import { useState } from 'react';
 import { useThreads } from '../../hooks/useThreads';
+import { SearchBy } from '../../types/thread';
 import RightPanelHeader from './RightPanelHeader';
 import RightPanelBody from './RightPanelBody';
 import RightPanelFilter from './RightPanelFilter';
@@ -18,18 +19,17 @@ const RightPanel = ({ isOpen, width, onToggle, onResize }: RightPanelProps) => {
   const currentWidth = isOpen ? width : COLLAPSED_WIDTH;
   const [selectedView, setSelectedView] = useState('Projects');
   const [filterText, setFilterText] = useState('');
-  
-  const getGroupByParam = (view: string) => {
+
+  const getSearchBy = (view: string): SearchBy => {
     switch (view) {
-      case 'Projects': return 'project_name';
-      case 'Clients': return 'client_name';
-      case 'Category': return 'category';
-      case 'Summary': return 'summary';
-      default: return 'project_name';
+      case 'Projects': return SearchBy.PROJECTS;
+      case 'Clients': return SearchBy.CLIENTS;
+      case 'Category': return SearchBy.CATEGORY;
+      default: return SearchBy.PROJECTS;
     }
   };
 
-  const { groupedThreads, loading, error } = useThreads(getGroupByParam(selectedView));
+  const { groupedThreads, loading, error } = useThreads(getSearchBy(selectedView));
 
   const handleMouseDown = (e: React.MouseEvent) => {
     e.preventDefault();

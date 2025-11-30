@@ -26,3 +26,11 @@ export type LimitedResponse<T> = {
 };
 
 export type GroupedThreadResponse = Record<string, Thread[]>;
+
+export const SearchBy = {
+  PROJECTS: "project_name",
+  CLIENTS: "client_name",
+  CATEGORY: "category",
+} as const;
+
+export type SearchBy = typeof SearchBy[keyof typeof SearchBy];

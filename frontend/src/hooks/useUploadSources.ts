@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { API_ENDPOINTS } from '../config/api';
 
 type UploadStatus = {
@@ -51,20 +51,20 @@ export const useUploadSources = () => {
     pollInterval.current = setInterval(checkStatus, 1000);
   };
 
-  const stopPolling = () => {
+  const stopPolling = useCallback(() => {
     if (pollInterval.current) {
       clearInterval(pollInterval.current);
       pollInterval.current = null;
     }
     setIsPolling(false);
     processingIds.current = [];
-  };
+  }, []);
 
   useEffect(() => {
     return () => {
       stopPolling();
     };
-  }, []);
+  }, [stopPolling]);
 
   const mutation = useMutation({
     mutationFn: async (files: File[]) => {
@@ -97,10 +97,10 @@ export const useUploadSources = () => {
     },
   });
 
-  const reset = () => {
+  const reset = useCallback(() => {
     stopPolling();
     mutation.reset();
-  };
+  }, [stopPolling, mutation]);
 
   return {
     uploadFiles: mutation.mutate,

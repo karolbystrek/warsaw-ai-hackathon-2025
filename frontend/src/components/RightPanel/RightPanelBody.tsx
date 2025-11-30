@@ -1,5 +1,6 @@
-import { Box, CircularProgress, Typography, List, ListItem, ListItemText } from '@mui/material';
+import { Box, CircularProgress, Typography, List, ListItem, ListItemText, Accordion, AccordionSummary, AccordionDetails, Icon } from '@mui/material';
 import type { GroupedThreadResponse } from '../../types/thread';
+import { useState } from 'react';
 
 type RightPanelBodyProps = {
   loading: boolean;
@@ -9,6 +10,12 @@ type RightPanelBodyProps = {
 };
 
 const RightPanelBody = ({ loading, error, groupedThreads, filterText }: RightPanelBodyProps) => {
+  const [expanded, setExpanded] = useState<string | false>(false);
+
+  const handleChange = (panel: string) => (_: React.SyntheticEvent, isExpanded: boolean) => {
+    setExpanded(isExpanded ? panel : false);
+  };
+
   const renderContent = () => {
     if (loading) {
       return (
@@ -39,55 +46,86 @@ const RightPanelBody = ({ loading, error, groupedThreads, filterText }: RightPan
     }
 
     return (
-      <List className="right-panel-list">
+      <Box className="right-panel-list">
         {groups.map(([groupName, threads]) => {
           // Filter threads within the group based on search text
           const filteredGroupThreads = threads.filter(thread => {
+             if (!filterText) return true;
              const searchLower = filterText.toLowerCase();
              return (
                (thread.project_name?.toLowerCase().includes(searchLower) || false) ||
-               (thread.client_name?.toLowerCase().includes(searchLower) || false) ||
-               (thread.summary?.toLowerCase().includes(searchLower) || false)
+               (thread.client_name?.toLowerCase().includes(searchLower) || false)
              );
           });
 
           if (filteredGroupThreads.length === 0) return null;
 
+          const panelId = `panel-${groupName}`;
+
           return (
-            <Box key={groupName}>
-              <Typography 
-                variant="overline" 
-                sx={{ 
-                  px: 3, 
-                  py: 1, 
-                  display: 'block', 
-                  color: 'rgba(255, 255, 255, 0.4)',
-                  fontWeight: 600,
-                  letterSpacing: '0.1em'
-                }}
+            <Accordion 
+              key={groupName} 
+              expanded={expanded === panelId} 
+              onChange={handleChange(panelId)}
+              disableGutters
+              elevation={0}
+              className="right-panel-accordion"
+            >
+              <AccordionSummary
+                expandIcon={<Icon baseClassName="material-symbols-outlined" sx={{ color: 'rgba(255, 255, 255, 0.5)' }}>expand_more</Icon>}
+                aria-controls={`${panelId}-content`}
+                id={`${panelId}-header`}
+                className="right-panel-accordion-summary"
               >
-                {groupName === 'None' ? 'Uncategorized' : groupName}
-              </Typography>
-              {filteredGroupThreads.map((thread) => (
-                <ListItem key={thread.thread_id} className="right-panel-list-item">
-                  <ListItemText
-                    primary={
-                      <Typography variant="subtitle2" className="thread-title">
-                        {thread.project_name || 'Untitled Project'}
-                      </Typography>
-                    }
-                    secondary={
-                      <Typography variant="body2" className="thread-summary">
-                        {thread.summary || 'No summary available'}
-                      </Typography>
-                    }
-                  />
-                </ListItem>
-              ))}
-            </Box>
+                <Typography 
+                  variant="subtitle2" 
+                  sx={{ 
+                    fontWeight: 600,
+                    color: '#e0e0e0',
+                    fontSize: '0.9rem'
+                  }}
+                >
+                  {groupName === 'None' ? 'Uncategorized' : groupName}
+                </Typography>
+                <Typography 
+                  variant="caption" 
+                  sx={{ 
+                    ml: 1, 
+                    color: 'rgba(255, 255, 255, 0.4)',
+                    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                    px: 1,
+                    borderRadius: '12px',
+                    minWidth: '20px',
+                    textAlign: 'center'
+                  }}
+                >
+                  {filteredGroupThreads.length}
+                </Typography>
+              </AccordionSummary>
+              <AccordionDetails className="right-panel-accordion-details">
+                <List disablePadding>
+                  {filteredGroupThreads.map((thread) => (
+                    <ListItem key={thread.thread_id} className="right-panel-list-item">
+                      <ListItemText
+                        primary={
+                          <Typography variant="subtitle2" className="thread-title">
+                            {thread.project_name || 'Untitled Project'}
+                          </Typography>
+                        }
+                        secondary={
+                          <Typography variant="body2" className="thread-summary">
+                            {thread.summary || 'No summary available'}
+                          </Typography>
+                        }
+                      />
+                    </ListItem>
+                  ))}
+                </List>
+              </AccordionDetails>
+            </Accordion>
           );
         })}
-      </List>
+      </Box>
     );
   };
 

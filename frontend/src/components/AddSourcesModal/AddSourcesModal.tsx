@@ -13,6 +13,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import { useFileUpload } from '../../hooks/useFileUpload';
 import { useUploadSources } from '../../hooks/useUploadSources';
 import FileUploadArea from './FileUploadArea';
+import { useThreadsContext } from '../../context/ThreadsContext';
 import './AddSourcesModal.css';
 
 const allowedExtensions = ['.txt'];
@@ -26,18 +27,24 @@ const AddSourcesModal = ({ open, onClose }: AddSourcesModalProps) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { uploadFiles, isUploading, isSuccess, reset } = useUploadSources();
 
-  // Auto-close when success
+  const { triggerRefresh } = useThreadsContext();
+  const triggeredRef = useRef(false);
 
   useEffect(() => {
-    if (isSuccess) {
+    if (isSuccess && !triggeredRef.current) {
+      triggerRefresh();
+      triggeredRef.current = true;
       const timer = setTimeout(() => {
         onClose();
         // Reset state after closing
-        setTimeout(reset, 300);
+        setTimeout(() => {
+          reset();
+          triggeredRef.current = false;
+        }, 300);
       }, 1000);
       return () => clearTimeout(timer);
     }
-  }, [isSuccess, onClose, reset]);
+  }, [isSuccess, onClose, reset, triggerRefresh]);
 
   const handleUpload = (files: File[]) => {
     uploadFiles(files);
