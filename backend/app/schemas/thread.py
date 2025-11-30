@@ -1,9 +1,14 @@
 
 from pydantic import BaseModel, Field, EmailStr
-from typing import List, Optional
+from typing import List, Optional, Any
 from datetime import datetime
 
 from backend.app.schemas.email import EmailMessageSchema
+
+
+class ThreadGrouped(BaseModel):
+    thread_id: int = Field(..., example=10)
+    content: dict[Any] = Field(...)
 
 
 class ThreadMessageSchema(BaseModel):

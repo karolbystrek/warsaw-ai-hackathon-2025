@@ -22,7 +22,7 @@ from ..models.thread import SearchBy
 from ..repos.thread_repo import get_threads
 from ..schemas.default import Post, LimitedResponse
 from ..schemas.email import Email, EmailMessageSchema
-from ..schemas.thread import ThreadMessageSchema
+from ..schemas.thread import ThreadMessageSchema, ThreadGrouped
 from ..utils.data_parser import parse_email_text
 from ..utils.task import process_emails
 from ..utils.text_anonymizer.core import unfuck_with_or_without_braces
@@ -306,6 +306,61 @@ from typing import Optional, Any
     summary="Get all threads grouped by a field (SearchBy)",
 )
 async def get_grouped_by(
+        group_by: Optional[SearchBy] = Query(default=None),
+        group_search: Optional[str] = Query(default=None),
+        search_by: Optional[str] = Query(default=None),
+        db: AsyncSession = Depends(get_db)
+):
+    query = select(EmailThread)
+    # Resolve the dynamic column
+    if group_by is not None and group_search is not None:
+        query = query.where(EmailThread.__mapper__.c[group_by].ilike(group_search))
+
+    # Query all threads with that field (even None)
+    threads = await db.scalars(query)
+    threads = threads.all()
+
+    groups = list()
+
+    cat_map = {
+        "deadlines": "_llm_deadlines" ,
+        "decisions": "_llm_decisions" ,
+        "tasks": "_llm_tasks" ,
+        "requirements": "_llm_requirements" ,
+    }
+
+    anonymization_map = await db.scalars(
+        select(AnonymizerMapping)
+    )
+    anonymization_map = {obj.entity: obj.name for obj in anonymization_map}
+
+    for t in threads:
+        if t.metadata_ is not None:
+            key = cat_map[search_by]
+            if key in t.metadata_:
+                string = str(t.metadata_[key])
+                unfucked_string = unfuck_with_or_without_braces(string, anonymization_map)
+                # Attempt to parse stringified Python objects (e.g. "['a', 'b']")
+                if isinstance(unfucked_string, str):
+                    try:
+                        stripped = unfucked_string.strip()
+                        if (stripped.startswith('[') and stripped.endswith(']')) or \
+                           (stripped.startswith('{') and stripped.endswith('}')):
+                            unfucked_string = ast.literal_eval(unfucked_string)
+                    except (ValueError, SyntaxError):
+                        pass
+                groups.append(unfucked_string)
+
+    return groups
+
+
+@router.get(
+    "/groupedv2",
+    tags=[],
+    response_model=ThreadGrouped,
+    summary="Get all threads grouped by a field (SearchBy) v2",
+)
+async def get_grouped_by_v2(
         group_by: Optional[SearchBy] = Query(default=None),
         group_search: Optional[str] = Query(default=None),
         search_by: Optional[str] = Query(default=None),

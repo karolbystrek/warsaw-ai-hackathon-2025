@@ -75,8 +75,17 @@ async def ask_question(
         anonymization_map = await db.scalars(
             select(AnonymizerMapping)
         )
+        anonymized_text = request.question
         anonymization_map = {obj.entity: obj.name for obj in anonymization_map}
-        request.question, _ = anonymize(request.question, anonymization_map)
+        for placeholder, original in anonymization_map.items():
+            # Skip non-placeholder keys (like _llm_summary, _llm_client, etc.)
+            if not isinstance(placeholder, str) or not placeholder.startswith("[ENTITY_"):
+                continue
+            # Skip if original is not a string (safety check)
+            if not isinstance(original, str):
+                continue
+            anonymized_text = anonymized_text.replace(placeholder, original)
+        request.question = anonymized_text
         
         print(f"[Chat] Otrzymano pytanie: '{request.question}'")
         print(f"[Chat] Historia konwersacji: {len(conversation_history)} wiadomości (z cytatami)")
