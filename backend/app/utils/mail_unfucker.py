@@ -2,7 +2,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from typing import List
 
-from backend.app.models import EmailMessage, EmailThread
+from backend.app.models import EmailMessage, EmailThread, AnonymizerMapping
 from backend.app.schemas.email import EmailMessageSchema
 from backend.app.utils.text_anonymizer.core import deanonymize
 
@@ -32,15 +32,13 @@ async def deanonymize_mails(
     }
     
     deanonymized_results = []
+
+    anonymization_map = await db.scalars(
+        select(AnonymizerMapping)
+    )
+    anonymization_map = {obj.name: obj.entity for obj in anonymization_map}
     
     for email in emails:
-        anonymization_map = thread_maps.get(email.thread_id)
-        
-        if not anonymization_map:
-            # If no metadata found, return as is
-            deanonymized_results.append(EmailMessageSchema.model_validate(email))
-            continue
-            
         # 3. Deanonymize fields
         from_deanonymized = deanonymize(email.from_address or "", anonymization_map)
         to_deanonymized = deanonymize(email.to_address or "", anonymization_map)
