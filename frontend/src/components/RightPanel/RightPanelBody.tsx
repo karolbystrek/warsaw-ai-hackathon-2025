@@ -77,6 +77,11 @@ const RightPanelBody = ({ loading, error, groupedThreads, filterText, onThreadCl
                 aria-controls={`${panelId}-content`}
                 id={`${panelId}-header`}
                 className="right-panel-accordion-summary"
+                sx={{
+                  '& .MuiAccordionSummary-content': {
+                    alignItems: 'center',
+                  }
+                }}
               >
                 <Typography 
                   variant="subtitle2" 
@@ -92,12 +97,17 @@ const RightPanelBody = ({ loading, error, groupedThreads, filterText, onThreadCl
                   variant="caption" 
                   sx={{ 
                     ml: 1, 
-                    color: 'rgba(255, 255, 255, 0.4)',
-                    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                    color: '#000000',
+                    backgroundColor: '#8ab4f8',
                     px: 1,
-                    borderRadius: '12px',
-                    minWidth: '20px',
-                    textAlign: 'center'
+                    borderRadius: '8px',
+                    minWidth: '16px',
+                    height: '16px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontWeight: 600,
+                    fontSize: '0.6rem'
                   }}
                 >
                   {filteredGroupThreads.length}

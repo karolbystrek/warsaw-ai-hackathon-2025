@@ -7,7 +7,8 @@ import {
   Box, 
   Alert,
   Collapse,
-  CircularProgress
+  CircularProgress,
+  Icon
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { useFileUpload } from '../../hooks/useFileUpload';
@@ -41,7 +42,7 @@ const AddSourcesModal = ({ open, onClose }: AddSourcesModalProps) => {
           reset();
           triggeredRef.current = false;
         }, 300);
-      }, 1000);
+      }, 1500); // Increased to 1.5s to give user time to read
       return () => clearTimeout(timer);
     }
   }, [isSuccess, onClose, reset, triggerRefresh]);
@@ -130,6 +131,16 @@ const AddSourcesModal = ({ open, onClose }: AddSourcesModalProps) => {
             </Typography>
             <Typography variant="body2" color="text.secondary">
               Please wait while we process your documents.
+            </Typography>
+          </Box>
+        ) : isSuccess ? (
+          <Box sx={{ width: '100%', mt: 4, mb: 4, textAlign: 'center' }}>
+            <Icon baseClassName="material-symbols-outlined" sx={{ fontSize: 48, color: '#4caf50', mb: 2 }}>check_circle</Icon>
+            <Typography variant="h6" gutterBottom>
+              Upload Complete!
+            </Typography>
+            <Typography variant="body2" color="text.secondary">
+              Your sources have been successfully added.
             </Typography>
           </Box>
         ) : (

@@ -3,13 +3,19 @@ import { Box } from '@mui/material';
 import AddSourcesModal from '../AddSourcesModal/AddSourcesModal';
 import ChatInput from './ChatInput';
 import MessageList from './MessageList';
-import { useChat } from '../../hooks/useChat';
+import type { Message } from '../../types/chat';
 import './ChatInterface.css';
 
-const ChatInterface = () => {
+type ChatInterfaceProps = {
+  messages: Message[];
+  isLoading: boolean;
+  error: string | null;
+  sendMessage: (content: string) => Promise<void>;
+};
+
+const ChatInterface = ({ messages, isLoading, error, sendMessage }: ChatInterfaceProps) => {
   const [message, setMessage] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const { messages, isLoading, error, sendMessage } = useChat();
 
   const handleSend = async () => {
     if (!message.trim() || isLoading) return;
