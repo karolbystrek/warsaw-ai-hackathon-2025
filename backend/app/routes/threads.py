@@ -290,16 +290,16 @@ async def get_grouped_by_categories(
           "_llm_project": "project_name",
           "_llm_category": "category",
           "_llm_participants": "participants",
-          "_llm_is_new_project": "is_new_project",
+          # "_llm_is_new_project": "is_new_project",
           "_llm_deadlines": "deadlines",
           "_llm_decisions": "decisions",
           "_llm_tasks": "tasks",
           "_llm_requirements": "requirements",
-          "_original_subject": "_original_subject",
-          "_emails_count": "_emails_count"
+          # "_original_subject": "_original_subject",
+          # "_emails_count": "_emails_count"
         }
 
-    return [cat_map.get(c, c) for c in categories]
+    return [cat_map.get(c) for c in categories if c in cat_map]
 
 
 @router.get(
