@@ -126,3 +126,21 @@ def deanonymize(anonymized_text: str, anonymization_map: Dict[str, str]) -> str:
             continue
         anonymized_text = anonymized_text.replace(placeholder, original)
     return anonymized_text
+
+
+def unfuck_with_or_without_braces(anonymized_text: str, anonymization_map: Dict[str, str]) -> str:
+    """
+    Restores the original text.
+    anonymization_map here is expected to be Placeholder -> Original.
+    Only processes keys that look like placeholders (start with [ENTITY_).
+    """
+    for placeholder, original in anonymization_map.items():
+        # Skip non-placeholder keys (like _llm_summary, _llm_client, etc.)
+        if not isinstance(placeholder, str) or not placeholder.startswith("[ENTITY_"):
+            continue
+        # Skip if original is not a string (safety check)
+        if not isinstance(original, str):
+            continue
+        anonymized_text = anonymized_text.replace(placeholder, original)
+        anonymized_text = anonymized_text.replace(placeholder[1:-1], original)
+    return anonymized_text

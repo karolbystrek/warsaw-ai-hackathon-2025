@@ -17,7 +17,7 @@ from rq import Queue
 
 from ..config import settings
 from ..database import get_db
-from ..models import EmailMessage, EmailThread
+from ..models import EmailMessage, EmailThread, AnonymizerMapping
 from ..models.thread import SearchBy
 from ..repos.thread_repo import get_threads
 from ..schemas.default import Post, LimitedResponse
@@ -25,6 +25,7 @@ from ..schemas.email import Email, EmailMessageSchema
 from ..schemas.thread import ThreadMessageSchema
 from ..utils.data_parser import parse_email_text
 from ..utils.task import process_emails
+from ..utils.text_anonymizer.core import unfuck_with_or_without_braces
 
 router = APIRouter(
     prefix="",
@@ -328,10 +329,18 @@ async def get_grouped_by(
         "requirements": "_llm_requirements" ,
     }
 
+    anonymization_map = await db.scalars(
+        select(AnonymizerMapping)
+    )
+    anonymization_map = {obj.entity: obj.name for obj in anonymization_map}
+
     for t in threads:
         if t.metadata_ is not None:
             key = cat_map[search_by]
             if key in t.metadata_:
+                string = str(t.metadata_[key])
+                unfucked_string = unfuck_with_or_without_braces(string, anonymization_map)
+                groups.append(unfucked_string)
                 val = t.metadata_[key]
                 # Attempt to parse stringified Python objects (e.g. "['a', 'b']")
                 if isinstance(val, str):

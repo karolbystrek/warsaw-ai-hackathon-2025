@@ -12,7 +12,7 @@ from backend.app.models.anonymizer_mapping import AnonymizerMapping
 from backend.app.schemas.email import EmailMessageSchema
 from backend.app.schemas.thread import ThreadMessageSchema
 from backend.app.utils.mail_unfucker import deanonymize_mails
-from backend.app.utils.text_anonymizer.core import deanonymize
+from backend.app.utils.text_anonymizer.core import deanonymize, unfuck_with_or_without_braces
 
 logger = logging.getLogger("m2k")
 
@@ -46,11 +46,10 @@ async def get_threads(
         anonymization_map = {obj.entity: obj.name for obj in anonymization_map}
 
         # ...existing code...
-        decisions_str = identifiers.get("_llm_decisions")
+        decisions_str = identifiers.get("_llm_decisions", None)
 
         if decisions_str:
-            de_anon_des = deanonymize(decisions_str, anonymization_map)
-            logger.info(de_anon_des)
+            de_anon_des = unfuck_with_or_without_braces(decisions_str, anonymization_map)
             try:
                 parsed = ast.literal_eval(de_anon_des)
             except Exception:
