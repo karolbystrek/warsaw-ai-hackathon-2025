@@ -1,4 +1,5 @@
 import { Box, CssBaseline, ThemeProvider } from '@mui/material';
+import { useState } from 'react';
 import LeftPanel from './components/LeftPanel/LeftPanel';
 import MainPanel from './components/MainPanel/MainPanel';
 import RightPanel from './components/RightPanel/RightPanel';
@@ -22,6 +23,16 @@ function App() {
     toggleRightPanel
   } = useLayout();
 
+  const [selectedGroup, setSelectedGroup] = useState<{ field: string; value: string } | null>(null);
+
+  const handleGroupSelect = (field: string | null, value: string | null) => {
+    if (field && value) {
+      setSelectedGroup({ field, value });
+    } else {
+      setSelectedGroup(null);
+    }
+  };
+
   return (
     <QueryClientProvider client={queryClient}>
       <ThreadsProvider>
@@ -33,6 +44,7 @@ function App() {
               width={leftPanelWidth} 
               onToggle={toggleLeftPanel}
               onResize={handleLeftResize}
+              selectedGroup={selectedGroup}
             />
             
             <MainPanel />
@@ -42,6 +54,7 @@ function App() {
               width={rightPanelWidth} 
               onToggle={toggleRightPanel}
               onResize={handleRightResize}
+              onGroupSelect={handleGroupSelect}
             />
           </Box>
         </ThemeProvider>

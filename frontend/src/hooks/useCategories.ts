@@ -1,19 +1,24 @@
 import { useState, useEffect } from 'react';
 import { API_ENDPOINTS } from '../config/api';
 
-export const useCategories = () => {
+export const useCategories = (selectedGroup: { field: string; value: string } | null = null) => {
   const [categories, setCategories] = useState<string[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [items, setItems] = useState<any[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Fetch available categories on mount
+  // Fetch available categories on mount or when selectedGroup changes
   useEffect(() => {
     const fetchCategories = async () => {
       try {
         setLoading(true);
-        const response = await fetch(API_ENDPOINTS.THREAD.GET_CATEGORIES);
+        let url = API_ENDPOINTS.THREAD.GET_CATEGORIES;
+        if (selectedGroup) {
+          url += `?group_by=${selectedGroup.field}&group_search=${encodeURIComponent(selectedGroup.value)}`;
+        }
+        
+        const response = await fetch(url);
         if (!response.ok) throw new Error('Failed to fetch categories');
         const data = await response.json();
         setCategories(data);
@@ -25,7 +30,7 @@ export const useCategories = () => {
     };
 
     fetchCategories();
-  }, []);
+  }, [selectedGroup]);
 
   // Fetch items when a category is selected
   useEffect(() => {
@@ -37,7 +42,12 @@ export const useCategories = () => {
 
       try {
         setLoading(true);
-        const response = await fetch(`${API_ENDPOINTS.THREAD.GET_GROUPED_ITEMS}?search_by=${selectedCategory}`);
+        let url = `${API_ENDPOINTS.THREAD.GET_GROUPED_ITEMS}?search_by=${selectedCategory}`;
+        if (selectedGroup) {
+          url += `&group_by=${selectedGroup.field}&group_search=${encodeURIComponent(selectedGroup.value)}`;
+        }
+
+        const response = await fetch(url);
         if (!response.ok) throw new Error('Failed to fetch items');
         const data = await response.json();
         setItems(data);
@@ -49,7 +59,7 @@ export const useCategories = () => {
     };
 
     fetchItems();
-  }, [selectedCategory]);
+  }, [selectedCategory, selectedGroup]);
 
   return {
     categories,

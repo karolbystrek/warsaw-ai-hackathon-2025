@@ -19,9 +19,10 @@ type LeftPanelProps = {
   width: number;
   onToggle: () => void;
   onResize: (newWidth: number) => void;
+  selectedGroup: { field: string; value: string } | null;
 };
 
-const LeftPanel = ({ isOpen, width, onToggle, onResize }: LeftPanelProps) => {
+const LeftPanel = ({ isOpen, width, onToggle, onResize, selectedGroup }: LeftPanelProps) => {
   const COLLAPSED_WIDTH = 60;
   const currentWidth = isOpen ? width : COLLAPSED_WIDTH;
   
@@ -32,7 +33,7 @@ const LeftPanel = ({ isOpen, width, onToggle, onResize }: LeftPanelProps) => {
     items, 
     loading,
     error 
-  } = useCategories();
+  } = useCategories(selectedGroup);
 
   const handleMouseDown = (e: React.MouseEvent) => {
     e.preventDefault();

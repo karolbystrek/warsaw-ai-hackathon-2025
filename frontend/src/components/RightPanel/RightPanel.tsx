@@ -13,9 +13,10 @@ type RightPanelProps = {
   width: number;
   onToggle: () => void;
   onResize: (newWidth: number) => void;
+  onGroupSelect: (field: string | null, value: string | null) => void;
 };
 
-const RightPanel = ({ isOpen, width, onToggle, onResize }: RightPanelProps) => {
+const RightPanel = ({ isOpen, width, onToggle, onResize, onGroupSelect }: RightPanelProps) => {
   const COLLAPSED_WIDTH = 60;
   const currentWidth = isOpen ? width : COLLAPSED_WIDTH;
   const [selectedView, setSelectedView] = useState('Projects');
@@ -37,6 +38,14 @@ const RightPanel = ({ isOpen, width, onToggle, onResize }: RightPanelProps) => {
   const handleThreadClick = (thread: Thread) => {
     setSelectedThread(thread);
     setIsModalOpen(true);
+  };
+
+  const handleGroupExpand = (groupName: string | null) => {
+    if (groupName) {
+      onGroupSelect(getSearchBy(selectedView), groupName);
+    } else {
+      onGroupSelect(null, null);
+    }
   };
 
   const handleCloseModal = () => {
@@ -84,6 +93,7 @@ const RightPanel = ({ isOpen, width, onToggle, onResize }: RightPanelProps) => {
             groupedThreads={groupedThreads} 
             filterText={filterText} 
             onThreadClick={handleThreadClick}
+            onGroupExpand={handleGroupExpand}
           />
 
           <RightPanelFilter 

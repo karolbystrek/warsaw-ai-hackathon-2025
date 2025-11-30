@@ -8,13 +8,15 @@ type RightPanelBodyProps = {
   groupedThreads: GroupedThreadResponse;
   filterText: string;
   onThreadClick: (thread: Thread) => void;
+  onGroupExpand: (groupName: string | null) => void;
 };
 
-const RightPanelBody = ({ loading, error, groupedThreads, filterText, onThreadClick }: RightPanelBodyProps) => {
+const RightPanelBody = ({ loading, error, groupedThreads, filterText, onThreadClick, onGroupExpand }: RightPanelBodyProps) => {
   const [expanded, setExpanded] = useState<string | false>(false);
 
-  const handleChange = (panel: string) => (_: React.SyntheticEvent, isExpanded: boolean) => {
+  const handleChange = (panel: string, groupName: string) => (_: React.SyntheticEvent, isExpanded: boolean) => {
     setExpanded(isExpanded ? panel : false);
+    onGroupExpand(isExpanded ? groupName : null);
   };
 
   const renderContent = () => {
@@ -67,7 +69,7 @@ const RightPanelBody = ({ loading, error, groupedThreads, filterText, onThreadCl
             <Accordion 
               key={groupName} 
               expanded={expanded === panelId} 
-              onChange={handleChange(panelId)}
+              onChange={handleChange(panelId, groupName)}
               disableGutters
               elevation={0}
               className="right-panel-accordion"
