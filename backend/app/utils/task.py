@@ -3,6 +3,7 @@ import logging
 from sqlalchemy import select
 from backend.app.database import sessionmanager
 from backend.app.models import EmailMessage, EmailThread
+from backend.app.models.anonymizer_mapping import AnonymizerMapping
 from backend.app.utils.text_anonymizer.core import anonymize
 from backend.app.services.knowledge_base import KnowledgeBase
 from backend.app.services.metadata_extraction_service import MetadataExtractionService
@@ -111,6 +112,31 @@ def process_emails(email_ids: list[int]):
                 reverse_map = {v: k for k, v in thread_anonymization_map.items()}
                 logger.info(f"[THREAD {thread_id}] Reverse mapping created: {len(reverse_map)} placeholders")
                 
+
+                try:
+                    # Pobierz wszystkie istniejące mapowania z bazy do dict (entity -> AnonymizerMapping object)
+                    stmt_map = select(AnonymizerMapping)
+                    result_map = await session.execute(stmt_map)
+                    existing_objs = result_map.scalars().all()
+                    existing_entities = {obj.entity for obj in existing_objs}
+                    logger.info(f"[THREAD {thread_id}] Found {len(existing_entities)} existing anonymizer mappings in DB")
+
+                    # Dodaj tylko te, których jeszcze nie ma
+                    new_count = 0
+                    for placeholder, original in reverse_map.items():
+                        if placeholder not in existing_entities:
+                            session.add(AnonymizerMapping(entity=placeholder, name=original))
+                            new_count += 1
+
+                    logger.info(f"[THREAD {thread_id}] Queued {new_count} new anonymizer mappings for insert")
+                except Exception as e:
+                    logger.warning(f"[THREAD {thread_id}] Error while saving anonymizer mappings: {e}")
+
+
+
+
+
+
                 # KROK 2: Ekstrakcja metadanych przez LLM
                 logger.info(f"[THREAD {thread_id}] STEP 2: Extracting metadata using LLM...")
                 metadata_service = MetadataExtractionService(knowledge_base)
@@ -150,28 +176,31 @@ def process_emails(email_ids: list[int]):
                 logger.info(f"[THREAD {thread_id}] Knowledge base updated and saved")
                 
                 # Połącz mapowanie anonimizacji + metadane LLM w jednym dict
+
+                llm_map = {}
+
                 logger.info(f"[THREAD {thread_id}] STEP 3: Merging anonymization map + LLM metadata...")
-                reverse_map["_llm_summary"] = llm_result.summary
-                reverse_map["_llm_client"] = llm_result.client_name
-                reverse_map["_llm_project"] = llm_result.project_name
-                reverse_map["_llm_category"] = llm_result.category
-                reverse_map["_llm_participants"] = llm_result.participants
-                reverse_map["_llm_is_new_project"] = llm_result.is_new_project
+                llm_map["_llm_summary"] = llm_result.summary
+                llm_map["_llm_client"] = llm_result.client_name
+                llm_map["_llm_project"] = llm_result.project_name
+                llm_map["_llm_category"] = llm_result.category
+                llm_map["_llm_participants"] = llm_result.participants
+                llm_map["_llm_is_new_project"] = llm_result.is_new_project
                 
                 # Dodaj structured data jako stringi JSON
                 if llm_result.deadlines:
-                    reverse_map["_llm_deadlines"] = str([d.dict() for d in llm_result.deadlines])
+                    llm_map["_llm_deadlines"] = str([d.dict() for d in llm_result.deadlines])
                 if llm_result.decisions:
-                    reverse_map["_llm_decisions"] = str([d.dict() for d in llm_result.decisions])
+                    llm_map["_llm_decisions"] = str([d.dict() for d in llm_result.decisions])
                 if llm_result.tasks:
-                    reverse_map["_llm_tasks"] = str([t.dict() for t in llm_result.tasks])
+                    llm_map["_llm_tasks"] = str([t.dict() for t in llm_result.tasks])
                 if llm_result.client_requirements:
-                    reverse_map["_llm_requirements"] = str(llm_result.client_requirements)
+                    llm_map["_llm_requirements"] = str(llm_result.client_requirements)
                 
                 # Dodaj podstawowe metadane
                 if thread_emails:
-                    reverse_map["_original_subject"] = thread_emails[0].topic or ""
-                    reverse_map["_emails_count"] = str(len(thread_emails))
+                    llm_map["_original_subject"] = thread_emails[0].topic or ""
+                    llm_map["_emails_count"] = str(len(thread_emails))
                 
                 logger.info(f"[THREAD {thread_id}] Final metadata_ has {len(reverse_map)} keys")
                 
@@ -183,7 +212,7 @@ def process_emails(email_ids: list[int]):
                 
                 if thread:
                     # Zapisz pełne metadata
-                    thread.metadata_ = reverse_map
+                    thread.metadata_ = llm_map
                     
                     # Zapisz denormalizowane pola dla szybszego wyszukiwania
                     thread.project_name = llm_result.project_name
