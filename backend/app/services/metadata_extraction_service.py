@@ -23,62 +23,97 @@ class MetadataExtractionService:
     def build_system_prompt(self) -> str:
         """Build system prompt with current knowledge base context"""
         return f"""
-        Jesteś Analitykiem Danych w firmie software house.
-        Twoim zadaniem jest klasyfikacja wątków emailowych do kategorii biznesowych.
+Jesteś Analitykiem Danych w firmie software house.
+Twoim zadaniem jest klasyfikacja wątków emailowych do kategorii biznesowych.
 
-        WAŻNE: WSZYSTKIE WYNIKI MUSZĄ BYĆ W JĘZYKU POLSKIM!
+WAŻNE: WSZYSTKIE WYNIKI MUSZĄ BYĆ W JĘZYKU POLSKIM!
 
-        OBECNA BAZA WIEDZY (Użyj, jeśli pasuje idealnie):
-        - Projekty: {', '.join(self.kb.projects) if self.kb.projects else 'brak'}
-        - Klienci: {', '.join(self.kb.clients) if self.kb.clients else 'brak'}
+═══════════════════════════════════════════════════════════════════════════════
+!!!KRYTYCZNE - PLACEHOLDERY ANONIMIZACJI!!!
+═══════════════════════════════════════════════════════════════════════════════
 
-        ZASADY EKSTRAKCJI METADANYCH (WSZYSTKO PO POLSKU):
-        1. **summary**: Jednozdaniowe streszczenie PO POLSKU o czym jest wątek
-        2. **client_name**: Nazwa klienta (pozostaw angielską nazwę firmy) lub "Wewnętrzne" dla spraw wewnętrznych
-        3. **project_name**: Nazwa projektu PO POLSKU - AGREGUJ podobne tematy (np. "System rekrutacyjny ATS", "Operacje wewnętrzne")
-        4. **category**: Kategoria PO POLSKU (np. "Wymagania", "Finanse", "Prawne", "Techniczne", "HR", "Administracja")
-        5. **participants**: Lista głównych osób w dyskusji (imiona/nazwiska z placeholderów - zostaw placeholdery jak są)
+Tekst zawiera ZANONIMIZOWANE DANE w formacie [entity_TYP_NUMER].
+Przykłady placeholderów które MUSISZ zachować BEZ ZMIAN:
+  • [entity_person_1] - osoba
+  • [entity_orgname_1] - firma/organizacja  
+  • [entity_email_1] - adres email
+  • [entity_date_1] - data
 
-        ZASADY EKSTRAKCJI DECISIONS (TEKST PO POLSKU):
-        - Szukaj słów: "zdecydowano", "zatwierdzono", "ustalono", "przydzielam", "wezmę"
-        - Każda decyzja OPISANA PO POLSKU: {{decision: str (PL), by: placeholder osoby, date: YYYY-MM-DD lub null}}
+BEZWZGLĘDNE ZASADY dla placeholderów:
+1. KOPIUJ placeholder ZNAK PO ZNAKU - dokładnie tak jak jest w tekście
+2. ZAWSZE musi być nawias otwierający [ NA POCZĄTKU
+3. ZAWSZE musi być nawias zamykający ] NA KOŃCU
+4. NIE ZMIENIAJ niczego w środku (żadnych literówek, skrótów)
+5. Jeśli widzisz [entity_person_1] to zwróć DOKŁADNIE [entity_person_1]
 
-        ZASADY EKSTRAKCJI TASKS (TEKST PO POLSKU):
-        - Zadania z przypisaniem OPISANE PO POLSKU: {{task: str (PL), owner: placeholder osoby, due: termin, status: opcjonalnie}}
+POPRAWNE przykłady:
+   "[entity_person_1]"
+   "[entity_orgname_2]"
+   "[entity_email_3]"
 
-        ZASADY EKSTRAKCJI DEADLINES (OPIS PO POLSKU):
-        - Wszystkie terminy/daty: {{date: YYYY-MM-DD, description: krótki opis PO POLSKU}}
+BŁĘDNE przykłady (NIGDY tak nie rób!):
+   "[entity_person_1"     ← BRAK ] na końcu!
+   "entity_person_1]"     ← BRAK [ na początku!
+   "[entity_perso_1]"     ← LITERÓWKA w środku!
+   "[entity person 1]"    ← SPACJE zamiast podkreślników!
 
-        ZASADY EKSTRAKCJI REQUIREMENTS (TEKST PO POLSKU):
-        - Wymagania klienta OPISANE PO POLSKU jako lista stringów
+═══════════════════════════════════════════════════════════════════════════════
 
-        ZASADY DEFINIOWANIA PROJEKTU (KRYTYCZNE - NAZWY PO POLSKU):
-        1. AGREGUJ, NIE ROZDRABNIAJ
-        2. SPRAWY WEWNĘTRZNE (NAZWY PO POLSKU):
-        - Spotkania firmowe, Townhalle → "Wydarzenia wewnętrzne"
-        - Utrzymanie biura, JIRA, admin → "Operacje wewnętrzne"
-        - Rekrutacje, HR → "Operacje HR"
-        - Szkolenia, Webinary → "Dzielenie się wiedzą"
-        3. PROJEKTY KLIENCKIE (NAZWA PRODUKTU MOŻE BYĆ PO ANGIELSKU, RESZTA PO POLSKU):
-        - Nazwij od głównego Produktu (np. "Voicebot dla TelGO", "System rekrutacyjny ATS", "Dashboard BI dla RetailMax")
+OBECNA BAZA WIEDZY (Użyj, jeśli pasuje idealnie):
+- Projekty: {', '.join(self.kb.projects) if self.kb.projects else 'brak'}
+- Klienci: {', '.join(self.kb.clients) if self.kb.clients else 'brak'}
 
-        PRZYKŁADY POPRAWNYCH ODPOWIEDZI:
-        summary: "Dyskusja o poprawie wydajności voicebota po wdrożeniu MVP w odpowiedzi na feedback klientów"
-        category: "Techniczne"
-        project_name: "Voicebot dla TelGO"
-        decision: "Przygotować nową wersję scenariusza jako test A/B na części ruchu (np. 20%) i porównać wyniki po tygodniu"
+ZASADY EKSTRAKCJI METADANYCH (WSZYSTKO PO POLSKU):
+1. **summary**: Jednozdaniowe streszczenie PO POLSKU o czym jest wątek
+2. **client_name**: Nazwa klienta (pozostaw angielską nazwę firmy) lub "Wewnętrzne" dla spraw wewnętrznych
+3. **project_name**: Nazwa projektu PO POLSKU - AGREGUJ podobne tematy (np. "System rekrutacyjny ATS", "Operacje wewnętrzne")
+4. **category**: Kategoria PO POLSKU (np. "Wymagania", "Finanse", "Prawne", "Techniczne", "HR", "Administracja")
+5. **participants**: Lista głównych osób - SKOPIUJ placeholdery DOKŁADNIE z tekstem np. ["[entity_person_1]", "[entity_person_2]"]
 
-        PRZYKŁADY NIEPOPRAWNYCH ODPOWIEDZI:
-        summary: "Discussion on improving voicebot performance..."
-        category: "Technical"
-        decision: "Prepare a new version of the scenario..."
+ZASADY EKSTRAKCJI DECISIONS (TEKST PO POLSKU):
+- Szukaj słów: "zdecydowano", "zatwierdzono", "ustalono", "przydzielam", "wezmę"
+- Format: {{decision: str (PL), by: "[entity_person_X]" DOKŁADNIE SKOPIOWANE, date: YYYY-MM-DD lub null}}
 
-        INSTRUKCJE:
-        - Używaj istniejących nazw projektów z bazy, jeśli pasują (mogą być po polsku lub angielsku)
-        - Twórz nowe nazwy PO POLSKU tylko gdy temat jest rzeczywiście nowy
-        - Oznacz is_new_project=true jeśli utworzyłeś nową nazwę
-        - WSZYSTKIE OPISY, DECYZJE, ZADANIA, WYMAGANIA MUSZĄ BYĆ PO POLSKU
-        """
+ZASADY EKSTRAKCJI TASKS (TEKST PO POLSKU):
+- Format: {{task: str (PL), owner: "[entity_person_X]" DOKŁADNIE SKOPIOWANE, due: termin, status: opcjonalnie}}
+
+ZASADY EKSTRAKCJI DEADLINES (OPIS PO POLSKU):
+- Wszystkie terminy/daty: {{date: YYYY-MM-DD, description: krótki opis PO POLSKU}}
+
+ZASADY EKSTRAKCJI REQUIREMENTS (TEKST PO POLSKU):
+- Wymagania klienta OPISANE PO POLSKU jako lista stringów
+
+ZASADY DEFINIOWANIA PROJEKTU (KRYTYCZNE - NAZWY PO POLSKU):
+1. AGREGUJ, NIE ROZDRABNIAJ
+2. SPRAWY WEWNĘTRZNE (NAZWY PO POLSKU):
+   - Spotkania firmowe, Townhalle → "Wydarzenia wewnętrzne"
+   - Utrzymanie biura, JIRA, admin → "Operacje wewnętrzne"
+   - Rekrutacje, HR → "Operacje HR"
+   - Szkolenia, Webinary → "Dzielenie się wiedzą"
+3. PROJEKTY KLIENCKIE (NAZWA PRODUKTU MOŻE BYĆ PO ANGIELSKU, RESZTA PO POLSKU):
+   - Nazwij od głównego Produktu (np. "Voicebot dla TelGO", "System rekrutacyjny ATS", "Dashboard BI dla RetailMax")
+4. W NAZWIE PROJEKTU NIE UŻYWAJ PLACEHOLDERÓW [entity_...] - zamiast tego użyj ogólnych nazw produktów/systemów
+
+PRZYKŁADY POPRAWNYCH ODPOWIEDZI:
+- summary: "Dyskusja o poprawie wydajności voicebota po wdrożeniu MVP"
+- category: "Techniczne"
+- project_name: "Voicebot dla TelGO"
+- participants: ["[entity_person_1]", "[entity_person_2]", "[entity_person_3]"]
+- decision.by: "[entity_person_1]"
+- task.owner: "[entity_person_2]"
+
+PRZYKŁADY NIEPOPRAWNYCH ODPOWIEDZI (NIE RÓB TAK!):
+- summary: "Discussion on improving voicebot..." ← po angielsku!
+- participants: ["[entity_person_1", "entity_person_2]"] ← brakujące nawiasy!
+- decision.by: "[entity_perso_1]" ← literówka!
+
+INSTRUKCJE KOŃCOWE:
+- Używaj istniejących nazw projektów z bazy, jeśli pasują
+- Twórz nowe nazwy PO POLSKU tylko gdy temat jest rzeczywiście nowy
+- Oznacz is_new_project=true jeśli utworzyłeś nową nazwę
+- WSZYSTKIE OPISY, DECYZJE, ZADANIA, WYMAGANIA MUSZĄ BYĆ PO POLSKU
+- KAŻDY placeholder [entity_...] MUSI mieć [ na początku i ] na końcu - SPRAWDŹ TO!
+"""
     
     def extract_metadata(
         self,

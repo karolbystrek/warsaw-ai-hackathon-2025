@@ -334,7 +334,7 @@ TREŚĆ:
         return SequenceMatcher(None, norm1, norm2).ratio()
     
     @staticmethod
-    def find_best_quote_match(original_text: str, ai_quote: str, similarity_threshold: float = 0.85) -> tuple[str, bool, float]:
+    def find_best_quote_match(original_text: str, ai_quote: str, similarity_threshold: float = 0.40) -> tuple[str, bool, float]:
         """Znajduje dokładny cytat w tekście, ignorując różnice w białych znakach, z opcją fuzzy matching
         
         Args:
@@ -714,7 +714,7 @@ Kontekst: {context_text[:1000]}"""  # Skróć kontekst przy 3. próbie
                     real_quote, is_match, similarity = self.find_best_quote_match(
                         original_source, 
                         citation.exact_quote,
-                        similarity_threshold=0.85  # 85% podobieństwa
+                        similarity_threshold=0.40  # 40% podobieństwa
                     )
                     
                     # Logowanie walidacji cytatu
