@@ -382,6 +382,9 @@ async def get_grouped_by_v2(
         "requirements": "_llm_requirements" ,
     }
 
+    if search_by not in cat_map:
+        return []
+
     anonymization_map = await db.scalars(
         select(AnonymizerMapping)
     )

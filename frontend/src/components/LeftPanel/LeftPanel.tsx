@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { 
   Box, 
   Paper, 
@@ -13,6 +14,9 @@ import LeftPanelHeader from './LeftPanelHeader';
 import './LeftPanel.css';
 import { useCategories } from '../../hooks/useCategories';
 import { ItemRenderer } from './ItemRenderers';
+import ThreadModal from '../ChatInterface/ThreadModal';
+import { API_ENDPOINTS } from '../../config/api';
+import type { Thread } from '../../types/thread';
 
 type LeftPanelProps = {
   isOpen: boolean;
@@ -35,6 +39,10 @@ const LeftPanel = ({ isOpen, width, onToggle, onResize, selectedGroup }: LeftPan
     error 
   } = useCategories(selectedGroup);
 
+  const [selectedThread, setSelectedThread] = useState<Thread | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [threadLoading, setThreadLoading] = useState(false);
+
   const handleMouseDown = (e: React.MouseEvent) => {
     e.preventDefault();
     document.addEventListener('mousemove', handleMouseMove);
@@ -52,6 +60,27 @@ const LeftPanel = ({ isOpen, width, onToggle, onResize, selectedGroup }: LeftPan
 
   const handleCategoryChange = (event: SelectChangeEvent) => {
     setSelectedCategory(event.target.value as string);
+  };
+
+  const handleItemClick = async (threadId: number) => {
+    try {
+      setThreadLoading(true);
+      const response = await fetch(`${API_ENDPOINTS.THREAD.GET_THREAD}/${threadId}`);
+      if (!response.ok) throw new Error('Failed to fetch thread details');
+      const data = await response.json();
+      setSelectedThread(data);
+      setIsModalOpen(true);
+    } catch (err) {
+      console.error('Error fetching thread:', err);
+      // Optionally handle error state here
+    } finally {
+      setThreadLoading(false);
+    }
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setSelectedThread(null);
   };
 
   return (
@@ -109,7 +138,12 @@ const LeftPanel = ({ isOpen, width, onToggle, onResize, selectedGroup }: LeftPan
               {!loading && !error && selectedCategory && items.length > 0 && (
                 <Box>
                   {items.map((item, index) => (
-                    <ItemRenderer key={index} item={item} category={selectedCategory} />
+                    <ItemRenderer 
+                      key={index} 
+                      item={item} 
+                      category={selectedCategory} 
+                      onItemClick={handleItemClick}
+                    />
                   ))}
                 </Box>
               )}
@@ -118,6 +152,12 @@ const LeftPanel = ({ isOpen, width, onToggle, onResize, selectedGroup }: LeftPan
           </>
         )}
       </Paper>
+
+      <ThreadModal 
+        open={isModalOpen} 
+        onClose={handleCloseModal} 
+        thread={selectedThread} 
+      />
     </>
   );
 };

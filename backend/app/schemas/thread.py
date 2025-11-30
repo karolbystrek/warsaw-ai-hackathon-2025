@@ -8,7 +8,7 @@ from backend.app.schemas.email import EmailMessageSchema
 
 class ThreadGrouped(BaseModel):
     thread_id: int = Field(..., example=10)
-    content: dict[str, Any] = Field(...)
+    content: Any = Field(...)
 
 
 class ThreadMessageSchema(BaseModel):

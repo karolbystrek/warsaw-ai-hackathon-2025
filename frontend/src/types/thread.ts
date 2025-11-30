@@ -34,3 +34,8 @@ export const SearchBy = {
 } as const;
 
 export type SearchBy = typeof SearchBy[keyof typeof SearchBy];
+
+export type ThreadGrouped = {
+  thread_id: number;
+  content: any;
+};

@@ -13,20 +13,36 @@ import PersonIcon from '@mui/icons-material/Person';
 import DescriptionIcon from '@mui/icons-material/Description';
 
 type ItemRendererProps = {
-  item: any;
+  item: any; // Actually ThreadGrouped
   category: string;
+  onItemClick: (threadId: number) => void;
 };
 
-export const ItemRenderer: React.FC<ItemRendererProps> = ({ item, category }) => {
-  // item is now expected to be the raw object/array/string from backend
+export const ItemRenderer: React.FC<ItemRendererProps> = ({ item, category, onItemClick }) => {
+  // item is now { thread_id: number, content: any }
+  const { content, thread_id } = item;
 
   // Helper to ensure we have an array if expected
   const asArray = (val: any) => Array.isArray(val) ? val : [val];
 
+  const handleCardClick = () => {
+    onItemClick(thread_id);
+  };
+
+  const cardStyle = { 
+    mb: 1, 
+    bgcolor: 'background.paper', 
+    cursor: 'pointer',
+    transition: 'background-color 0.2s',
+    '&:hover': {
+      bgcolor: 'action.hover'
+    }
+  };
+
   // 1. Deadlines
   if (category === 'deadlines') {
     // Expected: [{'date': '...', 'description': '...'}]
-    const deadlines = asArray(item);
+    const deadlines = asArray(content);
     return (
       <Box sx={{ mb: 1 }}>
         {deadlines.map((deadline: any, i: number) => {
@@ -36,7 +52,7 @@ export const ItemRenderer: React.FC<ItemRendererProps> = ({ item, category }) =>
            const isValidDate = !isNaN(date.getTime());
 
            return (
-            <Card key={i} variant="outlined" sx={{ mb: 1, bgcolor: 'background.paper' }}>
+            <Card key={i} variant="outlined" sx={cardStyle} onClick={handleCardClick}>
               <CardContent sx={{ p: 1.5, '&:last-child': { pb: 1.5 } }}>
                 <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
                   <EventIcon color="primary" fontSize="small" sx={{ mt: 0.3 }} />
@@ -62,11 +78,11 @@ export const ItemRenderer: React.FC<ItemRendererProps> = ({ item, category }) =>
   // 2. Tasks
   if (category === 'tasks') {
     // Expected: [{'task': '...', 'owner': '...', 'due': ..., 'status': ...}]
-    const tasks = asArray(item);
+    const tasks = asArray(content);
     return (
       <Box sx={{ mb: 1 }}>
         {tasks.map((task: any, i: number) => (
-          <Card key={i} variant="outlined" sx={{ mb: 1, bgcolor: 'background.paper' }}>
+          <Card key={i} variant="outlined" sx={cardStyle} onClick={handleCardClick}>
             <CardContent sx={{ p: 1.5, '&:last-child': { pb: 1.5 } }}>
               <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
                 <AssignmentIcon color="secondary" fontSize="small" sx={{ mt: 0.3 }} />
@@ -103,11 +119,11 @@ export const ItemRenderer: React.FC<ItemRendererProps> = ({ item, category }) =>
   // 3. Decisions
   if (category === 'decisions') {
     // Expected: [{'decision': '...', 'by': '...', 'date': '...'}]
-    const decisions = asArray(item);
+    const decisions = asArray(content);
     return (
       <Box sx={{ mb: 1 }}>
         {decisions.map((decision: any, i: number) => (
-          <Card key={i} variant="outlined" sx={{ mb: 1, bgcolor: 'background.paper' }}>
+          <Card key={i} variant="outlined" sx={cardStyle} onClick={handleCardClick}>
             <CardContent sx={{ p: 1.5, '&:last-child': { pb: 1.5 } }}>
               <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
                 <GavelIcon color="warning" fontSize="small" sx={{ mt: 0.3 }} />
@@ -147,14 +163,12 @@ export const ItemRenderer: React.FC<ItemRendererProps> = ({ item, category }) =>
     );
   }
 
-
-
   // 5. Requirements
   if (category === 'requirements') {
     // Expected: ['Req 1', 'Req 2']
-    const reqs = asArray(item);
+    const reqs = asArray(content);
     return (
-      <Card variant="outlined" sx={{ mb: 1, bgcolor: 'background.paper' }}>
+      <Card variant="outlined" sx={cardStyle} onClick={handleCardClick}>
         <CardContent sx={{ p: 1.5, '&:last-child': { pb: 1.5 } }}>
           <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
              <DescriptionIcon color="info" fontSize="small" sx={{ mt: 0.3 }} />
@@ -175,10 +189,10 @@ export const ItemRenderer: React.FC<ItemRendererProps> = ({ item, category }) =>
 
   // Default Renderer (e.g. project_name, summary)
   return (
-    <Card variant="outlined" sx={{ mb: 1, bgcolor: 'background.paper' }}>
+    <Card variant="outlined" sx={cardStyle} onClick={handleCardClick}>
       <CardContent sx={{ p: 1.5, '&:last-child': { pb: 1.5 } }}>
         <Typography variant="body2" sx={{ lineHeight: 1.4, wordBreak: 'break-word' }}>
-           {typeof item === 'object' ? JSON.stringify(item, null, 2) : String(item)}
+           {typeof content === 'object' ? JSON.stringify(content, null, 2) : String(content)}
         </Typography>
       </CardContent>
     </Card>
