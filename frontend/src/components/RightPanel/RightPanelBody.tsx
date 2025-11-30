@@ -1,5 +1,5 @@
 import { Box, CircularProgress, Typography, List, ListItem, ListItemText, Accordion, AccordionSummary, AccordionDetails, Icon } from '@mui/material';
-import type { GroupedThreadResponse } from '../../types/thread';
+import type { GroupedThreadResponse, Thread } from '../../types/thread';
 import { useState } from 'react';
 
 type RightPanelBodyProps = {
@@ -7,9 +7,10 @@ type RightPanelBodyProps = {
   error: string | null;
   groupedThreads: GroupedThreadResponse;
   filterText: string;
+  onThreadClick: (thread: Thread) => void;
 };
 
-const RightPanelBody = ({ loading, error, groupedThreads, filterText }: RightPanelBodyProps) => {
+const RightPanelBody = ({ loading, error, groupedThreads, filterText, onThreadClick }: RightPanelBodyProps) => {
   const [expanded, setExpanded] = useState<string | false>(false);
 
   const handleChange = (panel: string) => (_: React.SyntheticEvent, isExpanded: boolean) => {
@@ -105,7 +106,11 @@ const RightPanelBody = ({ loading, error, groupedThreads, filterText }: RightPan
               <AccordionDetails className="right-panel-accordion-details">
                 <List disablePadding>
                   {filteredGroupThreads.map((thread) => (
-                    <ListItem key={thread.thread_id} className="right-panel-list-item">
+                    <ListItem 
+                      key={thread.thread_id} 
+                      className="right-panel-list-item"
+                      onClick={() => onThreadClick(thread)}
+                    >
                       <ListItemText
                         primary={
                           <Typography variant="subtitle2" className="thread-title">

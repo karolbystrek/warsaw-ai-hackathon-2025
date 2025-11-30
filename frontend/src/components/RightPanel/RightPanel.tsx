@@ -1,10 +1,11 @@
 import { Paper, Box, IconButton, Icon } from '@mui/material';
 import { useState } from 'react';
 import { useThreads } from '../../hooks/useThreads';
-import { SearchBy } from '../../types/thread';
+import { SearchBy, type Thread } from '../../types/thread';
 import RightPanelHeader from './RightPanelHeader';
 import RightPanelBody from './RightPanelBody';
 import RightPanelFilter from './RightPanelFilter';
+import ThreadModal from '../ChatInterface/ThreadModal';
 import './RightPanel.css';
 
 type RightPanelProps = {
@@ -19,6 +20,8 @@ const RightPanel = ({ isOpen, width, onToggle, onResize }: RightPanelProps) => {
   const currentWidth = isOpen ? width : COLLAPSED_WIDTH;
   const [selectedView, setSelectedView] = useState('Projects');
   const [filterText, setFilterText] = useState('');
+  const [selectedThread, setSelectedThread] = useState<Thread | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const getSearchBy = (view: string): SearchBy => {
     switch (view) {
@@ -30,6 +33,16 @@ const RightPanel = ({ isOpen, width, onToggle, onResize }: RightPanelProps) => {
   };
 
   const { groupedThreads, loading, error } = useThreads(getSearchBy(selectedView));
+
+  const handleThreadClick = (thread: Thread) => {
+    setSelectedThread(thread);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setSelectedThread(null);
+  };
 
   const handleMouseDown = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -71,6 +84,7 @@ const RightPanel = ({ isOpen, width, onToggle, onResize }: RightPanelProps) => {
             error={error} 
             groupedThreads={groupedThreads} 
             filterText={filterText} 
+            onThreadClick={handleThreadClick}
           />
 
           <RightPanelFilter 
@@ -85,6 +99,12 @@ const RightPanel = ({ isOpen, width, onToggle, onResize }: RightPanelProps) => {
           </IconButton>
         </Box>
       )}
+
+      <ThreadModal 
+        open={isModalOpen} 
+        onClose={handleCloseModal} 
+        thread={selectedThread} 
+      />
     </Paper>
   );
 };
