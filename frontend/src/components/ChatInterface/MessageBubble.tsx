@@ -29,20 +29,12 @@ const MessageBubble = ({ message }: MessageBubbleProps) => {
 
   const findBestMatch = (text: string, quote: string): string | null => {
     if (!text || !quote) {
-      console.warn('[MessageBubble] findBestMatch: pusty text lub quote');
       return null;
     }
-
-    console.log('[MessageBubble] findBestMatch - szukam cytatu:', {
-      quoteLength: quote.length,
-      quotePreview: quote.substring(0, 100) + (quote.length > 100 ? '...' : ''),
-      textLength: text.length,
-    });
 
     // Backend zwraca już dokładny cytat ze źródła (z \n, wcięciami, etc.)
     // Możemy użyć prostego includes
     if (text.includes(quote)) {
-      console.log('[MessageBubble] ✓ Znaleziono dokładny match (includes)');
       return quote;
     }
 
@@ -55,24 +47,14 @@ const MessageBubble = ({ message }: MessageBubbleProps) => {
     const normQuote = normalize(quote);
 
     if (normText.includes(normQuote)) {
-      console.log('[MessageBubble] ✓ Znaleziono po normalizacji');
       // Znaleziono po normalizacji - zwróć oryginalny cytat
       return quote;
     }
 
-    console.warn('[MessageBubble] ✗ Nie znaleziono cytatu (ani dokładnie, ani po normalizacji)');
     return null;
   };
 
   const handleCitationClick = (citation: Citation) => {
-    console.log('\n[MessageBubble] ═══ KLIKNIĘTO CYTAT ═══');
-    console.log('[MessageBubble] Citation:', {
-      source_file: citation.source_file,
-      thread_id: citation.thread_id,
-      quoteLength: citation.exact_quote.length,
-      quotePreview: citation.exact_quote.substring(0, 150) + (citation.exact_quote.length > 150 ? '...' : ''),
-    });
-    console.log('[MessageBubble] Dostępne threads:', message.threads?.length || 0);
 
     // Get ALL citations for this thread (grouped)
     const allCitationsForThread = citationsByThread[citation.thread_id] || [citation];
@@ -87,15 +69,11 @@ const MessageBubble = ({ message }: MessageBubbleProps) => {
     if (message.threads) {
       for (let i = 0; i < message.threads.length; i++) {
         const thread = message.threads[i];
-        console.log(`[MessageBubble] Sprawdzam thread ${i+1}/${message.threads.length}:`, {
-          thread_id: thread.thread_id,
-          emails_count: thread.emails.length,
-        });
         
         // Search ONLY in email contents (not in metadata)
         const allEmailContent = thread.emails.map(email => email.content || '').join('\n---\n');
-        console.log(`[MessageBubble] Email content length: ${allEmailContent.length}`);
         
+
         // Try to find ALL quotes in email contents
         let foundAny = false;
         for (const quote of allQuotes) {
@@ -108,8 +86,6 @@ const MessageBubble = ({ message }: MessageBubbleProps) => {
         
         if (foundAny) {
           console.log(`[MessageBubble] ✓ Znaleziono ${matchedHighlights.length} matchów w thread ${thread.thread_id}`);
-          foundThread = thread;
-          break;
         } else {
           console.log(`[MessageBubble] ✗ Brak matchów w thread ${thread.thread_id}`);
         }
@@ -122,19 +98,16 @@ const MessageBubble = ({ message }: MessageBubbleProps) => {
         setHighlightTexts(matchedHighlights);
         setIsThreadModalOpen(true);
     } else {
-        console.log('[MessageBubble] Próba fallback: szukamy po thread_id');
         // Fallback: try to match by thread_id if available
         const threadById = message.threads?.find(t => 
             t.thread_id.toString() === citation.thread_id
         );
 
         if (threadById) {
-             console.log('[MessageBubble] ✓ Znaleziono po thread_id:', citation.thread_id);
              setSelectedThread(threadById);
              setHighlightTexts(allQuotes); // Use all quotes for this thread
              setIsThreadModalOpen(true);
         } else {
-            console.warn('[MessageBubble] ✗ PORAŻKA - nie znaleziono threadu. Pokazuję modal z cytatem.');
             // Last resort: show citation modal
             setSelectedCitation(citation);
             setIsModalOpen(true);
