@@ -1,3 +1,4 @@
+import ast
 import logging
 from itertools import groupby
 from operator import attrgetter
@@ -257,3 +258,92 @@ async def closest_decision(
 
     grouped = await get_threads(db, [closest.id])
     return grouped[0]
+
+
+@router.get(
+    "/grouped/categories",
+    tags=[],
+    response_model=list[str],
+    summary="Get all possible categories",
+)
+async def get_grouped_by_categories(
+        group_by: Optional[SearchBy] = Query(default=None),
+        group_search: Optional[str] = Query(default=None),
+        db: AsyncSession = Depends(get_db)
+):
+    query = select(EmailThread)
+    # Resolve the dynamic column
+    if group_by is not None and group_search is not None:
+        query = query.where(EmailThread.__mapper__.c[group_by].ilike(group_search))
+
+    threads = await db.scalars(query)
+    threads = threads.all()
+
+    categories = set()
+
+    for t in threads:
+        categories.update(t.metadata_.keys() if t.metadata_ is not None else "")
+
+    cat_map = {
+          "_llm_summary": "summary",
+          "_llm_client": "client_name",
+          "_llm_project": "project_name",
+          "_llm_category": "category",
+          "_llm_participants": "participants",
+          "_llm_is_new_project": "is_new_project",
+          "_llm_deadlines": "deadlines",
+          "_llm_decisions": "decisions",
+          "_llm_tasks": "tasks",
+          "_llm_requirements": "requirements",
+          "_original_subject": "_original_subject",
+          "_emails_count": "_emails_count"
+        }
+
+    return [cat_map.get(c, c) for c in categories]
+
+
+@router.get(
+    "/grouped",
+    tags=[],
+    response_model=list[str],
+    summary="Get all threads grouped by a field (SearchBy)",
+)
+async def get_grouped_by(
+        group_by: Optional[SearchBy] = Query(default=None),
+        group_search: Optional[str] = Query(default=None),
+        search_by: Optional[str] = Query(default=None),
+        db: AsyncSession = Depends(get_db)
+):
+    query = select(EmailThread)
+    # Resolve the dynamic column
+    if group_by is not None and group_search is not None:
+        query = query.where(EmailThread.__mapper__.c[group_by].ilike(group_search))
+
+    # Query all threads with that field (even None)
+    threads = await db.scalars(query)
+    threads = threads.all()
+
+    groups = list()
+
+    cat_map = {
+        "summary": "_llm_summary" ,
+        "client_name": "_llm_client" ,
+        "project_name": "_llm_project" ,
+        "category": "_llm_category" ,
+        "participants": "_llm_participants" ,
+        "is_new_project": "_llm_is_new_project" ,
+        "deadlines": "_llm_deadlines" ,
+        "decisions": "_llm_decisions" ,
+        "tasks": "_llm_tasks" ,
+        "requirements": "_llm_requirements" ,
+        "_original_subject": "_original_subject" ,
+         "_emails_count": "_emails_count"
+    }
+
+    for t in threads:
+        if t.metadata_ is not None:
+            key = cat_map[search_by]
+            if key in t.metadata_:
+                groups.append(str(t.metadata_[key]))
+
+    return groups
