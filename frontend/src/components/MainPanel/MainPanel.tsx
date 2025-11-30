@@ -8,7 +8,7 @@ type MainPanelProps = {
 };
 
 const MainPanel = ({ selectedGroup }: MainPanelProps) => {
-  const { messages, isLoading, error, sendMessage } = useChat();
+  const { messages, isLoading, error, sendMessage, resetChat } = useChat();
 
   const handleExport = () => {
     const exportData = messages.map(msg => ({
@@ -72,6 +72,11 @@ const MainPanel = ({ selectedGroup }: MainPanelProps) => {
         </Box>
         
         <Box>
+          <Tooltip title="Reset conversation">
+            <IconButton onClick={resetChat} color="inherit" sx={{ mr: 1 }}>
+              <Icon baseClassName="material-symbols-outlined">restart_alt</Icon>
+            </IconButton>
+          </Tooltip>
           <Tooltip title="Export conversation">
             <IconButton onClick={handleExport} color="inherit">
               <Icon baseClassName="material-symbols-outlined">ios_share</Icon>

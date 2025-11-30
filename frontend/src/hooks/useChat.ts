@@ -12,6 +12,7 @@ type UseChatReturn = {
   error: string | null;
   sendMessage: (content: string) => Promise<void>;
   addMessage: (message: Message) => void;
+  resetChat: () => void;
 };
 
 export const useChat = (): UseChatReturn => {
@@ -77,11 +78,17 @@ export const useChat = (): UseChatReturn => {
     }
   };
 
+  const resetChat = () => {
+    setMessages([]);
+    setError(null);
+  };
+
   return {
     messages,
     isLoading,
     error,
     sendMessage,
     addMessage,
+    resetChat,
   };
 };
