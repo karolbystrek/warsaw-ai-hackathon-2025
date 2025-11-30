@@ -340,17 +340,15 @@ async def get_grouped_by(
             if key in t.metadata_:
                 string = str(t.metadata_[key])
                 unfucked_string = unfuck_with_or_without_braces(string, anonymization_map)
-                groups.append(unfucked_string)
-                val = t.metadata_[key]
                 # Attempt to parse stringified Python objects (e.g. "['a', 'b']")
-                if isinstance(val, str):
+                if isinstance(unfucked_string, str):
                     try:
-                        stripped = val.strip()
+                        stripped = unfucked_string.strip()
                         if (stripped.startswith('[') and stripped.endswith(']')) or \
                            (stripped.startswith('{') and stripped.endswith('}')):
-                            val = ast.literal_eval(val)
+                            unfucked_string = ast.literal_eval(unfucked_string)
                     except (ValueError, SyntaxError):
                         pass
-                groups.append(val)
+                groups.append(unfucked_string)
 
     return groups
