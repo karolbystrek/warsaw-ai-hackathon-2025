@@ -47,7 +47,7 @@ function App() {
               selectedGroup={selectedGroup}
             />
             
-            <MainPanel />
+            <MainPanel selectedGroup={selectedGroup} />
             
             <RightPanel 
               isOpen={isRightOpen} 

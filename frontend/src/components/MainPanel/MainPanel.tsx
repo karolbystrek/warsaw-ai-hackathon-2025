@@ -3,7 +3,11 @@ import ChatInterface from '../ChatInterface/ChatInterface';
 import { useChat } from '../../hooks/useChat';
 import './MainPanel.css';
 
-const MainPanel = () => {
+type MainPanelProps = {
+  selectedGroup: { field: string; value: string } | null;
+};
+
+const MainPanel = ({ selectedGroup }: MainPanelProps) => {
   const { messages, isLoading, error, sendMessage } = useChat();
 
   const handleExport = () => {
@@ -47,8 +51,23 @@ const MainPanel = () => {
       {/* Header / Toolbar */}
       <Box className="main-panel-header">
         <Box className="main-panel-header-left">
-          <Typography variant="h6" className="main-panel-title">
-            Mail2Knowledge
+          <Typography 
+            variant="h5" 
+            className="main-panel-title"
+            key={selectedGroup ? selectedGroup.value : 'default'}
+            sx={{
+              fontWeight: 700,
+              background: 'linear-gradient(90deg, #4285F4, #9B72CB, #5B5FC7, #4285F4)',
+              backgroundSize: '300% 300%',
+              backgroundPosition: '0% 50%',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              letterSpacing: '0.5px',
+              textShadow: '0px 2px 4px rgba(0,0,0,0.1)',
+              animation: 'gradient-shift 3s ease'
+            }}
+          >
+            {selectedGroup ? selectedGroup.value : 'Select a project to start'}
           </Typography>
         </Box>
         

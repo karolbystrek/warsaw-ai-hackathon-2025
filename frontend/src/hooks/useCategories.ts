@@ -8,7 +8,6 @@ export const useCategories = (selectedGroup: { field: string; value: string } | 
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Fetch available categories on mount or when selectedGroup changes
   useEffect(() => {
     const fetchCategories = async () => {
       try {
@@ -32,7 +31,6 @@ export const useCategories = (selectedGroup: { field: string; value: string } | 
     fetchCategories();
   }, [selectedGroup]);
 
-  // Fetch items when a category is selected
   useEffect(() => {
     const fetchItems = async () => {
       if (!selectedCategory) {
