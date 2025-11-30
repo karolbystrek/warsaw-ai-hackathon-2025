@@ -357,7 +357,7 @@ async def get_grouped_by(
 @router.get(
     "/groupedv2",
     tags=[],
-    response_model=ThreadGrouped,
+    response_model=list[ThreadGrouped],
     summary="Get all threads grouped by a field (SearchBy) v2",
 )
 async def get_grouped_by_v2(
@@ -375,8 +375,6 @@ async def get_grouped_by_v2(
     threads = await db.scalars(query)
     threads = threads.all()
 
-    groups = list()
-
     cat_map = {
         "deadlines": "_llm_deadlines" ,
         "decisions": "_llm_decisions" ,
@@ -388,6 +386,8 @@ async def get_grouped_by_v2(
         select(AnonymizerMapping)
     )
     anonymization_map = {obj.entity: obj.name for obj in anonymization_map}
+
+    new_threads: list[ThreadGrouped] = list()
 
     for t in threads:
         if t.metadata_ is not None:
@@ -404,6 +404,11 @@ async def get_grouped_by_v2(
                             unfucked_string = ast.literal_eval(unfucked_string)
                     except (ValueError, SyntaxError):
                         pass
-                groups.append(unfucked_string)
+                new_threads.append(
+                    ThreadGrouped(
+                        thread_id=t.id,
+                        content=unfucked_string
+                    )
+                )
 
-    return groups
+    return new_threads
