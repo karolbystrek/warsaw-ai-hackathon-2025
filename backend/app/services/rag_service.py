@@ -57,6 +57,88 @@ class RAGService:
         )
         return response.data[0].embedding
 
+    def rewrite_query_with_context(self, query: str, conversation_history: List[Dict]) -> str:
+        """Przepisuje pytanie użytkownika jako samodzielne zapytanie, uwzględniając kontekst historii konwersacji.
+        
+        Args:
+            query: Aktualne pytanie użytkownika
+            conversation_history: Historia konwersacji
+            
+        Returns:
+            Przepisane pytanie jako samodzielne zapytanie (standalone query)
+        """
+        if not conversation_history:
+            return query
+        
+        # Weź tylko ostatnie 2-3 pary pytanie-odpowiedź (max 6 wiadomości)
+        recent_history = conversation_history[-6:]
+        
+        # Zbuduj kontekst z historii (bez cytatów, tylko meritum)
+        history_text = ""
+        for msg in recent_history:
+            role = msg.get('role', '')
+            content = msg.get('content', '')
+            
+            # Usuń cytaty z odpowiedzi asystenta
+            if role == 'assistant' and '[CYTATY Z POPRZEDNIEJ ODPOWIEDZI]:' in content:
+                content = content.split('[CYTATY Z POPRZEDNIEJ ODPOWIEDZI]:')[0].strip()
+            
+            # Skróć długie odpowiedzi
+            if len(content) > 300:
+                content = content[:300] + "..."
+            
+            if role == 'user':
+                history_text += f"Użytkownik zapytał: {content}\n"
+            elif role == 'assistant':
+                history_text += f"Asystent odpowiedział: {content}\n"
+        
+        # System prompt dla query rewriting
+        rewrite_prompt = f"""Przepisz poniższe pytanie użytkownika jako samodzielne, kompletne zapytanie, uwzględniając kontekst poprzedniej konwersacji.
+
+HISTORIA KONWERSACJI:
+{history_text}
+
+AKTUALNE PYTANIE: {query}
+
+ZASADY:
+1. Jeśli pytanie odnosi się do czegoś z poprzedniej konwersacji (np. "a co z tym?", "powiedz więcej", "jaki był deadline?"), 
+   dodaj konkretny kontekst z historii.
+2. Przepisane pytanie powinno być zrozumiałe samo w sobie, bez potrzeby czytania historii.
+3. Zachowaj język polski.
+4. Bądź zwięzły - maksymalnie 2-3 zdania.
+5. Zwróć TYLKO przepisane pytanie, bez żadnych dodatkowych komentarzy.
+
+PRZEPISANE PYTANIE:"""
+
+        try:
+            response = self.client_llm.chat.completions.create(
+                model="speakleash/Bielik-11B-v2.6-Instruct",
+                messages=[
+                    {"role": "system", "content": "Jesteś asystentem pomocnym w przepisywaniu pytań. Zwracasz tylko przepisane pytanie, bez dodatkowych komentarzy."},
+                    {"role": "user", "content": rewrite_prompt}
+                ],
+                temperature=0.3,
+                max_tokens=200
+            )
+            
+            rewritten = response.choices[0].message.content.strip()
+            
+            # Usuń ewentualne ozdobniki (cudzysłowy, "Przepisane pytanie:" itp.)
+            rewritten = rewritten.strip('"\'')
+            if rewritten.startswith("Przepisane pytanie:"):
+                rewritten = rewritten[len("Przepisane pytanie:"):].strip()
+            
+            print(f"[RAG Query Rewriting]")
+            print(f"  Oryginalne pytanie: {query}")
+            print(f"  Przepisane pytanie: {rewritten}")
+            
+            return rewritten
+            
+        except Exception as e:
+            print(f"[RAG] Błąd podczas query rewriting: {e}")
+            print(f"[RAG] Używam oryginalnego pytania")
+            return query
+    
     def search_pinecone(self, query: str, top_k: int = 3) -> List[Dict]:
         """Wyszukuje najbardziej podobne dokumenty w Pinecone"""
         query_vector = self.get_embedding(query)
@@ -153,23 +235,61 @@ TREŚĆ:
                 documents_str.append(doc_context)
                 
             except Exception as e:
-                print(f"Błąd pobierania wątku {vector_id}: {e}")
+                print(f"Błąd pobierania wątku {thread_id_str}: {e}")
                 continue
         
         return "\n".join(documents_str), file_contents_map, thread_ids
 
     @staticmethod
     def extract_json_from_response(content: str) -> Optional[Dict]:
-        """Wyciąga JSON z odpowiedzi LLM"""
+        """Wyciąga JSON z odpowiedzi LLM - obsługuje różne formatowania"""
+        if not content:
+            return None
+            
         try:
+            # Usuń markdown code blocks jeśli są
+            content = content.strip()
+            if content.startswith('```'):
+                # Usuń ```json lub ```
+                content = content.split('\n', 1)[1] if '\n' in content else content
+                content = content.rsplit('```', 1)[0] if '```' in content else content
+            
+            content = content.strip()
+            
+            # Znajdź pierwszy { i ostatni }
             start = content.find('{')
             end = content.rfind('}') + 1
+            
             if start == -1 or end == 0:
+                print(f"Nie znaleziono nawiasów JSON w odpowiedzi. Pierwsze 200 znaków: {content[:200]}")
                 return None
+            
             json_str = content[start:end]
-            return json.loads(json_str)
-        except Exception as e:
+            
+            # Spróbuj sparsować
+            parsed = json.loads(json_str)
+            
+            # Sprawdź czy ma wymagane klucze
+            if not isinstance(parsed, dict):
+                print(f"Odpowiedź nie jest obiektem JSON: {type(parsed)}")
+                return None
+                
+            if 'answer_text' not in parsed:
+                print(f"Brak pola 'answer_text' w odpowiedzi. Klucze: {parsed.keys()}")
+                return None
+            
+            if 'citations' not in parsed:
+                print(f"Brak pola 'citations' w odpowiedzi. Dodaję pustą listę.")
+                parsed['citations'] = []
+            
+            return parsed
+            
+        except json.JSONDecodeError as e:
             print(f"Błąd parsowania JSON: {e}")
+            print(f"Fragment JSON: {content[max(0, start):min(len(content), end+50)]}")
+            return None
+        except Exception as e:
+            print(f"Nieoczekiwany błąd parsowania: {e}")
             return None
 
     @staticmethod
@@ -228,10 +348,24 @@ TREŚĆ:
         if conversation_history is None:
             conversation_history = []
         
-        print(f"[RAG] Otrzymano historię konwersacji: {len(conversation_history)} wiadomości")
+        print(f"[RAG] Otrzymano pytanie: '{query}'")
+        print(f"[RAG] Historia konwersacji: {len(conversation_history)} wiadomości")
+        if conversation_history:
+            for i, msg in enumerate(conversation_history):
+                role = msg.get('role', 'unknown')
+                content_preview = msg.get('content', '')[:100] + '...' if len(msg.get('content', '')) > 100 else msg.get('content', '')
+                print(f"[RAG]   [{i+1}] {role}: {content_preview}")
+        
+        # QUERY REWRITING: Przepisz pytanie jako samodzielne zapytanie uwzględniając historię
+        # To znacznie poprawi jakość wyszukiwania dla pytań kontynuujących rozmowę
+        search_query = query
+        if conversation_history:
+            search_query = self.rewrite_query_with_context(query, conversation_history)
+        else:
+            print(f"[RAG] Brak historii - używam oryginalnego pytania")
             
-        # A. Retrieve
-        matches = self.search_pinecone(query, top_k=3)
+        # A. Retrieve - używamy przepisanego pytania do embeddingu
+        matches = self.search_pinecone(search_query, top_k=3)
         if not matches:
             return None
         
@@ -240,16 +374,23 @@ TREŚĆ:
         
         # C. Generate
         system_prompt = """
-Jesteś konkretnym asystentem biznesowym. Odpowiadasz na pytania na podstawie podanego KONTEKSTU.
+Jesteś konkretnym asystentem biznesowym. Odpowiadasz na pytania na podstawie podanego KONTEKSTU oraz poprzedniej HISTORII KONWERSACJI.
+
+WAŻNE: 
+- Historia konwersacji zawiera poprzednie pytania, odpowiedzi ORAZ cytaty ze źródeł. Możesz odnosić się do tych cytatów!
+- Pytanie użytkownika mogło zostać przepisane dla lepszego wyszukiwania, ale odpowiadaj na INTENCJĘ użytkownika.
+- Jeśli użytkownik pyta "co jeszcze?" lub "powiedz więcej", szukaj dodatkowych informacji w KONTEKŚCIE lub wykorzystaj szczegóły z historii.
+
+KRYTYCZNE ZASADY FORMATU:
+- MUSISZ zwrócić TYLKO i WYŁĄCZNIE poprawny JSON
+- NIE dodawaj żadnego tekstu przed ani po JSONie
+- NIE używaj markdown (```json ani ```)
+- NIE dodawaj żadnych komentarzy
+- Pierwszy znak odpowiedzi MUSI być {
+- Ostatni znak odpowiedzi MUSI być }
 
 ZASADY GENEROWANIA ODPOWIEDZI:
-1. Odpowiedz WYŁĄCZNIE poprawnym kodem JSON. Bez Markdowna (```json), bez wstępu.
-2. W polu 'answer_text' podaj TYLKO merytoryczną odpowiedź PO POLSKU ("samo mięso").
-   - ZABRONIONE jest używanie zwrotów typu: "Na podstawie dostarczonych dokumentów...", "Zgodnie z plikiem...", "W tekście wspomniano...".
-   - Odpowiadaj bezpośrednio na pytanie, krótko i rzeczowo PO POLSKU.
-   - Nie wymieniaj nazw plików ani ID wątków w treści odpowiedzi.
-
-3. Struktura JSON:
+1. Format odpowiedzi to TYLKO czysty JSON (bez formatowania markdown):
 {
   "answer_text": "Konkretna treść odpowiedzi PO POLSKU...",
   "citations": [
@@ -261,11 +402,25 @@ ZASADY GENEROWANIA ODPOWIEDZI:
      }
   ]
 }
-4. Każde twierdzenie poprzyj cytatem w liście 'citations'.
-5. Cytat w 'exact_quote' musi być DOSŁOWNYM fragmentem tekstu (kopiuj-wklej) z sekcji TREŚĆ.
-6. W 'thread_id' podaj tylko numer ID wątku (np. "25", "26")
-7. W 'source_file' użyj formatu "Thread #25" gdzie 25 to ID wątku
-8. WSZYSTKIE teksty (answer_text, explanation) muszą być PO POLSKU!
+
+2. W polu 'answer_text' podaj TYLKO merytoryczną odpowiedź PO POLSKU ("samo mięso").
+   - ZABRONIONE jest używanie zwrotów typu: "Na podstawie dostarczonych dokumentów...", "Zgodnie z plikiem...", "W tekście wspomniano...".
+   - Odpowiadaj bezpośrednio na pytanie, krótko i rzeczowo PO POLSKU.
+   - Nie wymieniaj nazw plików ani ID wątków w treści odpowiedzi.
+   - Wykorzystuj kontekst z poprzednich pytań w tej konwersacji (jeśli są).
+   - Jeśli pytanie odnosi się do wcześniejszych odpowiedzi (np. "a co z tym projektem?", "jaki był deadline?"), 
+     użyj informacji z historii konwersacji i cytatów, które tam były, ORAZ szukaj nowych szczegółów w KONTEKŚCIE.
+   - Jeśli odpowiadasz na pytanie kontynuujące (np. "co jeszcze?"), dostarcz NOWE informacje z KONTEKSTU, które nie były jeszcze wymienione.
+
+3. Każde twierdzenie poprzyj cytatem w liście 'citations'.
+4. Cytat w 'exact_quote' musi być DOSŁOWNYM fragmentem tekstu z sekcji TREŚĆ dostarczonego KONTEKSTU.
+5. W 'thread_id' podaj tylko numer ID wątku (np. "25", "26")
+6. W 'source_file' użyj formatu "Thread #25" gdzie 25 to ID wątku
+7. WSZYSTKIE teksty (answer_text, explanation) muszą być PO POLSKU!
+8. Jeśli w historii już była odpowiedź na podobne pytanie, dostarcz UZUPEŁNIAJĄCE informacje, nie powtarzaj tego samego.
+
+PRZYKŁAD POPRAWNEJ ODPOWIEDZI (TYLKO TO, NIC WIĘCEJ):
+{"answer_text": "Projekt obejmował wdrożenie systemu CRM dla firmy X.", "citations": [{"source_file": "Thread #15", "thread_id": "15", "exact_quote": "Wdrożenie systemu CRM dla firmy X", "explanation": "Główny cel projektu"}]}
 """
         
         try:
@@ -289,16 +444,27 @@ ZASADY GENEROWANIA ODPOWIEDZI:
                 model="speakleash/Bielik-11B-v2.6-Instruct",
                 messages=messages,
                 temperature=0.1,
-                max_tokens=1500
+                max_tokens=1500,
+                # Próbuj wymusić format JSON (może nie działać na wszystkich modelach)
+                # response_format={"type": "json_object"}
             )
             
             raw_content = response.choices[0].message.content
+            print(f"[RAG] Surowa odpowiedź LLM (pierwsze 300 znaków): {raw_content[:300]}")
             
             # Parsowanie JSONa
             parsed_dict = self.extract_json_from_response(raw_content)
             if not parsed_dict:
-                print("Błąd: Model nie zwrócił poprawnego JSONa.")
-                return None
+                print(f"Błąd: Model nie zwrócił poprawnego JSONa.")
+                print(f"[RAG] Pełna odpowiedź modelu:\n{raw_content}")
+                
+                # Spróbuj awaryjnie - jeśli jest answer_text jako tekst bez JSON
+                # zwróć przynajmniej pustą odpowiedź zamiast None
+                return RAGResponse(
+                    answer_text="Przepraszam, wystąpił problem z formatowaniem odpowiedzi. Spróbuj zadać pytanie ponownie.",
+                    citations=[],
+                    thread_ids=thread_ids
+                )
 
             # Dodaj thread_ids do wyniku
             parsed_dict['thread_ids'] = thread_ids

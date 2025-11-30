@@ -48,17 +48,29 @@ async def ask_question(
     """
     try:
         # Konwertuj ConversationMessage na Dict dla RAG Service
+        # Przekazujemy WSZYSTKO: role, content, citations, threads
+        # Bielik będzie miał pełny kontekst z poprzednich odpowiedzi
         conversation_history = []
         for msg in request.conversation_history:
-            content = msg.content
-            # Jeśli wiadomość ma cytaty, dodaj je do treści dla kontekstu
-            if msg.citations:
-                citations_text = "\n\nCytowane źródła:"
-                for c in msg.citations:
-                    citations_text += f"\n- {c.source_file}: {c.exact_quote}"
-                content += citations_text
+            history_entry = {
+                "role": msg.role,
+                "content": msg.content
+            }
             
-            conversation_history.append({"role": msg.role, "content": content})
+            # Jeśli to odpowiedź asystenta z cytatami, dodaj je do contentu
+            if msg.role == "assistant" and msg.citations:
+                citations_text = "\n\n[CYTATY Z POPRZEDNIEJ ODPOWIEDZI]:\n"
+                for i, citation in enumerate(msg.citations, 1):
+                    citations_text += f"\n{i}. Źródło: {citation.source_file} (Thread #{citation.thread_id})\n"
+                    citations_text += f"   Cytat: \"{citation.exact_quote}\"\n"
+                    citations_text += f"   Wyjaśnienie: {citation.explanation}\n"
+                
+                history_entry["content"] = msg.content + citations_text
+            
+            conversation_history.append(history_entry)
+        
+        print(f"[Chat] Otrzymano pytanie: '{request.question}'")
+        print(f"[Chat] Historia konwersacji: {len(conversation_history)} wiadomości (z cytatami)")
         
         # Wywołaj RAG z historią konwersacji
         result = await rag_service.ask(request.question, conversation_history)
