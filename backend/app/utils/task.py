@@ -2,7 +2,7 @@ import asyncio
 import logging
 from sqlalchemy import select
 from backend.app.database import sessionmanager
-from backend.app.models import EmailMessage, EmailThread
+from backend.app.models import EmailMessage, EmailThread, AnonymizerMapping
 from backend.app.models.anonymizer_mapping import AnonymizerMapping
 from backend.app.utils.text_anonymizer.core import anonymize
 from backend.app.services.knowledge_base import KnowledgeBase
@@ -64,7 +64,11 @@ def process_emails(email_ids: list[int]):
                 logger.info(f"[THREAD {thread_id}] Starting processing with {len(thread_emails)} emails")
                 
                 # Mapa anonimizacji dla całego wątku (Original -> Placeholder)
-                thread_anonymization_map = {}
+                thread_anonymization_map_old = await session.scalars(
+                    select(AnonymizerMapping)
+                )
+                thread_anonymization_map_old = {obj.name: obj.entity for obj in thread_anonymization_map_old}
+                thread_anonymization_map = thread_anonymization_map_old.copy()
                 
                 logger.info(f"[THREAD {thread_id}] STEP 1: Anonymizing all emails in thread...")
                 
@@ -114,17 +118,10 @@ def process_emails(email_ids: list[int]):
                 
 
                 try:
-                    # Pobierz wszystkie istniejące mapowania z bazy do dict (entity -> AnonymizerMapping object)
-                    stmt_map = select(AnonymizerMapping)
-                    result_map = await session.execute(stmt_map)
-                    existing_objs = result_map.scalars().all()
-                    existing_entities = {obj.entity for obj in existing_objs}
-                    logger.info(f"[THREAD {thread_id}] Found {len(existing_entities)} existing anonymizer mappings in DB")
-
                     # Dodaj tylko te, których jeszcze nie ma
                     new_count = 0
                     for placeholder, original in reverse_map.items():
-                        if placeholder not in existing_entities:
+                        if placeholder not in thread_anonymization_map_old.values():
                             session.add(AnonymizerMapping(entity=placeholder, name=original))
                             new_count += 1
 
@@ -213,7 +210,7 @@ def process_emails(email_ids: list[int]):
                 if thread:
                     # Zapisz pełne metadata
                     thread.metadata_ = llm_map
-                    
+
                     # Zapisz denormalizowane pola dla szybszego wyszukiwania
                     thread.project_name = llm_result.project_name
                     thread.client_name = llm_result.client_name
@@ -258,6 +255,7 @@ def process_emails(email_ids: list[int]):
                     logger.error(f"[THREAD {thread_id}] ❌ ERROR: Thread not found in database!")
             
             logger.info(f"[TASK] Committing all changes to database...")
+
             await session.commit()
             logger.info(f"[TASK] ✅ COMMIT SUCCESS!")
             logger.info(f"[TASK] Summary: Processed {len(emails)} emails from {len(threads_dict)} threads")
