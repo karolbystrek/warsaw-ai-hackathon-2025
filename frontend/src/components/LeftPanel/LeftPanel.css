@@ -56,32 +56,3 @@
 .left-panel-paper {
   position: relative;
 }
-
-.left-panel-button-container {
-  padding: 16px;
-}
-
-.left-panel-add-button {
-  border-radius: 28px !important;
-  text-transform: none !important;
-  color: inherit !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
-  justify-content: center !important;
-  padding-top: 8px !important;
-  padding-bottom: 8px !important;
-}
-
-.left-panel-add-button:hover {
-  border-color: rgba(255, 255, 255, 0.3) !important;
-  background-color: rgba(255, 255, 255, 0.04) !important;
-}
-
-.left-panel-collapsed-button-container {
-  margin-top: 8px;
-  display: flex;
-  justify-content: center;
-}
-
-.left-panel-collapsed-icon-button {
-  color: inherit !important;
-}

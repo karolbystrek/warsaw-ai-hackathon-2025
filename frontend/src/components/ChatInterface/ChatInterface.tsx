@@ -40,6 +40,8 @@ const ChatInterface = ({ messages, isLoading, error, sendMessage }: ChatInterfac
         message={message} 
         setMessage={setMessage} 
         handleSend={handleSend} 
+        showAddSourceIcon={messages.length > 0}
+        onOpenModal={() => setIsModalOpen(true)}
       />
       
       <AddSourcesModal open={isModalOpen} onClose={() => setIsModalOpen(false)} />

@@ -1,4 +1,4 @@
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, Button } from '@mui/material';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 
 type ChatPlaceholderProps = {
@@ -8,12 +8,17 @@ type ChatPlaceholderProps = {
 const ChatPlaceholder = ({ onOpenModal }: ChatPlaceholderProps) => {
   return (
     <Box className="chat-placeholder">
-      <Box className="chat-placeholder-icon-container" onClick={onOpenModal}>
-        <CloudUploadIcon className="chat-placeholder-icon" />
-      </Box>
       <Typography variant="h4" className="chat-placeholder-text">
         Add sources to get started
       </Typography>
+      <Button
+        variant="outlined"
+        startIcon={<CloudUploadIcon />}
+        onClick={onOpenModal}
+        className="chat-placeholder-button"
+      >
+        Add source
+      </Button>
     </Box>
   );
 };
