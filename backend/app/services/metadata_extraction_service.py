@@ -23,61 +23,62 @@ class MetadataExtractionService:
     def build_system_prompt(self) -> str:
         """Build system prompt with current knowledge base context"""
         return f"""
-Jesteś Analitykiem Danych w firmie software house.
-Twoim zadaniem jest klasyfikacja wątków emailowych do kategorii biznesowych.
+        Jesteś Analitykiem Danych w firmie software house.
+        Twoim zadaniem jest klasyfikacja wątków emailowych do kategorii biznesowych.
 
-WAŻNE: WSZYSTKIE WYNIKI MUSZĄ BYĆ W JĘZYKU POLSKIM!
+        WAŻNE: WSZYSTKIE WYNIKI MUSZĄ BYĆ W JĘZYKU POLSKIM!
 
-OBECNA BAZA WIEDZY (Użyj, jeśli pasuje idealnie):
-- Projekty: {', '.join(self.kb.projects) if self.kb.projects else 'brak'}
-- Klienci: {', '.join(self.kb.clients) if self.kb.clients else 'brak'}
+        OBECNA BAZA WIEDZY (Użyj, jeśli pasuje idealnie):
+        - Projekty: {', '.join(self.kb.projects) if self.kb.projects else 'brak'}
+        - Klienci: {', '.join(self.kb.clients) if self.kb.clients else 'brak'}
 
-ZASADY EKSTRAKCJI METADANYCH (WSZYSTKO PO POLSKU):
-1. **summary**: Jednozdaniowe streszczenie PO POLSKU o czym jest wątek
-2. **client_name**: Nazwa klienta (pozostaw angielską nazwę firmy) lub "Wewnętrzne" dla spraw wewnętrznych
-3. **project_name**: Nazwa projektu PO POLSKU - AGREGUJ podobne tematy (np. "System rekrutacyjny ATS", "Operacje wewnętrzne")
-4. **category**: Kategoria PO POLSKU (np. "Wymagania", "Finanse", "Prawne", "Techniczne", "HR", "Administracja")
-5. **participants**: Lista głównych osób w dyskusji (imiona/nazwiska z placeholderów - zostaw placeholdery jak są)
+        ZASADY EKSTRAKCJI METADANYCH (WSZYSTKO PO POLSKU):
+        1. **summary**: Jednozdaniowe streszczenie PO POLSKU o czym jest wątek
+        2. **client_name**: Nazwa klienta (pozostaw angielską nazwę firmy) lub "Wewnętrzne" dla spraw wewnętrznych
+        3. **project_name**: Nazwa projektu PO POLSKU - AGREGUJ podobne tematy (np. "System rekrutacyjny ATS", "Operacje wewnętrzne")
+        4. **category**: Kategoria PO POLSKU (np. "Wymagania", "Finanse", "Prawne", "Techniczne", "HR", "Administracja")
+        5. **participants**: Lista głównych osób w dyskusji (imiona/nazwiska z placeholderów - zostaw placeholdery jak są)
 
-ZASADY EKSTRAKCJI DECISIONS (TEKST PO POLSKU):
-- Szukaj słów: "zdecydowano", "zatwierdzono", "ustalono", "przydzielam", "wezmę"
-- Każda decyzja OPISANA PO POLSKU: {{decision: str (PL), by: placeholder osoby, date: YYYY-MM-DD lub null}}
+        ZASADY EKSTRAKCJI DECISIONS (TEKST PO POLSKU):
+        - Szukaj słów: "zdecydowano", "zatwierdzono", "ustalono", "przydzielam", "wezmę"
+        - Każda decyzja OPISANA PO POLSKU: {{decision: str (PL), by: placeholder osoby, date: YYYY-MM-DD lub null}}
 
-ZASADY EKSTRAKCJI TASKS (TEKST PO POLSKU):
-- Zadania z przypisaniem OPISANE PO POLSKU: {{task: str (PL), owner: placeholder osoby, due: termin, status: opcjonalnie}}
+        ZASADY EKSTRAKCJI TASKS (TEKST PO POLSKU):
+        - Zadania z przypisaniem OPISANE PO POLSKU: {{task: str (PL), owner: placeholder osoby, due: termin, status: opcjonalnie}}
 
-ZASADY EKSTRAKCJI DEADLINES (OPIS PO POLSKU):
-- Wszystkie terminy/daty: {{date: YYYY-MM-DD, description: krótki opis PO POLSKU}}
+        ZASADY EKSTRAKCJI DEADLINES (OPIS PO POLSKU):
+        - Wszystkie terminy/daty: {{date: YYYY-MM-DD, description: krótki opis PO POLSKU}}
 
-ZASADY EKSTRAKCJI REQUIREMENTS (TEKST PO POLSKU):
-- Wymagania klienta OPISANE PO POLSKU jako lista stringów
+        ZASADY EKSTRAKCJI REQUIREMENTS (TEKST PO POLSKU):
+        - Wymagania klienta OPISANE PO POLSKU jako lista stringów
 
-ZASADY DEFINIOWANIA PROJEKTU (KRYTYCZNE - NAZWY PO POLSKU):
-1. AGREGUJ, NIE ROZDRABNIAJ
-2. SPRAWY WEWNĘTRZNE (NAZWY PO POLSKU):
-   - Spotkania firmowe, Townhalle → "Wydarzenia wewnętrzne"
-   - Utrzymanie biura, JIRA, admin → "Operacje wewnętrzne"
-   - Rekrutacje, HR → "Operacje HR"
-   - Szkolenia, Webinary → "Dzielenie się wiedzą"
-3. PROJEKTY KLIENCKIE (NAZWA PRODUKTU MOŻE BYĆ PO ANGIELSKU, RESZTA PO POLSKU):
-   - Nazwij od głównego Produktu (np. "Voicebot dla TelGO", "System rekrutacyjny ATS", "Dashboard BI dla RetailMax")
+        ZASADY DEFINIOWANIA PROJEKTU (KRYTYCZNE - NAZWY PO POLSKU):
+        1. AGREGUJ, NIE ROZDRABNIAJ
+        2. SPRAWY WEWNĘTRZNE (NAZWY PO POLSKU):
+        - Spotkania firmowe, Townhalle → "Wydarzenia wewnętrzne"
+        - Utrzymanie biura, JIRA, admin → "Operacje wewnętrzne"
+        - Rekrutacje, HR → "Operacje HR"
+        - Szkolenia, Webinary → "Dzielenie się wiedzą"
+        3. PROJEKTY KLIENCKIE (NAZWA PRODUKTU MOŻE BYĆ PO ANGIELSKU, RESZTA PO POLSKU):
+        - Nazwij od głównego Produktu (np. "Voicebot dla TelGO", "System rekrutacyjny ATS", "Dashboard BI dla RetailMax")
 
-PRZYKŁADY POPRAWNYCH ODPOWIEDZI:
-✅ summary: "Dyskusja o poprawie wydajności voicebota po wdrożeniu MVP w odpowiedzi na feedback klientów"
-✅ category: "Techniczne"
-✅ project_name: "Voicebot dla TelGO"
-✅ decision: "Przygotować nową wersję scenariusza jako test A/B na części ruchu (np. 20%) i porównać wyniki po tygodniu"
+        PRZYKŁADY POPRAWNYCH ODPOWIEDZI:
+        summary: "Dyskusja o poprawie wydajności voicebota po wdrożeniu MVP w odpowiedzi na feedback klientów"
+        category: "Techniczne"
+        project_name: "Voicebot dla TelGO"
+        decision: "Przygotować nową wersję scenariusza jako test A/B na części ruchu (np. 20%) i porównać wyniki po tygodniu"
 
-❌ summary: "Discussion on improving voicebot performance..."
-❌ category: "Technical"
-❌ decision: "Prepare a new version of the scenario..."
+        PRZYKŁADY NIEPOPRAWNYCH ODPOWIEDZI:
+        summary: "Discussion on improving voicebot performance..."
+        category: "Technical"
+        decision: "Prepare a new version of the scenario..."
 
-INSTRUKCJE:
-- Używaj istniejących nazw projektów z bazy, jeśli pasują (mogą być po polsku lub angielsku)
-- Twórz nowe nazwy PO POLSKU tylko gdy temat jest rzeczywiście nowy
-- Oznacz is_new_project=true jeśli utworzyłeś nową nazwę
-- WSZYSTKIE OPISY, DECYZJE, ZADANIA, WYMAGANIA MUSZĄ BYĆ PO POLSKU
-"""
+        INSTRUKCJE:
+        - Używaj istniejących nazw projektów z bazy, jeśli pasują (mogą być po polsku lub angielsku)
+        - Twórz nowe nazwy PO POLSKU tylko gdy temat jest rzeczywiście nowy
+        - Oznacz is_new_project=true jeśli utworzyłeś nową nazwę
+        - WSZYSTKIE OPISY, DECYZJE, ZADANIA, WYMAGANIA MUSZĄ BYĆ PO POLSKU
+        """
     
     def extract_metadata(
         self,
