@@ -66,3 +66,18 @@ class ThreadResponse(BaseModel):
     metadata: dict = Field(default_factory=dict, description="Metadata wątku (anonymization mappings + LLM data)")
     original_data: dict = Field(default_factory=dict, description="Oryginalne dane wątku (messages)")
     success: bool = Field(True)
+
+
+class ProjectSummaryRequest(BaseModel):
+    """Request do endpointa /api/chat/project-summary"""
+    project_name: str = Field(..., description="Nazwa projektu do podsumowania")
+
+
+class ProjectSummaryResponse(BaseModel):
+    """Response z endpointa /api/chat/project-summary"""
+    project_name: str = Field(..., description="Nazwa projektu")
+    summary: str = Field(..., description="Ogólne podsumowanie projektu")
+    next_actions: str = Field(..., description="Następne kroki do wykonania")
+    threads_analyzed: int = Field(..., description="Liczba przeanalizowanych wątków")
+    metadata: dict = Field(default_factory=dict, description="Agregowane metadane projektu")
+    success: bool = Field(True, description="Czy operacja się powiodła")
