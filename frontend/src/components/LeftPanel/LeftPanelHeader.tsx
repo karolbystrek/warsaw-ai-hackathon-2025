@@ -10,7 +10,7 @@ const LeftPanelHeader = ({ isOpen, onToggle }: LeftPanelHeaderProps) => {
     <Box className={`left-panel-header ${isOpen ? 'expanded' : 'collapsed'}`}>
       {isOpen && (
         <Typography variant="h6" className="left-panel-title">
-          Sources
+          Execution & Delivery
         </Typography>
       )}
       <IconButton onClick={onToggle} color="inherit">

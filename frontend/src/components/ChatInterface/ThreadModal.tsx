@@ -8,7 +8,6 @@ import {
   Typography,
   Box,
   IconButton,
-  Divider,
   Paper,
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
@@ -125,41 +124,78 @@ const ThreadModal = ({ open, onClose, thread, highlightText }: ThreadModalProps)
         </IconButton>
       </DialogTitle>
       <DialogContent dividers className="thread-modal-content" sx={{ p: 3, bgcolor: 'background.default', border: 'none' }}>
-        {thread.emails.map((email: EmailMessage) => (
+        {thread.emails.map((email: EmailMessage, index: number) => (
           <Paper
-            key={email.id}
-            variant="outlined"
+            key={email.id || index}
+            elevation={0}
             sx={{
               mb: 3,
-              p: 3,
+              overflow: 'hidden',
               borderRadius: 3,
-              bgcolor: 'background.paper',
               border: '1px solid',
               borderColor: 'divider',
+              bgcolor: 'background.paper',
             }}
           >
-            <Box sx={{ mb: 2 }}>
-              <Typography variant="subtitle1" fontWeight="bold">
-                {email.topic || 'No Subject'}
-              </Typography>
-              <Box sx={{ display: 'flex', justifyContent: 'space-between', mt: 1 }}>
-                <Box>
-                  <Typography variant="body2" color="text.secondary">
-                    <strong>From:</strong> {email.from_address}
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary">
-                    <strong>To:</strong> {email.to_address}
-                  </Typography>
-                </Box>
-                <Typography variant="body2" color="text.secondary">
-                  {new Date(email.date).toLocaleString()}
+            {/* Header Section */}
+            <Box
+              sx={{
+                p: 2.5,
+                bgcolor: (theme) => theme.palette.action.hover,
+                borderBottom: '1px solid',
+                borderColor: 'divider',
+              }}
+            >
+              <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 1.5 }}>
+                <Typography variant="h6" color="primary.main" sx={{ fontWeight: 700, lineHeight: 1.3, flex: 1, mr: 2 }}>
+                  {email.topic || 'No Subject'}
+                </Typography>
+                <Typography variant="caption" sx={{ color: 'text.secondary', whiteSpace: 'nowrap', mt: 0.5, fontWeight: 500 }}>
+                  {new Date(email.date).toLocaleString(undefined, {
+                    weekday: 'short',
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                  })}
                 </Typography>
               </Box>
+
+              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+                <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 1 }}>
+                  <Typography variant="body2" sx={{ color: 'text.secondary', width: 40, fontWeight: 600 }}>
+                    From:
+                  </Typography>
+                  <Typography variant="body2" sx={{ fontWeight: 500, color: 'text.primary' }}>
+                    {email.from_address}
+                  </Typography>
+                </Box>
+                <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 1 }}>
+                  <Typography variant="body2" sx={{ color: 'text.secondary', width: 40, fontWeight: 600 }}>
+                    To:
+                  </Typography>
+                  <Typography variant="body2" sx={{ fontWeight: 500, color: 'text.primary' }}>
+                    {email.to_address}
+                  </Typography>
+                </Box>
+              </Box>
             </Box>
-            <Divider sx={{ my: 2 }} />
-            <Typography variant="body1" sx={{ whiteSpace: 'pre-wrap', fontFamily: 'inherit' }}>
-              {highlightContent(email.content || '')}
-            </Typography>
+
+            {/* Content Section */}
+            <Box sx={{ p: 3 }}>
+              <Typography 
+                variant="body1" 
+                sx={{ 
+                  whiteSpace: 'pre-wrap', 
+                  fontFamily: 'inherit',
+                  lineHeight: 1.6,
+                  color: 'text.primary'
+                }}
+              >
+                {highlightContent(email.content || '')}
+              </Typography>
+            </Box>
           </Paper>
         ))}
       </DialogContent>
